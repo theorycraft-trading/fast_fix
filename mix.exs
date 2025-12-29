@@ -3,9 +3,9 @@ defmodule FastFix.MixProject do
 
   # Selective FIX spec version compilation
   # Configure which versions to compile via: config :fast_fix, versions: [:fix44, :fix50]
-  # Default: :all in dev/test, [:fix44] in prod
-  @default_versions if Mix.env() == :prod, do: [:fix44], else: :all
-  @configured_versions Application.compile_env(:fast_fix, :versions, @default_versions)
+  # Set FAST_FIX_ALL_SPECS=1 to compile all versions
+  # Default: :all in dev, [:fix44] in prod/test
+  @configured_versions Application.compile_env(:fast_fix, :versions)
 
   def project() do
     [
@@ -52,7 +52,16 @@ defmodule FastFix.MixProject do
   end
 
   defp elixirc_paths() do
-    ["lib"] ++ version_paths(@configured_versions)
+    versions = @configured_versions || default_versions()
+    ["lib"] ++ version_paths(versions)
+  end
+
+  defp default_versions() do
+    cond do
+      System.get_env("FAST_FIX_ALL_SPECS") in ["1", "true", "yes"] -> :all
+      Mix.env() == :dev -> :all
+      true -> [:fix44]
+    end
   end
 
   defp version_paths(versions) do
