@@ -4,7 +4,7 @@ defmodule FastFix.Generator.Writer do
   # File writing utilities for generated Elixir modules.
   # Internal module used by the code generator.
 
-  @output_dir "lib/fast_fix/specs"
+  @output_dir "fix_specs"
 
   ## Public API
 
@@ -20,7 +20,7 @@ defmodule FastFix.Generator.Writer do
   ## Examples
 
       iex> Writer.version_path("fix44")
-      "lib/fast_fix/specs/fix44"
+      "fix_specs/fix44"
 
   """
   @spec version_path(String.t()) :: String.t()
@@ -62,7 +62,7 @@ defmodule FastFix.Generator.Writer do
 
   ## Examples
 
-      iex> Writer.ensure_dir("lib/fast_fix/specs/fix44/fields.ex")
+      iex> Writer.ensure_dir("fix_specs/fix44/fields.ex")
       :ok
 
   """
@@ -71,39 +71,6 @@ defmodule FastFix.Generator.Writer do
     file_path
     |> Path.dirname()
     |> File.mkdir_p()
-  end
-
-  @doc """
-  Converts a module name to its file path.
-
-  ## Examples
-
-      iex> Writer.module_to_path(FastFix.Specs.FIX44.Fields)
-      "lib/fast_fix/specs/fix44/fields.ex"
-
-  """
-  @spec module_to_path(module()) :: String.t()
-  def module_to_path(module) do
-    module
-    |> Module.split()
-    |> Enum.map(&Macro.underscore/1)
-    |> Path.join()
-    |> Kernel.<>(".ex")
-    |> then(&Path.join("lib", &1))
-  end
-
-  @doc """
-  Converts a snake_case name to a module name segment.
-
-  ## Examples
-
-      iex> Writer.to_module_name("new_order_single")
-      "NewOrderSingle"
-
-  """
-  @spec to_module_name(String.t()) :: String.t()
-  def to_module_name(snake_case) do
-    Enum.map_join(String.split(snake_case, "_"), &String.capitalize/1)
   end
 
   @doc """

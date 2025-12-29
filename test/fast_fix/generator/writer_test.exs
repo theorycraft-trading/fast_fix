@@ -24,14 +24,14 @@ defmodule FastFix.Generator.WriterTest do
 
   describe "output_dir/0" do
     test "returns the default output directory" do
-      assert Writer.output_dir() == "lib/fast_fix/specs"
+      assert Writer.output_dir() == "fix_specs"
     end
   end
 
   describe "version_path/1" do
     test "returns the path for a FIX version" do
-      assert Writer.version_path("fix44") == "lib/fast_fix/specs/fix44"
-      assert Writer.version_path("FIX44") == "lib/fast_fix/specs/fix44"
+      assert Writer.version_path("fix44") == "fix_specs/fix44"
+      assert Writer.version_path("FIX44") == "fix_specs/fix44"
     end
   end
 
@@ -72,20 +72,6 @@ defmodule FastFix.Generator.WriterTest do
 
       assert :ok = Writer.ensure_dir(path)
       assert File.dir?(Path.dirname(path))
-    end
-  end
-
-  describe "module_to_path/1" do
-    test "converts module to file path" do
-      assert Writer.module_to_path(FastFix.Specs.FIX44.Fields) ==
-               "lib/fast_fix/specs/fix44/fields.ex"
-    end
-  end
-
-  describe "to_module_name/1" do
-    test "converts snake_case to PascalCase" do
-      assert Writer.to_module_name("new_order_single") == "NewOrderSingle"
-      assert Writer.to_module_name("heartbeat") == "Heartbeat"
     end
   end
 

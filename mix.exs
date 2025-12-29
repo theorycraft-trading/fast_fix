@@ -1,12 +1,19 @@
 defmodule FastFix.MixProject do
   use Mix.Project
 
+  # Selective FIX spec version compilation
+  # Configure which versions to compile via: config :fast_fix, versions: [:fix44, :fix50]
+  # Default: :all in dev/test, [:fix44] in prod
+  @default_versions if Mix.env() == :prod, do: [:fix44], else: :all
+  @configured_versions Application.compile_env(:fast_fix, :versions, @default_versions)
+
   def project() do
     [
       app: :fast_fix,
       version: "0.1.0",
       elixir: "~> 1.15",
       start_permanent: Mix.env() == :prod,
+      elixirc_paths: elixirc_paths(),
       aliases: aliases(),
       elixirc_options: [warnings_as_errors: true],
       dialyzer: [plt_add_apps: [:mix]],
@@ -42,5 +49,33 @@ defmodule FastFix.MixProject do
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false}
     ]
+  end
+
+  defp elixirc_paths() do
+    ["lib"] ++ version_paths(@configured_versions)
+  end
+
+  defp version_paths(versions) do
+    case versions do
+      :all ->
+        "fix_specs/*"
+        |> Path.wildcard()
+        |> Enum.filter(&File.dir?/1)
+
+      versions when is_list(versions) ->
+        versions
+        |> Enum.map(&normalize_version/1)
+        |> Enum.uniq()
+        |> Enum.map(&"fix_specs/#{&1}")
+        |> Enum.filter(&File.dir?/1)
+    end
+  end
+
+  defp normalize_version(version) when is_atom(version) do
+    version |> Atom.to_string() |> String.downcase()
+  end
+
+  defp normalize_version(version) when is_binary(version) do
+    String.downcase(version)
   end
 end

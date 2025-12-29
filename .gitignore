@@ -24,6 +24,9 @@ fast_fix-*.tar
 
 # Dev
 /.claude
-/.specify
-/specs
+/.specify/*
+/specs/*
 /CLAUDE.md
+
+#!/.specify/memory
+#!/specs/002-selective-spec-compile

@@ -10,7 +10,7 @@ defmodule FastFix.Generator do
   alias FastFix.Spec.{Loader, Parser}
   alias FastFix.Spec.Schema.FixSpec
 
-  @default_output_dir "lib/fast_fix/specs"
+  @default_output_dir "fix_specs"
 
   ## Public API
 

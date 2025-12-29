@@ -28,6 +28,22 @@ defmodule FastFix do
   - FIX 5.0, 5.0 SP1, 5.0 SP2
   - FIXT 1.1
 
+  ## Configuration
+
+  By default, only FIX 4.4 is compiled to reduce compilation time. Configure
+  which versions to compile in your `config/config.exs`:
+
+      # Compile specific versions
+      config :fast_fix, versions: [:fix44, :fix50]
+
+      # Compile all versions
+      config :fast_fix, versions: :all
+
+  Available version atoms: `:fix40`, `:fix41`, `:fix42`, `:fix43`, `:fix44`,
+  `:fix50`, `:fix50sp1`, `:fix50sp2`, `:fixt11`
+
+  After changing configuration, run `mix compile --force`.
+
   ## Architecture
 
   The library is organized in layers:
