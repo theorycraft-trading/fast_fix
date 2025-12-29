@@ -1,0 +1,834 @@
+defmodule FastFix.Specs.FIX42.Fields do
+  @moduledoc """
+  FIX42 field definitions.
+
+  Provides lookup functions for field metadata by tag number or name.
+  Generated from FIX XML specification.
+  """
+
+  @doc """
+  Looks up a field by its tag number.
+
+  Returns the field struct or nil if not found.
+  """
+  @spec by_tag(non_neg_integer()) :: map() | nil
+  def by_tag(1), do: %{tag: 1, name: "Account", type: :string}
+  def by_tag(2), do: %{tag: 2, name: "AdvId", type: :string}
+  def by_tag(3), do: %{tag: 3, name: "AdvRefID", type: :string}
+  def by_tag(4), do: %{tag: 4, name: "AdvSide", type: :char}
+  def by_tag(5), do: %{tag: 5, name: "AdvTransType", type: :string}
+  def by_tag(6), do: %{tag: 6, name: "AvgPx", type: :price}
+  def by_tag(7), do: %{tag: 7, name: "BeginSeqNo", type: :int}
+  def by_tag(8), do: %{tag: 8, name: "BeginString", type: :string}
+  def by_tag(9), do: %{tag: 9, name: "BodyLength", type: :int}
+  def by_tag(10), do: %{tag: 10, name: "CheckSum", type: :string}
+  def by_tag(11), do: %{tag: 11, name: "ClOrdID", type: :string}
+  def by_tag(12), do: %{tag: 12, name: "Commission", type: :amt}
+  def by_tag(13), do: %{tag: 13, name: "CommType", type: :char}
+  def by_tag(14), do: %{tag: 14, name: "CumQty", type: :qty}
+  def by_tag(15), do: %{tag: 15, name: "Currency", type: :currency}
+  def by_tag(16), do: %{tag: 16, name: "EndSeqNo", type: :int}
+  def by_tag(17), do: %{tag: 17, name: "ExecID", type: :string}
+  def by_tag(18), do: %{tag: 18, name: "ExecInst", type: :multiple_char_value}
+  def by_tag(19), do: %{tag: 19, name: "ExecRefID", type: :string}
+  def by_tag(20), do: %{tag: 20, name: "ExecTransType", type: :char}
+  def by_tag(21), do: %{tag: 21, name: "HandlInst", type: :char}
+  def by_tag(22), do: %{tag: 22, name: "IDSource", type: :string}
+  def by_tag(23), do: %{tag: 23, name: "IOIid", type: :string}
+  def by_tag(24), do: %{tag: 24, name: "IOIOthSvc", type: :char}
+  def by_tag(25), do: %{tag: 25, name: "IOIQltyInd", type: :char}
+  def by_tag(26), do: %{tag: 26, name: "IOIRefID", type: :string}
+  def by_tag(27), do: %{tag: 27, name: "IOIShares", type: :string}
+  def by_tag(28), do: %{tag: 28, name: "IOITransType", type: :char}
+  def by_tag(29), do: %{tag: 29, name: "LastCapacity", type: :char}
+  def by_tag(30), do: %{tag: 30, name: "LastMkt", type: :exchange}
+  def by_tag(31), do: %{tag: 31, name: "LastPx", type: :price}
+  def by_tag(32), do: %{tag: 32, name: "LastShares", type: :qty}
+  def by_tag(33), do: %{tag: 33, name: "LinesOfText", type: :int}
+  def by_tag(34), do: %{tag: 34, name: "MsgSeqNum", type: :int}
+  def by_tag(35), do: %{tag: 35, name: "MsgType", type: :string}
+  def by_tag(36), do: %{tag: 36, name: "NewSeqNo", type: :int}
+  def by_tag(37), do: %{tag: 37, name: "OrderID", type: :string}
+  def by_tag(38), do: %{tag: 38, name: "OrderQty", type: :qty}
+  def by_tag(39), do: %{tag: 39, name: "OrdStatus", type: :char}
+  def by_tag(40), do: %{tag: 40, name: "OrdType", type: :char}
+  def by_tag(41), do: %{tag: 41, name: "OrigClOrdID", type: :string}
+  def by_tag(42), do: %{tag: 42, name: "OrigTime", type: :utc_timestamp}
+  def by_tag(43), do: %{tag: 43, name: "PossDupFlag", type: :boolean}
+  def by_tag(44), do: %{tag: 44, name: "Price", type: :price}
+  def by_tag(45), do: %{tag: 45, name: "RefSeqNum", type: :int}
+  def by_tag(46), do: %{tag: 46, name: "RelatdSym", type: :string}
+  def by_tag(47), do: %{tag: 47, name: "Rule80A", type: :char}
+  def by_tag(48), do: %{tag: 48, name: "SecurityID", type: :string}
+  def by_tag(49), do: %{tag: 49, name: "SenderCompID", type: :string}
+  def by_tag(50), do: %{tag: 50, name: "SenderSubID", type: :string}
+  def by_tag(51), do: %{tag: 51, name: "SendingDate", type: :local_mkt_date}
+  def by_tag(52), do: %{tag: 52, name: "SendingTime", type: :utc_timestamp}
+  def by_tag(53), do: %{tag: 53, name: "Shares", type: :qty}
+  def by_tag(54), do: %{tag: 54, name: "Side", type: :char}
+  def by_tag(55), do: %{tag: 55, name: "Symbol", type: :string}
+  def by_tag(56), do: %{tag: 56, name: "TargetCompID", type: :string}
+  def by_tag(57), do: %{tag: 57, name: "TargetSubID", type: :string}
+  def by_tag(58), do: %{tag: 58, name: "Text", type: :string}
+  def by_tag(59), do: %{tag: 59, name: "TimeInForce", type: :char}
+  def by_tag(60), do: %{tag: 60, name: "TransactTime", type: :utc_timestamp}
+  def by_tag(61), do: %{tag: 61, name: "Urgency", type: :char}
+  def by_tag(62), do: %{tag: 62, name: "ValidUntilTime", type: :utc_timestamp}
+  def by_tag(63), do: %{tag: 63, name: "SettlmntTyp", type: :char}
+  def by_tag(64), do: %{tag: 64, name: "FutSettDate", type: :local_mkt_date}
+  def by_tag(65), do: %{tag: 65, name: "SymbolSfx", type: :string}
+  def by_tag(66), do: %{tag: 66, name: "ListID", type: :string}
+  def by_tag(67), do: %{tag: 67, name: "ListSeqNo", type: :int}
+  def by_tag(68), do: %{tag: 68, name: "TotNoOrders", type: :int}
+  def by_tag(69), do: %{tag: 69, name: "ListExecInst", type: :string}
+  def by_tag(70), do: %{tag: 70, name: "AllocID", type: :string}
+  def by_tag(71), do: %{tag: 71, name: "AllocTransType", type: :char}
+  def by_tag(72), do: %{tag: 72, name: "RefAllocID", type: :string}
+  def by_tag(73), do: %{tag: 73, name: "NoOrders", type: :int}
+  def by_tag(74), do: %{tag: 74, name: "AvgPrxPrecision", type: :int}
+  def by_tag(75), do: %{tag: 75, name: "TradeDate", type: :local_mkt_date}
+  def by_tag(76), do: %{tag: 76, name: "ExecBroker", type: :string}
+  def by_tag(77), do: %{tag: 77, name: "OpenClose", type: :char}
+  def by_tag(78), do: %{tag: 78, name: "NoAllocs", type: :int}
+  def by_tag(79), do: %{tag: 79, name: "AllocAccount", type: :string}
+  def by_tag(80), do: %{tag: 80, name: "AllocShares", type: :qty}
+  def by_tag(81), do: %{tag: 81, name: "ProcessCode", type: :char}
+  def by_tag(82), do: %{tag: 82, name: "NoRpts", type: :int}
+  def by_tag(83), do: %{tag: 83, name: "RptSeq", type: :int}
+  def by_tag(84), do: %{tag: 84, name: "CxlQty", type: :qty}
+  def by_tag(85), do: %{tag: 85, name: "NoDlvyInst", type: :int}
+  def by_tag(86), do: %{tag: 86, name: "DlvyInst", type: :string}
+  def by_tag(87), do: %{tag: 87, name: "AllocStatus", type: :int}
+  def by_tag(88), do: %{tag: 88, name: "AllocRejCode", type: :int}
+  def by_tag(89), do: %{tag: 89, name: "Signature", type: :data}
+  def by_tag(90), do: %{tag: 90, name: "SecureDataLen", type: :length}
+  def by_tag(91), do: %{tag: 91, name: "SecureData", type: :data}
+  def by_tag(92), do: %{tag: 92, name: "BrokerOfCredit", type: :string}
+  def by_tag(93), do: %{tag: 93, name: "SignatureLength", type: :length}
+  def by_tag(94), do: %{tag: 94, name: "EmailType", type: :char}
+  def by_tag(95), do: %{tag: 95, name: "RawDataLength", type: :length}
+  def by_tag(96), do: %{tag: 96, name: "RawData", type: :data}
+  def by_tag(97), do: %{tag: 97, name: "PossResend", type: :boolean}
+  def by_tag(98), do: %{tag: 98, name: "EncryptMethod", type: :int}
+  def by_tag(99), do: %{tag: 99, name: "StopPx", type: :price}
+  def by_tag(100), do: %{tag: 100, name: "ExDestination", type: :exchange}
+  def by_tag(102), do: %{tag: 102, name: "CxlRejReason", type: :int}
+  def by_tag(103), do: %{tag: 103, name: "OrdRejReason", type: :int}
+  def by_tag(104), do: %{tag: 104, name: "IOIQualifier", type: :char}
+  def by_tag(105), do: %{tag: 105, name: "WaveNo", type: :string}
+  def by_tag(106), do: %{tag: 106, name: "Issuer", type: :string}
+  def by_tag(107), do: %{tag: 107, name: "SecurityDesc", type: :string}
+  def by_tag(108), do: %{tag: 108, name: "HeartBtInt", type: :int}
+  def by_tag(109), do: %{tag: 109, name: "ClientID", type: :string}
+  def by_tag(110), do: %{tag: 110, name: "MinQty", type: :qty}
+  def by_tag(111), do: %{tag: 111, name: "MaxFloor", type: :qty}
+  def by_tag(112), do: %{tag: 112, name: "TestReqID", type: :string}
+  def by_tag(113), do: %{tag: 113, name: "ReportToExch", type: :boolean}
+  def by_tag(114), do: %{tag: 114, name: "LocateReqd", type: :boolean}
+  def by_tag(115), do: %{tag: 115, name: "OnBehalfOfCompID", type: :string}
+  def by_tag(116), do: %{tag: 116, name: "OnBehalfOfSubID", type: :string}
+  def by_tag(117), do: %{tag: 117, name: "QuoteID", type: :string}
+  def by_tag(118), do: %{tag: 118, name: "NetMoney", type: :amt}
+  def by_tag(119), do: %{tag: 119, name: "SettlCurrAmt", type: :amt}
+  def by_tag(120), do: %{tag: 120, name: "SettlCurrency", type: :currency}
+  def by_tag(121), do: %{tag: 121, name: "ForexReq", type: :boolean}
+  def by_tag(122), do: %{tag: 122, name: "OrigSendingTime", type: :utc_timestamp}
+  def by_tag(123), do: %{tag: 123, name: "GapFillFlag", type: :boolean}
+  def by_tag(124), do: %{tag: 124, name: "NoExecs", type: :int}
+  def by_tag(125), do: %{tag: 125, name: "CxlType", type: :char}
+  def by_tag(126), do: %{tag: 126, name: "ExpireTime", type: :utc_timestamp}
+  def by_tag(127), do: %{tag: 127, name: "DKReason", type: :char}
+  def by_tag(128), do: %{tag: 128, name: "DeliverToCompID", type: :string}
+  def by_tag(129), do: %{tag: 129, name: "DeliverToSubID", type: :string}
+  def by_tag(130), do: %{tag: 130, name: "IOINaturalFlag", type: :boolean}
+  def by_tag(131), do: %{tag: 131, name: "QuoteReqID", type: :string}
+  def by_tag(132), do: %{tag: 132, name: "BidPx", type: :price}
+  def by_tag(133), do: %{tag: 133, name: "OfferPx", type: :price}
+  def by_tag(134), do: %{tag: 134, name: "BidSize", type: :qty}
+  def by_tag(135), do: %{tag: 135, name: "OfferSize", type: :qty}
+  def by_tag(136), do: %{tag: 136, name: "NoMiscFees", type: :int}
+  def by_tag(137), do: %{tag: 137, name: "MiscFeeAmt", type: :amt}
+  def by_tag(138), do: %{tag: 138, name: "MiscFeeCurr", type: :currency}
+  def by_tag(139), do: %{tag: 139, name: "MiscFeeType", type: :char}
+  def by_tag(140), do: %{tag: 140, name: "PrevClosePx", type: :price}
+  def by_tag(141), do: %{tag: 141, name: "ResetSeqNumFlag", type: :boolean}
+  def by_tag(142), do: %{tag: 142, name: "SenderLocationID", type: :string}
+  def by_tag(143), do: %{tag: 143, name: "TargetLocationID", type: :string}
+  def by_tag(144), do: %{tag: 144, name: "OnBehalfOfLocationID", type: :string}
+  def by_tag(145), do: %{tag: 145, name: "DeliverToLocationID", type: :string}
+  def by_tag(146), do: %{tag: 146, name: "NoRelatedSym", type: :int}
+  def by_tag(147), do: %{tag: 147, name: "Subject", type: :string}
+  def by_tag(148), do: %{tag: 148, name: "Headline", type: :string}
+  def by_tag(149), do: %{tag: 149, name: "URLLink", type: :string}
+  def by_tag(150), do: %{tag: 150, name: "ExecType", type: :char}
+  def by_tag(151), do: %{tag: 151, name: "LeavesQty", type: :qty}
+  def by_tag(152), do: %{tag: 152, name: "CashOrderQty", type: :qty}
+  def by_tag(153), do: %{tag: 153, name: "AllocAvgPx", type: :price}
+  def by_tag(154), do: %{tag: 154, name: "AllocNetMoney", type: :amt}
+  def by_tag(155), do: %{tag: 155, name: "SettlCurrFxRate", type: :float}
+  def by_tag(156), do: %{tag: 156, name: "SettlCurrFxRateCalc", type: :char}
+  def by_tag(157), do: %{tag: 157, name: "NumDaysInterest", type: :int}
+  def by_tag(158), do: %{tag: 158, name: "AccruedInterestRate", type: :float}
+  def by_tag(159), do: %{tag: 159, name: "AccruedInterestAmt", type: :amt}
+  def by_tag(160), do: %{tag: 160, name: "SettlInstMode", type: :char}
+  def by_tag(161), do: %{tag: 161, name: "AllocText", type: :string}
+  def by_tag(162), do: %{tag: 162, name: "SettlInstID", type: :string}
+  def by_tag(163), do: %{tag: 163, name: "SettlInstTransType", type: :char}
+  def by_tag(164), do: %{tag: 164, name: "EmailThreadID", type: :string}
+  def by_tag(165), do: %{tag: 165, name: "SettlInstSource", type: :char}
+  def by_tag(166), do: %{tag: 166, name: "SettlLocation", type: :string}
+  def by_tag(167), do: %{tag: 167, name: "SecurityType", type: :string}
+  def by_tag(168), do: %{tag: 168, name: "EffectiveTime", type: :utc_timestamp}
+  def by_tag(169), do: %{tag: 169, name: "StandInstDbType", type: :int}
+  def by_tag(170), do: %{tag: 170, name: "StandInstDbName", type: :string}
+  def by_tag(171), do: %{tag: 171, name: "StandInstDbID", type: :string}
+  def by_tag(172), do: %{tag: 172, name: "SettlDeliveryType", type: :int}
+  def by_tag(173), do: %{tag: 173, name: "SettlDepositoryCode", type: :string}
+  def by_tag(174), do: %{tag: 174, name: "SettlBrkrCode", type: :string}
+  def by_tag(175), do: %{tag: 175, name: "SettlInstCode", type: :string}
+  def by_tag(176), do: %{tag: 176, name: "SecuritySettlAgentName", type: :string}
+  def by_tag(177), do: %{tag: 177, name: "SecuritySettlAgentCode", type: :string}
+  def by_tag(178), do: %{tag: 178, name: "SecuritySettlAgentAcctNum", type: :string}
+  def by_tag(179), do: %{tag: 179, name: "SecuritySettlAgentAcctName", type: :string}
+  def by_tag(180), do: %{tag: 180, name: "SecuritySettlAgentContactName", type: :string}
+  def by_tag(181), do: %{tag: 181, name: "SecuritySettlAgentContactPhone", type: :string}
+  def by_tag(182), do: %{tag: 182, name: "CashSettlAgentName", type: :string}
+  def by_tag(183), do: %{tag: 183, name: "CashSettlAgentCode", type: :string}
+  def by_tag(184), do: %{tag: 184, name: "CashSettlAgentAcctNum", type: :string}
+  def by_tag(185), do: %{tag: 185, name: "CashSettlAgentAcctName", type: :string}
+  def by_tag(186), do: %{tag: 186, name: "CashSettlAgentContactName", type: :string}
+  def by_tag(187), do: %{tag: 187, name: "CashSettlAgentContactPhone", type: :string}
+  def by_tag(188), do: %{tag: 188, name: "BidSpotRate", type: :price}
+  def by_tag(189), do: %{tag: 189, name: "BidForwardPoints", type: :price}
+  def by_tag(190), do: %{tag: 190, name: "OfferSpotRate", type: :price}
+  def by_tag(191), do: %{tag: 191, name: "OfferForwardPoints", type: :price}
+  def by_tag(192), do: %{tag: 192, name: "OrderQty2", type: :qty}
+  def by_tag(193), do: %{tag: 193, name: "FutSettDate2", type: :local_mkt_date}
+  def by_tag(194), do: %{tag: 194, name: "LastSpotRate", type: :price}
+  def by_tag(195), do: %{tag: 195, name: "LastForwardPoints", type: :price}
+  def by_tag(196), do: %{tag: 196, name: "AllocLinkID", type: :string}
+  def by_tag(197), do: %{tag: 197, name: "AllocLinkType", type: :int}
+  def by_tag(198), do: %{tag: 198, name: "SecondaryOrderID", type: :string}
+  def by_tag(199), do: %{tag: 199, name: "NoIOIQualifiers", type: :int}
+  def by_tag(200), do: %{tag: 200, name: "MaturityMonthYear", type: :month_year}
+  def by_tag(201), do: %{tag: 201, name: "PutOrCall", type: :int}
+  def by_tag(202), do: %{tag: 202, name: "StrikePrice", type: :price}
+  def by_tag(203), do: %{tag: 203, name: "CoveredOrUncovered", type: :int}
+  def by_tag(204), do: %{tag: 204, name: "CustomerOrFirm", type: :int}
+  def by_tag(205), do: %{tag: 205, name: "MaturityDay", type: :day_of_month}
+  def by_tag(206), do: %{tag: 206, name: "OptAttribute", type: :char}
+  def by_tag(207), do: %{tag: 207, name: "SecurityExchange", type: :exchange}
+  def by_tag(208), do: %{tag: 208, name: "NotifyBrokerOfCredit", type: :boolean}
+  def by_tag(209), do: %{tag: 209, name: "AllocHandlInst", type: :int}
+  def by_tag(210), do: %{tag: 210, name: "MaxShow", type: :qty}
+  def by_tag(211), do: %{tag: 211, name: "PegDifference", type: :price}
+  def by_tag(212), do: %{tag: 212, name: "XmlDataLen", type: :length}
+  def by_tag(213), do: %{tag: 213, name: "XmlData", type: :data}
+  def by_tag(214), do: %{tag: 214, name: "SettlInstRefID", type: :string}
+  def by_tag(215), do: %{tag: 215, name: "NoRoutingIDs", type: :int}
+  def by_tag(216), do: %{tag: 216, name: "RoutingType", type: :int}
+  def by_tag(217), do: %{tag: 217, name: "RoutingID", type: :string}
+  def by_tag(218), do: %{tag: 218, name: "SpreadToBenchmark", type: :price}
+  def by_tag(219), do: %{tag: 219, name: "Benchmark", type: :char}
+  def by_tag(223), do: %{tag: 223, name: "CouponRate", type: :float}
+  def by_tag(231), do: %{tag: 231, name: "ContractMultiplier", type: :float}
+  def by_tag(262), do: %{tag: 262, name: "MDReqID", type: :string}
+  def by_tag(263), do: %{tag: 263, name: "SubscriptionRequestType", type: :char}
+  def by_tag(264), do: %{tag: 264, name: "MarketDepth", type: :int}
+  def by_tag(265), do: %{tag: 265, name: "MDUpdateType", type: :int}
+  def by_tag(266), do: %{tag: 266, name: "AggregatedBook", type: :boolean}
+  def by_tag(267), do: %{tag: 267, name: "NoMDEntryTypes", type: :int}
+  def by_tag(268), do: %{tag: 268, name: "NoMDEntries", type: :int}
+  def by_tag(269), do: %{tag: 269, name: "MDEntryType", type: :char}
+  def by_tag(270), do: %{tag: 270, name: "MDEntryPx", type: :price}
+  def by_tag(271), do: %{tag: 271, name: "MDEntrySize", type: :qty}
+  def by_tag(272), do: %{tag: 272, name: "MDEntryDate", type: :string}
+  def by_tag(273), do: %{tag: 273, name: "MDEntryTime", type: :utc_time_only}
+  def by_tag(274), do: %{tag: 274, name: "TickDirection", type: :char}
+  def by_tag(275), do: %{tag: 275, name: "MDMkt", type: :exchange}
+  def by_tag(276), do: %{tag: 276, name: "QuoteCondition", type: :multiple_char_value}
+  def by_tag(277), do: %{tag: 277, name: "TradeCondition", type: :multiple_char_value}
+  def by_tag(278), do: %{tag: 278, name: "MDEntryID", type: :string}
+  def by_tag(279), do: %{tag: 279, name: "MDUpdateAction", type: :char}
+  def by_tag(280), do: %{tag: 280, name: "MDEntryRefID", type: :string}
+  def by_tag(281), do: %{tag: 281, name: "MDReqRejReason", type: :char}
+  def by_tag(282), do: %{tag: 282, name: "MDEntryOriginator", type: :string}
+  def by_tag(283), do: %{tag: 283, name: "LocationID", type: :string}
+  def by_tag(284), do: %{tag: 284, name: "DeskID", type: :string}
+  def by_tag(285), do: %{tag: 285, name: "DeleteReason", type: :char}
+  def by_tag(286), do: %{tag: 286, name: "OpenCloseSettleFlag", type: :char}
+  def by_tag(287), do: %{tag: 287, name: "SellerDays", type: :int}
+  def by_tag(288), do: %{tag: 288, name: "MDEntryBuyer", type: :string}
+  def by_tag(289), do: %{tag: 289, name: "MDEntrySeller", type: :string}
+  def by_tag(290), do: %{tag: 290, name: "MDEntryPositionNo", type: :int}
+  def by_tag(291), do: %{tag: 291, name: "FinancialStatus", type: :char}
+  def by_tag(292), do: %{tag: 292, name: "CorporateAction", type: :char}
+  def by_tag(293), do: %{tag: 293, name: "DefBidSize", type: :qty}
+  def by_tag(294), do: %{tag: 294, name: "DefOfferSize", type: :qty}
+  def by_tag(295), do: %{tag: 295, name: "NoQuoteEntries", type: :int}
+  def by_tag(296), do: %{tag: 296, name: "NoQuoteSets", type: :int}
+  def by_tag(297), do: %{tag: 297, name: "QuoteAckStatus", type: :int}
+  def by_tag(298), do: %{tag: 298, name: "QuoteCancelType", type: :int}
+  def by_tag(299), do: %{tag: 299, name: "QuoteEntryID", type: :string}
+  def by_tag(300), do: %{tag: 300, name: "QuoteRejectReason", type: :int}
+  def by_tag(301), do: %{tag: 301, name: "QuoteResponseLevel", type: :int}
+  def by_tag(302), do: %{tag: 302, name: "QuoteSetID", type: :string}
+  def by_tag(303), do: %{tag: 303, name: "QuoteRequestType", type: :int}
+  def by_tag(304), do: %{tag: 304, name: "TotQuoteEntries", type: :int}
+  def by_tag(305), do: %{tag: 305, name: "UnderlyingIDSource", type: :string}
+  def by_tag(306), do: %{tag: 306, name: "UnderlyingIssuer", type: :string}
+  def by_tag(307), do: %{tag: 307, name: "UnderlyingSecurityDesc", type: :string}
+  def by_tag(308), do: %{tag: 308, name: "UnderlyingSecurityExchange", type: :exchange}
+  def by_tag(309), do: %{tag: 309, name: "UnderlyingSecurityID", type: :string}
+  def by_tag(310), do: %{tag: 310, name: "UnderlyingSecurityType", type: :string}
+  def by_tag(311), do: %{tag: 311, name: "UnderlyingSymbol", type: :string}
+  def by_tag(312), do: %{tag: 312, name: "UnderlyingSymbolSfx", type: :string}
+  def by_tag(313), do: %{tag: 313, name: "UnderlyingMaturityMonthYear", type: :month_year}
+  def by_tag(314), do: %{tag: 314, name: "UnderlyingMaturityDay", type: :day_of_month}
+  def by_tag(315), do: %{tag: 315, name: "UnderlyingPutOrCall", type: :int}
+  def by_tag(316), do: %{tag: 316, name: "UnderlyingStrikePrice", type: :price}
+  def by_tag(317), do: %{tag: 317, name: "UnderlyingOptAttribute", type: :char}
+  def by_tag(318), do: %{tag: 318, name: "UnderlyingCurrency", type: :currency}
+  def by_tag(319), do: %{tag: 319, name: "RatioQty", type: :qty}
+  def by_tag(320), do: %{tag: 320, name: "SecurityReqID", type: :string}
+  def by_tag(321), do: %{tag: 321, name: "SecurityRequestType", type: :int}
+  def by_tag(322), do: %{tag: 322, name: "SecurityResponseID", type: :string}
+  def by_tag(323), do: %{tag: 323, name: "SecurityResponseType", type: :int}
+  def by_tag(324), do: %{tag: 324, name: "SecurityStatusReqID", type: :string}
+  def by_tag(325), do: %{tag: 325, name: "UnsolicitedIndicator", type: :boolean}
+  def by_tag(326), do: %{tag: 326, name: "SecurityTradingStatus", type: :int}
+  def by_tag(327), do: %{tag: 327, name: "HaltReasonChar", type: :char}
+  def by_tag(328), do: %{tag: 328, name: "InViewOfCommon", type: :boolean}
+  def by_tag(329), do: %{tag: 329, name: "DueToRelated", type: :boolean}
+  def by_tag(330), do: %{tag: 330, name: "BuyVolume", type: :qty}
+  def by_tag(331), do: %{tag: 331, name: "SellVolume", type: :qty}
+  def by_tag(332), do: %{tag: 332, name: "HighPx", type: :price}
+  def by_tag(333), do: %{tag: 333, name: "LowPx", type: :price}
+  def by_tag(334), do: %{tag: 334, name: "Adjustment", type: :int}
+  def by_tag(335), do: %{tag: 335, name: "TradSesReqID", type: :string}
+  def by_tag(336), do: %{tag: 336, name: "TradingSessionID", type: :string}
+  def by_tag(337), do: %{tag: 337, name: "ContraTrader", type: :string}
+  def by_tag(338), do: %{tag: 338, name: "TradSesMethod", type: :int}
+  def by_tag(339), do: %{tag: 339, name: "TradSesMode", type: :int}
+  def by_tag(340), do: %{tag: 340, name: "TradSesStatus", type: :int}
+  def by_tag(341), do: %{tag: 341, name: "TradSesStartTime", type: :utc_timestamp}
+  def by_tag(342), do: %{tag: 342, name: "TradSesOpenTime", type: :utc_timestamp}
+  def by_tag(343), do: %{tag: 343, name: "TradSesPreCloseTime", type: :utc_timestamp}
+  def by_tag(344), do: %{tag: 344, name: "TradSesCloseTime", type: :utc_timestamp}
+  def by_tag(345), do: %{tag: 345, name: "TradSesEndTime", type: :utc_timestamp}
+  def by_tag(346), do: %{tag: 346, name: "NumberOfOrders", type: :int}
+  def by_tag(347), do: %{tag: 347, name: "MessageEncoding", type: :string}
+  def by_tag(348), do: %{tag: 348, name: "EncodedIssuerLen", type: :length}
+  def by_tag(349), do: %{tag: 349, name: "EncodedIssuer", type: :data}
+  def by_tag(350), do: %{tag: 350, name: "EncodedSecurityDescLen", type: :length}
+  def by_tag(351), do: %{tag: 351, name: "EncodedSecurityDesc", type: :data}
+  def by_tag(352), do: %{tag: 352, name: "EncodedListExecInstLen", type: :length}
+  def by_tag(353), do: %{tag: 353, name: "EncodedListExecInst", type: :data}
+  def by_tag(354), do: %{tag: 354, name: "EncodedTextLen", type: :length}
+  def by_tag(355), do: %{tag: 355, name: "EncodedText", type: :data}
+  def by_tag(356), do: %{tag: 356, name: "EncodedSubjectLen", type: :length}
+  def by_tag(357), do: %{tag: 357, name: "EncodedSubject", type: :data}
+  def by_tag(358), do: %{tag: 358, name: "EncodedHeadlineLen", type: :length}
+  def by_tag(359), do: %{tag: 359, name: "EncodedHeadline", type: :data}
+  def by_tag(360), do: %{tag: 360, name: "EncodedAllocTextLen", type: :length}
+  def by_tag(361), do: %{tag: 361, name: "EncodedAllocText", type: :data}
+  def by_tag(362), do: %{tag: 362, name: "EncodedUnderlyingIssuerLen", type: :length}
+  def by_tag(363), do: %{tag: 363, name: "EncodedUnderlyingIssuer", type: :data}
+  def by_tag(364), do: %{tag: 364, name: "EncodedUnderlyingSecurityDescLen", type: :length}
+  def by_tag(365), do: %{tag: 365, name: "EncodedUnderlyingSecurityDesc", type: :data}
+  def by_tag(366), do: %{tag: 366, name: "AllocPrice", type: :price}
+  def by_tag(367), do: %{tag: 367, name: "QuoteSetValidUntilTime", type: :utc_timestamp}
+  def by_tag(368), do: %{tag: 368, name: "QuoteEntryRejectReason", type: :int}
+  def by_tag(369), do: %{tag: 369, name: "LastMsgSeqNumProcessed", type: :int}
+  def by_tag(370), do: %{tag: 370, name: "OnBehalfOfSendingTime", type: :utc_timestamp}
+  def by_tag(371), do: %{tag: 371, name: "RefTagID", type: :int}
+  def by_tag(372), do: %{tag: 372, name: "RefMsgType", type: :string}
+  def by_tag(373), do: %{tag: 373, name: "SessionRejectReason", type: :int}
+  def by_tag(374), do: %{tag: 374, name: "BidRequestTransType", type: :char}
+  def by_tag(375), do: %{tag: 375, name: "ContraBroker", type: :string}
+  def by_tag(376), do: %{tag: 376, name: "ComplianceID", type: :string}
+  def by_tag(377), do: %{tag: 377, name: "SolicitedFlag", type: :boolean}
+  def by_tag(378), do: %{tag: 378, name: "ExecRestatementReason", type: :int}
+  def by_tag(379), do: %{tag: 379, name: "BusinessRejectRefID", type: :string}
+  def by_tag(380), do: %{tag: 380, name: "BusinessRejectReason", type: :int}
+  def by_tag(381), do: %{tag: 381, name: "GrossTradeAmt", type: :amt}
+  def by_tag(382), do: %{tag: 382, name: "NoContraBrokers", type: :int}
+  def by_tag(383), do: %{tag: 383, name: "MaxMessageSize", type: :int}
+  def by_tag(384), do: %{tag: 384, name: "NoMsgTypes", type: :int}
+  def by_tag(385), do: %{tag: 385, name: "MsgDirection", type: :char}
+  def by_tag(386), do: %{tag: 386, name: "NoTradingSessions", type: :int}
+  def by_tag(387), do: %{tag: 387, name: "TotalVolumeTraded", type: :qty}
+  def by_tag(388), do: %{tag: 388, name: "DiscretionInst", type: :char}
+  def by_tag(389), do: %{tag: 389, name: "DiscretionOffset", type: :price}
+  def by_tag(390), do: %{tag: 390, name: "BidID", type: :string}
+  def by_tag(391), do: %{tag: 391, name: "ClientBidID", type: :string}
+  def by_tag(392), do: %{tag: 392, name: "ListName", type: :string}
+  def by_tag(393), do: %{tag: 393, name: "TotalNumSecurities", type: :int}
+  def by_tag(394), do: %{tag: 394, name: "BidType", type: :int}
+  def by_tag(395), do: %{tag: 395, name: "NumTickets", type: :int}
+  def by_tag(396), do: %{tag: 396, name: "SideValue1", type: :amt}
+  def by_tag(397), do: %{tag: 397, name: "SideValue2", type: :amt}
+  def by_tag(398), do: %{tag: 398, name: "NoBidDescriptors", type: :int}
+  def by_tag(399), do: %{tag: 399, name: "BidDescriptorType", type: :int}
+  def by_tag(400), do: %{tag: 400, name: "BidDescriptor", type: :string}
+  def by_tag(401), do: %{tag: 401, name: "SideValueInd", type: :int}
+  def by_tag(402), do: %{tag: 402, name: "LiquidityPctLow", type: :float}
+  def by_tag(403), do: %{tag: 403, name: "LiquidityPctHigh", type: :float}
+  def by_tag(404), do: %{tag: 404, name: "LiquidityValue", type: :amt}
+  def by_tag(405), do: %{tag: 405, name: "EFPTrackingError", type: :float}
+  def by_tag(406), do: %{tag: 406, name: "FairValue", type: :amt}
+  def by_tag(407), do: %{tag: 407, name: "OutsideIndexPct", type: :float}
+  def by_tag(408), do: %{tag: 408, name: "ValueOfFutures", type: :amt}
+  def by_tag(409), do: %{tag: 409, name: "LiquidityIndType", type: :int}
+  def by_tag(410), do: %{tag: 410, name: "WtAverageLiquidity", type: :float}
+  def by_tag(411), do: %{tag: 411, name: "ExchangeForPhysical", type: :boolean}
+  def by_tag(412), do: %{tag: 412, name: "OutMainCntryUIndex", type: :amt}
+  def by_tag(413), do: %{tag: 413, name: "CrossPercent", type: :float}
+  def by_tag(414), do: %{tag: 414, name: "ProgRptReqs", type: :int}
+  def by_tag(415), do: %{tag: 415, name: "ProgPeriodInterval", type: :int}
+  def by_tag(416), do: %{tag: 416, name: "IncTaxInd", type: :int}
+  def by_tag(417), do: %{tag: 417, name: "NumBidders", type: :int}
+  def by_tag(418), do: %{tag: 418, name: "TradeType", type: :char}
+  def by_tag(419), do: %{tag: 419, name: "BasisPxType", type: :char}
+  def by_tag(420), do: %{tag: 420, name: "NoBidComponents", type: :int}
+  def by_tag(421), do: %{tag: 421, name: "Country", type: :string}
+  def by_tag(422), do: %{tag: 422, name: "TotNoStrikes", type: :int}
+  def by_tag(423), do: %{tag: 423, name: "PriceType", type: :int}
+  def by_tag(424), do: %{tag: 424, name: "DayOrderQty", type: :qty}
+  def by_tag(425), do: %{tag: 425, name: "DayCumQty", type: :qty}
+  def by_tag(426), do: %{tag: 426, name: "DayAvgPx", type: :price}
+  def by_tag(427), do: %{tag: 427, name: "GTBookingInst", type: :int}
+  def by_tag(428), do: %{tag: 428, name: "NoStrikes", type: :int}
+  def by_tag(429), do: %{tag: 429, name: "ListStatusType", type: :int}
+  def by_tag(430), do: %{tag: 430, name: "NetGrossInd", type: :int}
+  def by_tag(431), do: %{tag: 431, name: "ListOrderStatus", type: :int}
+  def by_tag(432), do: %{tag: 432, name: "ExpireDate", type: :local_mkt_date}
+  def by_tag(433), do: %{tag: 433, name: "ListExecInstType", type: :char}
+  def by_tag(434), do: %{tag: 434, name: "CxlRejResponseTo", type: :char}
+  def by_tag(435), do: %{tag: 435, name: "UnderlyingCouponRate", type: :float}
+  def by_tag(436), do: %{tag: 436, name: "UnderlyingContractMultiplier", type: :float}
+  def by_tag(437), do: %{tag: 437, name: "ContraTradeQty", type: :qty}
+  def by_tag(438), do: %{tag: 438, name: "ContraTradeTime", type: :utc_timestamp}
+  def by_tag(439), do: %{tag: 439, name: "ClearingFirm", type: :string}
+  def by_tag(440), do: %{tag: 440, name: "ClearingAccount", type: :string}
+  def by_tag(441), do: %{tag: 441, name: "LiquidityNumSecurities", type: :int}
+  def by_tag(442), do: %{tag: 442, name: "MultiLegReportingType", type: :char}
+  def by_tag(443), do: %{tag: 443, name: "StrikeTime", type: :utc_timestamp}
+  def by_tag(444), do: %{tag: 444, name: "ListStatusText", type: :string}
+  def by_tag(445), do: %{tag: 445, name: "EncodedListStatusTextLen", type: :length}
+  def by_tag(446), do: %{tag: 446, name: "EncodedListStatusText", type: :data}
+  def by_tag(_), do: nil
+
+  @doc """
+  Looks up a field by its name.
+
+  Returns the field struct or nil if not found.
+  """
+  @spec by_name(String.t()) :: map() | nil
+  def by_name("Account"), do: by_tag(1)
+  def by_name("AdvId"), do: by_tag(2)
+  def by_name("AdvRefID"), do: by_tag(3)
+  def by_name("AdvSide"), do: by_tag(4)
+  def by_name("AdvTransType"), do: by_tag(5)
+  def by_name("AvgPx"), do: by_tag(6)
+  def by_name("BeginSeqNo"), do: by_tag(7)
+  def by_name("BeginString"), do: by_tag(8)
+  def by_name("BodyLength"), do: by_tag(9)
+  def by_name("CheckSum"), do: by_tag(10)
+  def by_name("ClOrdID"), do: by_tag(11)
+  def by_name("Commission"), do: by_tag(12)
+  def by_name("CommType"), do: by_tag(13)
+  def by_name("CumQty"), do: by_tag(14)
+  def by_name("Currency"), do: by_tag(15)
+  def by_name("EndSeqNo"), do: by_tag(16)
+  def by_name("ExecID"), do: by_tag(17)
+  def by_name("ExecInst"), do: by_tag(18)
+  def by_name("ExecRefID"), do: by_tag(19)
+  def by_name("ExecTransType"), do: by_tag(20)
+  def by_name("HandlInst"), do: by_tag(21)
+  def by_name("IDSource"), do: by_tag(22)
+  def by_name("IOIid"), do: by_tag(23)
+  def by_name("IOIOthSvc"), do: by_tag(24)
+  def by_name("IOIQltyInd"), do: by_tag(25)
+  def by_name("IOIRefID"), do: by_tag(26)
+  def by_name("IOIShares"), do: by_tag(27)
+  def by_name("IOITransType"), do: by_tag(28)
+  def by_name("LastCapacity"), do: by_tag(29)
+  def by_name("LastMkt"), do: by_tag(30)
+  def by_name("LastPx"), do: by_tag(31)
+  def by_name("LastShares"), do: by_tag(32)
+  def by_name("LinesOfText"), do: by_tag(33)
+  def by_name("MsgSeqNum"), do: by_tag(34)
+  def by_name("MsgType"), do: by_tag(35)
+  def by_name("NewSeqNo"), do: by_tag(36)
+  def by_name("OrderID"), do: by_tag(37)
+  def by_name("OrderQty"), do: by_tag(38)
+  def by_name("OrdStatus"), do: by_tag(39)
+  def by_name("OrdType"), do: by_tag(40)
+  def by_name("OrigClOrdID"), do: by_tag(41)
+  def by_name("OrigTime"), do: by_tag(42)
+  def by_name("PossDupFlag"), do: by_tag(43)
+  def by_name("Price"), do: by_tag(44)
+  def by_name("RefSeqNum"), do: by_tag(45)
+  def by_name("RelatdSym"), do: by_tag(46)
+  def by_name("Rule80A"), do: by_tag(47)
+  def by_name("SecurityID"), do: by_tag(48)
+  def by_name("SenderCompID"), do: by_tag(49)
+  def by_name("SenderSubID"), do: by_tag(50)
+  def by_name("SendingDate"), do: by_tag(51)
+  def by_name("SendingTime"), do: by_tag(52)
+  def by_name("Shares"), do: by_tag(53)
+  def by_name("Side"), do: by_tag(54)
+  def by_name("Symbol"), do: by_tag(55)
+  def by_name("TargetCompID"), do: by_tag(56)
+  def by_name("TargetSubID"), do: by_tag(57)
+  def by_name("Text"), do: by_tag(58)
+  def by_name("TimeInForce"), do: by_tag(59)
+  def by_name("TransactTime"), do: by_tag(60)
+  def by_name("Urgency"), do: by_tag(61)
+  def by_name("ValidUntilTime"), do: by_tag(62)
+  def by_name("SettlmntTyp"), do: by_tag(63)
+  def by_name("FutSettDate"), do: by_tag(64)
+  def by_name("SymbolSfx"), do: by_tag(65)
+  def by_name("ListID"), do: by_tag(66)
+  def by_name("ListSeqNo"), do: by_tag(67)
+  def by_name("TotNoOrders"), do: by_tag(68)
+  def by_name("ListExecInst"), do: by_tag(69)
+  def by_name("AllocID"), do: by_tag(70)
+  def by_name("AllocTransType"), do: by_tag(71)
+  def by_name("RefAllocID"), do: by_tag(72)
+  def by_name("NoOrders"), do: by_tag(73)
+  def by_name("AvgPrxPrecision"), do: by_tag(74)
+  def by_name("TradeDate"), do: by_tag(75)
+  def by_name("ExecBroker"), do: by_tag(76)
+  def by_name("OpenClose"), do: by_tag(77)
+  def by_name("NoAllocs"), do: by_tag(78)
+  def by_name("AllocAccount"), do: by_tag(79)
+  def by_name("AllocShares"), do: by_tag(80)
+  def by_name("ProcessCode"), do: by_tag(81)
+  def by_name("NoRpts"), do: by_tag(82)
+  def by_name("RptSeq"), do: by_tag(83)
+  def by_name("CxlQty"), do: by_tag(84)
+  def by_name("NoDlvyInst"), do: by_tag(85)
+  def by_name("DlvyInst"), do: by_tag(86)
+  def by_name("AllocStatus"), do: by_tag(87)
+  def by_name("AllocRejCode"), do: by_tag(88)
+  def by_name("Signature"), do: by_tag(89)
+  def by_name("SecureDataLen"), do: by_tag(90)
+  def by_name("SecureData"), do: by_tag(91)
+  def by_name("BrokerOfCredit"), do: by_tag(92)
+  def by_name("SignatureLength"), do: by_tag(93)
+  def by_name("EmailType"), do: by_tag(94)
+  def by_name("RawDataLength"), do: by_tag(95)
+  def by_name("RawData"), do: by_tag(96)
+  def by_name("PossResend"), do: by_tag(97)
+  def by_name("EncryptMethod"), do: by_tag(98)
+  def by_name("StopPx"), do: by_tag(99)
+  def by_name("ExDestination"), do: by_tag(100)
+  def by_name("CxlRejReason"), do: by_tag(102)
+  def by_name("OrdRejReason"), do: by_tag(103)
+  def by_name("IOIQualifier"), do: by_tag(104)
+  def by_name("WaveNo"), do: by_tag(105)
+  def by_name("Issuer"), do: by_tag(106)
+  def by_name("SecurityDesc"), do: by_tag(107)
+  def by_name("HeartBtInt"), do: by_tag(108)
+  def by_name("ClientID"), do: by_tag(109)
+  def by_name("MinQty"), do: by_tag(110)
+  def by_name("MaxFloor"), do: by_tag(111)
+  def by_name("TestReqID"), do: by_tag(112)
+  def by_name("ReportToExch"), do: by_tag(113)
+  def by_name("LocateReqd"), do: by_tag(114)
+  def by_name("OnBehalfOfCompID"), do: by_tag(115)
+  def by_name("OnBehalfOfSubID"), do: by_tag(116)
+  def by_name("QuoteID"), do: by_tag(117)
+  def by_name("NetMoney"), do: by_tag(118)
+  def by_name("SettlCurrAmt"), do: by_tag(119)
+  def by_name("SettlCurrency"), do: by_tag(120)
+  def by_name("ForexReq"), do: by_tag(121)
+  def by_name("OrigSendingTime"), do: by_tag(122)
+  def by_name("GapFillFlag"), do: by_tag(123)
+  def by_name("NoExecs"), do: by_tag(124)
+  def by_name("CxlType"), do: by_tag(125)
+  def by_name("ExpireTime"), do: by_tag(126)
+  def by_name("DKReason"), do: by_tag(127)
+  def by_name("DeliverToCompID"), do: by_tag(128)
+  def by_name("DeliverToSubID"), do: by_tag(129)
+  def by_name("IOINaturalFlag"), do: by_tag(130)
+  def by_name("QuoteReqID"), do: by_tag(131)
+  def by_name("BidPx"), do: by_tag(132)
+  def by_name("OfferPx"), do: by_tag(133)
+  def by_name("BidSize"), do: by_tag(134)
+  def by_name("OfferSize"), do: by_tag(135)
+  def by_name("NoMiscFees"), do: by_tag(136)
+  def by_name("MiscFeeAmt"), do: by_tag(137)
+  def by_name("MiscFeeCurr"), do: by_tag(138)
+  def by_name("MiscFeeType"), do: by_tag(139)
+  def by_name("PrevClosePx"), do: by_tag(140)
+  def by_name("ResetSeqNumFlag"), do: by_tag(141)
+  def by_name("SenderLocationID"), do: by_tag(142)
+  def by_name("TargetLocationID"), do: by_tag(143)
+  def by_name("OnBehalfOfLocationID"), do: by_tag(144)
+  def by_name("DeliverToLocationID"), do: by_tag(145)
+  def by_name("NoRelatedSym"), do: by_tag(146)
+  def by_name("Subject"), do: by_tag(147)
+  def by_name("Headline"), do: by_tag(148)
+  def by_name("URLLink"), do: by_tag(149)
+  def by_name("ExecType"), do: by_tag(150)
+  def by_name("LeavesQty"), do: by_tag(151)
+  def by_name("CashOrderQty"), do: by_tag(152)
+  def by_name("AllocAvgPx"), do: by_tag(153)
+  def by_name("AllocNetMoney"), do: by_tag(154)
+  def by_name("SettlCurrFxRate"), do: by_tag(155)
+  def by_name("SettlCurrFxRateCalc"), do: by_tag(156)
+  def by_name("NumDaysInterest"), do: by_tag(157)
+  def by_name("AccruedInterestRate"), do: by_tag(158)
+  def by_name("AccruedInterestAmt"), do: by_tag(159)
+  def by_name("SettlInstMode"), do: by_tag(160)
+  def by_name("AllocText"), do: by_tag(161)
+  def by_name("SettlInstID"), do: by_tag(162)
+  def by_name("SettlInstTransType"), do: by_tag(163)
+  def by_name("EmailThreadID"), do: by_tag(164)
+  def by_name("SettlInstSource"), do: by_tag(165)
+  def by_name("SettlLocation"), do: by_tag(166)
+  def by_name("SecurityType"), do: by_tag(167)
+  def by_name("EffectiveTime"), do: by_tag(168)
+  def by_name("StandInstDbType"), do: by_tag(169)
+  def by_name("StandInstDbName"), do: by_tag(170)
+  def by_name("StandInstDbID"), do: by_tag(171)
+  def by_name("SettlDeliveryType"), do: by_tag(172)
+  def by_name("SettlDepositoryCode"), do: by_tag(173)
+  def by_name("SettlBrkrCode"), do: by_tag(174)
+  def by_name("SettlInstCode"), do: by_tag(175)
+  def by_name("SecuritySettlAgentName"), do: by_tag(176)
+  def by_name("SecuritySettlAgentCode"), do: by_tag(177)
+  def by_name("SecuritySettlAgentAcctNum"), do: by_tag(178)
+  def by_name("SecuritySettlAgentAcctName"), do: by_tag(179)
+  def by_name("SecuritySettlAgentContactName"), do: by_tag(180)
+  def by_name("SecuritySettlAgentContactPhone"), do: by_tag(181)
+  def by_name("CashSettlAgentName"), do: by_tag(182)
+  def by_name("CashSettlAgentCode"), do: by_tag(183)
+  def by_name("CashSettlAgentAcctNum"), do: by_tag(184)
+  def by_name("CashSettlAgentAcctName"), do: by_tag(185)
+  def by_name("CashSettlAgentContactName"), do: by_tag(186)
+  def by_name("CashSettlAgentContactPhone"), do: by_tag(187)
+  def by_name("BidSpotRate"), do: by_tag(188)
+  def by_name("BidForwardPoints"), do: by_tag(189)
+  def by_name("OfferSpotRate"), do: by_tag(190)
+  def by_name("OfferForwardPoints"), do: by_tag(191)
+  def by_name("OrderQty2"), do: by_tag(192)
+  def by_name("FutSettDate2"), do: by_tag(193)
+  def by_name("LastSpotRate"), do: by_tag(194)
+  def by_name("LastForwardPoints"), do: by_tag(195)
+  def by_name("AllocLinkID"), do: by_tag(196)
+  def by_name("AllocLinkType"), do: by_tag(197)
+  def by_name("SecondaryOrderID"), do: by_tag(198)
+  def by_name("NoIOIQualifiers"), do: by_tag(199)
+  def by_name("MaturityMonthYear"), do: by_tag(200)
+  def by_name("PutOrCall"), do: by_tag(201)
+  def by_name("StrikePrice"), do: by_tag(202)
+  def by_name("CoveredOrUncovered"), do: by_tag(203)
+  def by_name("CustomerOrFirm"), do: by_tag(204)
+  def by_name("MaturityDay"), do: by_tag(205)
+  def by_name("OptAttribute"), do: by_tag(206)
+  def by_name("SecurityExchange"), do: by_tag(207)
+  def by_name("NotifyBrokerOfCredit"), do: by_tag(208)
+  def by_name("AllocHandlInst"), do: by_tag(209)
+  def by_name("MaxShow"), do: by_tag(210)
+  def by_name("PegDifference"), do: by_tag(211)
+  def by_name("XmlDataLen"), do: by_tag(212)
+  def by_name("XmlData"), do: by_tag(213)
+  def by_name("SettlInstRefID"), do: by_tag(214)
+  def by_name("NoRoutingIDs"), do: by_tag(215)
+  def by_name("RoutingType"), do: by_tag(216)
+  def by_name("RoutingID"), do: by_tag(217)
+  def by_name("SpreadToBenchmark"), do: by_tag(218)
+  def by_name("Benchmark"), do: by_tag(219)
+  def by_name("CouponRate"), do: by_tag(223)
+  def by_name("ContractMultiplier"), do: by_tag(231)
+  def by_name("MDReqID"), do: by_tag(262)
+  def by_name("SubscriptionRequestType"), do: by_tag(263)
+  def by_name("MarketDepth"), do: by_tag(264)
+  def by_name("MDUpdateType"), do: by_tag(265)
+  def by_name("AggregatedBook"), do: by_tag(266)
+  def by_name("NoMDEntryTypes"), do: by_tag(267)
+  def by_name("NoMDEntries"), do: by_tag(268)
+  def by_name("MDEntryType"), do: by_tag(269)
+  def by_name("MDEntryPx"), do: by_tag(270)
+  def by_name("MDEntrySize"), do: by_tag(271)
+  def by_name("MDEntryDate"), do: by_tag(272)
+  def by_name("MDEntryTime"), do: by_tag(273)
+  def by_name("TickDirection"), do: by_tag(274)
+  def by_name("MDMkt"), do: by_tag(275)
+  def by_name("QuoteCondition"), do: by_tag(276)
+  def by_name("TradeCondition"), do: by_tag(277)
+  def by_name("MDEntryID"), do: by_tag(278)
+  def by_name("MDUpdateAction"), do: by_tag(279)
+  def by_name("MDEntryRefID"), do: by_tag(280)
+  def by_name("MDReqRejReason"), do: by_tag(281)
+  def by_name("MDEntryOriginator"), do: by_tag(282)
+  def by_name("LocationID"), do: by_tag(283)
+  def by_name("DeskID"), do: by_tag(284)
+  def by_name("DeleteReason"), do: by_tag(285)
+  def by_name("OpenCloseSettleFlag"), do: by_tag(286)
+  def by_name("SellerDays"), do: by_tag(287)
+  def by_name("MDEntryBuyer"), do: by_tag(288)
+  def by_name("MDEntrySeller"), do: by_tag(289)
+  def by_name("MDEntryPositionNo"), do: by_tag(290)
+  def by_name("FinancialStatus"), do: by_tag(291)
+  def by_name("CorporateAction"), do: by_tag(292)
+  def by_name("DefBidSize"), do: by_tag(293)
+  def by_name("DefOfferSize"), do: by_tag(294)
+  def by_name("NoQuoteEntries"), do: by_tag(295)
+  def by_name("NoQuoteSets"), do: by_tag(296)
+  def by_name("QuoteAckStatus"), do: by_tag(297)
+  def by_name("QuoteCancelType"), do: by_tag(298)
+  def by_name("QuoteEntryID"), do: by_tag(299)
+  def by_name("QuoteRejectReason"), do: by_tag(300)
+  def by_name("QuoteResponseLevel"), do: by_tag(301)
+  def by_name("QuoteSetID"), do: by_tag(302)
+  def by_name("QuoteRequestType"), do: by_tag(303)
+  def by_name("TotQuoteEntries"), do: by_tag(304)
+  def by_name("UnderlyingIDSource"), do: by_tag(305)
+  def by_name("UnderlyingIssuer"), do: by_tag(306)
+  def by_name("UnderlyingSecurityDesc"), do: by_tag(307)
+  def by_name("UnderlyingSecurityExchange"), do: by_tag(308)
+  def by_name("UnderlyingSecurityID"), do: by_tag(309)
+  def by_name("UnderlyingSecurityType"), do: by_tag(310)
+  def by_name("UnderlyingSymbol"), do: by_tag(311)
+  def by_name("UnderlyingSymbolSfx"), do: by_tag(312)
+  def by_name("UnderlyingMaturityMonthYear"), do: by_tag(313)
+  def by_name("UnderlyingMaturityDay"), do: by_tag(314)
+  def by_name("UnderlyingPutOrCall"), do: by_tag(315)
+  def by_name("UnderlyingStrikePrice"), do: by_tag(316)
+  def by_name("UnderlyingOptAttribute"), do: by_tag(317)
+  def by_name("UnderlyingCurrency"), do: by_tag(318)
+  def by_name("RatioQty"), do: by_tag(319)
+  def by_name("SecurityReqID"), do: by_tag(320)
+  def by_name("SecurityRequestType"), do: by_tag(321)
+  def by_name("SecurityResponseID"), do: by_tag(322)
+  def by_name("SecurityResponseType"), do: by_tag(323)
+  def by_name("SecurityStatusReqID"), do: by_tag(324)
+  def by_name("UnsolicitedIndicator"), do: by_tag(325)
+  def by_name("SecurityTradingStatus"), do: by_tag(326)
+  def by_name("HaltReasonChar"), do: by_tag(327)
+  def by_name("InViewOfCommon"), do: by_tag(328)
+  def by_name("DueToRelated"), do: by_tag(329)
+  def by_name("BuyVolume"), do: by_tag(330)
+  def by_name("SellVolume"), do: by_tag(331)
+  def by_name("HighPx"), do: by_tag(332)
+  def by_name("LowPx"), do: by_tag(333)
+  def by_name("Adjustment"), do: by_tag(334)
+  def by_name("TradSesReqID"), do: by_tag(335)
+  def by_name("TradingSessionID"), do: by_tag(336)
+  def by_name("ContraTrader"), do: by_tag(337)
+  def by_name("TradSesMethod"), do: by_tag(338)
+  def by_name("TradSesMode"), do: by_tag(339)
+  def by_name("TradSesStatus"), do: by_tag(340)
+  def by_name("TradSesStartTime"), do: by_tag(341)
+  def by_name("TradSesOpenTime"), do: by_tag(342)
+  def by_name("TradSesPreCloseTime"), do: by_tag(343)
+  def by_name("TradSesCloseTime"), do: by_tag(344)
+  def by_name("TradSesEndTime"), do: by_tag(345)
+  def by_name("NumberOfOrders"), do: by_tag(346)
+  def by_name("MessageEncoding"), do: by_tag(347)
+  def by_name("EncodedIssuerLen"), do: by_tag(348)
+  def by_name("EncodedIssuer"), do: by_tag(349)
+  def by_name("EncodedSecurityDescLen"), do: by_tag(350)
+  def by_name("EncodedSecurityDesc"), do: by_tag(351)
+  def by_name("EncodedListExecInstLen"), do: by_tag(352)
+  def by_name("EncodedListExecInst"), do: by_tag(353)
+  def by_name("EncodedTextLen"), do: by_tag(354)
+  def by_name("EncodedText"), do: by_tag(355)
+  def by_name("EncodedSubjectLen"), do: by_tag(356)
+  def by_name("EncodedSubject"), do: by_tag(357)
+  def by_name("EncodedHeadlineLen"), do: by_tag(358)
+  def by_name("EncodedHeadline"), do: by_tag(359)
+  def by_name("EncodedAllocTextLen"), do: by_tag(360)
+  def by_name("EncodedAllocText"), do: by_tag(361)
+  def by_name("EncodedUnderlyingIssuerLen"), do: by_tag(362)
+  def by_name("EncodedUnderlyingIssuer"), do: by_tag(363)
+  def by_name("EncodedUnderlyingSecurityDescLen"), do: by_tag(364)
+  def by_name("EncodedUnderlyingSecurityDesc"), do: by_tag(365)
+  def by_name("AllocPrice"), do: by_tag(366)
+  def by_name("QuoteSetValidUntilTime"), do: by_tag(367)
+  def by_name("QuoteEntryRejectReason"), do: by_tag(368)
+  def by_name("LastMsgSeqNumProcessed"), do: by_tag(369)
+  def by_name("OnBehalfOfSendingTime"), do: by_tag(370)
+  def by_name("RefTagID"), do: by_tag(371)
+  def by_name("RefMsgType"), do: by_tag(372)
+  def by_name("SessionRejectReason"), do: by_tag(373)
+  def by_name("BidRequestTransType"), do: by_tag(374)
+  def by_name("ContraBroker"), do: by_tag(375)
+  def by_name("ComplianceID"), do: by_tag(376)
+  def by_name("SolicitedFlag"), do: by_tag(377)
+  def by_name("ExecRestatementReason"), do: by_tag(378)
+  def by_name("BusinessRejectRefID"), do: by_tag(379)
+  def by_name("BusinessRejectReason"), do: by_tag(380)
+  def by_name("GrossTradeAmt"), do: by_tag(381)
+  def by_name("NoContraBrokers"), do: by_tag(382)
+  def by_name("MaxMessageSize"), do: by_tag(383)
+  def by_name("NoMsgTypes"), do: by_tag(384)
+  def by_name("MsgDirection"), do: by_tag(385)
+  def by_name("NoTradingSessions"), do: by_tag(386)
+  def by_name("TotalVolumeTraded"), do: by_tag(387)
+  def by_name("DiscretionInst"), do: by_tag(388)
+  def by_name("DiscretionOffset"), do: by_tag(389)
+  def by_name("BidID"), do: by_tag(390)
+  def by_name("ClientBidID"), do: by_tag(391)
+  def by_name("ListName"), do: by_tag(392)
+  def by_name("TotalNumSecurities"), do: by_tag(393)
+  def by_name("BidType"), do: by_tag(394)
+  def by_name("NumTickets"), do: by_tag(395)
+  def by_name("SideValue1"), do: by_tag(396)
+  def by_name("SideValue2"), do: by_tag(397)
+  def by_name("NoBidDescriptors"), do: by_tag(398)
+  def by_name("BidDescriptorType"), do: by_tag(399)
+  def by_name("BidDescriptor"), do: by_tag(400)
+  def by_name("SideValueInd"), do: by_tag(401)
+  def by_name("LiquidityPctLow"), do: by_tag(402)
+  def by_name("LiquidityPctHigh"), do: by_tag(403)
+  def by_name("LiquidityValue"), do: by_tag(404)
+  def by_name("EFPTrackingError"), do: by_tag(405)
+  def by_name("FairValue"), do: by_tag(406)
+  def by_name("OutsideIndexPct"), do: by_tag(407)
+  def by_name("ValueOfFutures"), do: by_tag(408)
+  def by_name("LiquidityIndType"), do: by_tag(409)
+  def by_name("WtAverageLiquidity"), do: by_tag(410)
+  def by_name("ExchangeForPhysical"), do: by_tag(411)
+  def by_name("OutMainCntryUIndex"), do: by_tag(412)
+  def by_name("CrossPercent"), do: by_tag(413)
+  def by_name("ProgRptReqs"), do: by_tag(414)
+  def by_name("ProgPeriodInterval"), do: by_tag(415)
+  def by_name("IncTaxInd"), do: by_tag(416)
+  def by_name("NumBidders"), do: by_tag(417)
+  def by_name("TradeType"), do: by_tag(418)
+  def by_name("BasisPxType"), do: by_tag(419)
+  def by_name("NoBidComponents"), do: by_tag(420)
+  def by_name("Country"), do: by_tag(421)
+  def by_name("TotNoStrikes"), do: by_tag(422)
+  def by_name("PriceType"), do: by_tag(423)
+  def by_name("DayOrderQty"), do: by_tag(424)
+  def by_name("DayCumQty"), do: by_tag(425)
+  def by_name("DayAvgPx"), do: by_tag(426)
+  def by_name("GTBookingInst"), do: by_tag(427)
+  def by_name("NoStrikes"), do: by_tag(428)
+  def by_name("ListStatusType"), do: by_tag(429)
+  def by_name("NetGrossInd"), do: by_tag(430)
+  def by_name("ListOrderStatus"), do: by_tag(431)
+  def by_name("ExpireDate"), do: by_tag(432)
+  def by_name("ListExecInstType"), do: by_tag(433)
+  def by_name("CxlRejResponseTo"), do: by_tag(434)
+  def by_name("UnderlyingCouponRate"), do: by_tag(435)
+  def by_name("UnderlyingContractMultiplier"), do: by_tag(436)
+  def by_name("ContraTradeQty"), do: by_tag(437)
+  def by_name("ContraTradeTime"), do: by_tag(438)
+  def by_name("ClearingFirm"), do: by_tag(439)
+  def by_name("ClearingAccount"), do: by_tag(440)
+  def by_name("LiquidityNumSecurities"), do: by_tag(441)
+  def by_name("MultiLegReportingType"), do: by_tag(442)
+  def by_name("StrikeTime"), do: by_tag(443)
+  def by_name("ListStatusText"), do: by_tag(444)
+  def by_name("EncodedListStatusTextLen"), do: by_tag(445)
+  def by_name("EncodedListStatusText"), do: by_tag(446)
+  def by_name(_), do: nil
+end

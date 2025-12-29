@@ -9,9 +9,7 @@ defmodule FastFix.MixProject do
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       elixirc_options: [warnings_as_errors: true],
-      dialyzer: [
-        plt_add_apps: [:mix]
-      ],
+      dialyzer: [plt_add_apps: [:mix]],
       deps: deps()
     ]
   end
