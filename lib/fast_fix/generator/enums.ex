@@ -24,14 +24,22 @@ defmodule FastFix.Generator.Enums do
 
       iex> {:ok, spec} = Parser.parse_file("priv/specs/FIX44.xml")
       iex> code = Enums.generate(spec, "FIX44")
-      iex> String.contains?(code, "defenum :side")
+      iex> String.contains?(code, "def to_wire(:side,")
       true
 
   """
   @spec generate(FixSpec.t(), String.t()) :: String.t()
   def generate(%FixSpec{} = spec, version_id) do
     module_name = module_name(version_id)
-    enum_defs = generate_enum_definitions(spec)
+
+    enum_fields =
+      spec.fields
+      |> Map.values()
+      |> Enum.filter(&has_enum_values?/1)
+      |> Enum.sort_by(& &1.tag)
+
+    to_wire_clauses = generate_to_wire_clauses(enum_fields)
+    from_wire_clauses = generate_from_wire_clauses(enum_fields)
 
     """
     defmodule #{module_name} do
@@ -42,9 +50,23 @@ defmodule FastFix.Generator.Enums do
       Generated from FIX XML specification.
       \"\"\"
 
-      import SimpleEnum, only: [defenum: 2]
+      @doc \"\"\"
+      Converts an enum atom to its wire value.
 
-    #{enum_defs}
+      Returns the wire value string or nil if not found.
+      \"\"\"
+      @spec to_wire(atom(), atom()) :: String.t() | nil
+    #{to_wire_clauses}
+      def to_wire(_, _), do: nil
+
+      @doc \"\"\"
+      Converts a wire value to its enum atom.
+
+      Returns the atom or nil if not found.
+      \"\"\"
+      @spec from_wire(atom(), String.t()) :: atom() | nil
+    #{from_wire_clauses}
+      def from_wire(_, _), do: nil
     end
     """
   end
@@ -66,27 +88,40 @@ defmodule FastFix.Generator.Enums do
 
   ## Private Functions
 
-  defp generate_enum_definitions(spec) do
-    spec.fields
-    |> Map.values()
-    |> Enum.filter(&has_enum_values?/1)
-    |> Enum.sort_by(& &1.tag)
-    |> Enum.map_join("\n", &generate_enum_def/1)
+  defp generate_to_wire_clauses(enum_fields) do
+    Enum.map_join(enum_fields, "\n", &generate_to_wire_clause/1)
   end
 
-  defp has_enum_values?(field), do: field.values != []
-
-  defp generate_enum_def(field) do
+  defp generate_to_wire_clause(field) do
     snake_name = Macro.underscore(field.name)
 
-    values =
+    clauses =
       field.values
       |> Enum.sort_by(& &1.wire_value)
       |> deduplicate_atoms()
-      |> Enum.map_join(", ", &format_enum_value/1)
+      |> Enum.map_join("\n", fn enum_value ->
+        "  def to_wire(:#{snake_name}, #{inspect(enum_value.atom)}), do: #{inspect(enum_value.wire_value)}"
+      end)
 
-    "  @doc \"\"\"\n  Enum for field #{field.name} (tag #{field.tag}).\n  \"\"\"\n  defenum :#{snake_name}, #{values}"
+    clauses
   end
+
+  defp generate_from_wire_clauses(enum_fields) do
+    Enum.map_join(enum_fields, "\n", &generate_from_wire_clause/1)
+  end
+
+  defp generate_from_wire_clause(field) do
+    snake_name = Macro.underscore(field.name)
+
+    field.values
+    |> Enum.sort_by(& &1.wire_value)
+    |> deduplicate_atoms()
+    |> Enum.map_join("\n", fn enum_value ->
+      "  def from_wire(:#{snake_name}, #{inspect(enum_value.wire_value)}), do: #{inspect(enum_value.atom)}"
+    end)
+  end
+
+  defp has_enum_values?(field), do: field.values != []
 
   defp deduplicate_atoms(values) do
     {result, _seen} =
@@ -105,9 +140,5 @@ defmodule FastFix.Generator.Enums do
       end)
 
     Enum.reverse(result)
-  end
-
-  defp format_enum_value(enum_value) do
-    "#{enum_value.atom}: #{inspect(enum_value.wire_value)}"
   end
 end

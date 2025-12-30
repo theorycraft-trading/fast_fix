@@ -4,9 +4,10 @@ defmodule FastFix do
 
   This library provides:
 
-  - **Spec Ingestion**: Parse FIX XML specs into Elixir data structures
-  - **Code Generation**: Generate type-safe Elixir modules for FIX messages
-  - **DSL**: Build FIX messages using field names and symbolic enum values
+    - **Spec Ingestion**: Parse FIX XML specs into Elixir data structures
+    - **Code Generation**: Generate type-safe Elixir modules for FIX messages
+    - **DSL**: Build FIX messages using field names and symbolic enum values
+    - **Codec**: Serialize and deserialize FIX messages
 
   ## Quick Start
 
@@ -24,9 +25,9 @@ defmodule FastFix do
 
   ## Supported FIX Versions
 
-  - FIX 4.0, 4.1, 4.2, 4.3, 4.4
-  - FIX 5.0, 5.0 SP1, 5.0 SP2
-  - FIXT 1.1
+    - FIX 4.0, 4.1, 4.2, 4.3, 4.4
+    - FIX 5.0, 5.0 SP1, 5.0 SP2
+    - FIXT 1.1
 
   ## Configuration
 
@@ -48,9 +49,39 @@ defmodule FastFix do
 
   The library is organized in layers:
 
-  1. `FastFix.Spec` - XML parsing and internal representation
-  2. `FastFix.Generator` - Code generation from parsed specs
-  3. `FastFix.DSL` - Ergonomic message construction
-  4. `FastFix.Specs.*` - Generated modules (committed to repository)
+    1. `FastFix.Spec` - XML parsing and internal representation
+    2. `FastFix.Generator` - Code generation from parsed specs
+    3. `FastFix.DSL` - Ergonomic message construction
+    4. `FastFix.Codec` - Message serialization/deserialization
+    5. `FastFix.Specs.*` - Generated modules (committed to repository)
+
   """
+
+  @typedoc """
+  Supported FIX protocol versions.
+
+    - `:fix40` - FIX 4.0
+    - `:fix41` - FIX 4.1
+    - `:fix42` - FIX 4.2
+    - `:fix43` - FIX 4.3
+    - `:fix44` - FIX 4.4
+    - `:fix50` - FIX 5.0
+    - `:fix50sp1` - FIX 5.0 SP1
+    - `:fix50sp2` - FIX 5.0 SP2
+    - `:fixt11` - FIXT 1.1
+
+  """
+  @type version ::
+          :fix40
+          | :fix41
+          | :fix42
+          | :fix43
+          | :fix44
+          | :fix50
+          | :fix50sp1
+          | :fix50sp2
+          | :fixt11
+
+  @doc false
+  defdelegate versions(), to: FastFix.Spec.Loader
 end

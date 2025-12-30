@@ -4,42 +4,39 @@ defmodule FastFix.Spec.FieldTypes do
   # FIX field type mapping from XML type strings to atoms.
   # Internal module used by the parser.
 
-  import SimpleEnum, only: [defenum: 2]
-
-  defenum :field_type,
-    string: "STRING",
-    char: "CHAR",
-    int: "INT",
-    float: "FLOAT",
-    qty: "QTY",
-    price: "PRICE",
-    amt: "AMT",
-    percentage: "PERCENTAGE",
-    boolean: "BOOLEAN",
-    utc_timestamp: "UTCTIMESTAMP",
-    utc_time_only: "UTCTIMEONLY",
-    utc_date_only: "UTCDATEONLY",
-    local_mkt_date: "LOCALMKTDATE",
-    month_year: "MONTHYEAR",
-    day_of_month: "DAYOFMONTH",
-    currency: "CURRENCY",
-    exchange: "EXCHANGE",
-    country: "COUNTRY",
-    data: "DATA",
-    length: "LENGTH",
-    num_in_group: "NUMINGROUP",
-    seq_num: "SEQNUM",
-    tag_num: "TAGNUM",
-    multiple_char_value: "MULTIPLECHARVALUE",
-    multiple_string_value: "MULTIPLESTRINGVALUE",
-    xml_data: "XMLDATA",
-    language: "LANGUAGE",
-    tenor: "TENOR"
-
-  # Aliases for alternative type names in FIX specs
-  defenum :field_type_alias,
-    multiple_char_value: "MULTIPLEVALUESTRING",
-    price: "PRICEOFFSET",
-    utc_time_only: "TZTIMEONLY",
-    utc_timestamp: "TZTIMESTAMP"
+  @spec from_wire(String.t()) :: atom() | nil
+  def from_wire("STRING"), do: :string
+  def from_wire("CHAR"), do: :char
+  def from_wire("INT"), do: :int
+  def from_wire("FLOAT"), do: :float
+  def from_wire("QTY"), do: :qty
+  def from_wire("PRICE"), do: :price
+  def from_wire("AMT"), do: :amt
+  def from_wire("PERCENTAGE"), do: :percentage
+  def from_wire("BOOLEAN"), do: :boolean
+  def from_wire("UTCTIMESTAMP"), do: :utc_timestamp
+  def from_wire("UTCTIMEONLY"), do: :utc_time_only
+  def from_wire("UTCDATEONLY"), do: :utc_date_only
+  def from_wire("LOCALMKTDATE"), do: :local_mkt_date
+  def from_wire("MONTHYEAR"), do: :month_year
+  def from_wire("DAYOFMONTH"), do: :day_of_month
+  def from_wire("CURRENCY"), do: :currency
+  def from_wire("EXCHANGE"), do: :exchange
+  def from_wire("COUNTRY"), do: :country
+  def from_wire("DATA"), do: :data
+  def from_wire("LENGTH"), do: :length
+  def from_wire("NUMINGROUP"), do: :num_in_group
+  def from_wire("SEQNUM"), do: :seq_num
+  def from_wire("TAGNUM"), do: :tag_num
+  def from_wire("MULTIPLECHARVALUE"), do: :multiple_char_value
+  def from_wire("MULTIPLESTRINGVALUE"), do: :multiple_string_value
+  def from_wire("XMLDATA"), do: :xml_data
+  def from_wire("LANGUAGE"), do: :language
+  def from_wire("TENOR"), do: :tenor
+  # Aliases
+  def from_wire("MULTIPLEVALUESTRING"), do: :multiple_char_value
+  def from_wire("PRICEOFFSET"), do: :price
+  def from_wire("TZTIMEONLY"), do: :utc_time_only
+  def from_wire("TZTIMESTAMP"), do: :utc_timestamp
+  def from_wire(_), do: nil
 end

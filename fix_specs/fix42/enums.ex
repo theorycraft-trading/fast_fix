@@ -6,1026 +6,1277 @@ defmodule FastFix.Specs.FIX42.Enums do
   Generated from FIX XML specification.
   """
 
-  import SimpleEnum, only: [defenum: 2]
-
-  @doc """
-  Enum for field AdvSide (tag 4).
-  """
-  defenum :adv_side, buy: "B", sell: "S", trade: "T", cross: "X"
-
-  @doc """
-  Enum for field AdvTransType (tag 5).
-  """
-  defenum :adv_trans_type, cancel: "C", new: "N", replace: "R"
-
-  @doc """
-  Enum for field CommType (tag 13).
-  """
-  defenum :comm_type, per_unit: "1", percent: "2", absolute: "3"
-
-  @doc """
-  Enum for field ExecInst (tag 18).
-  """
-  defenum :exec_inst,
-    stay_on_offer_side: "0",
-    not_held: "1",
-    work: "2",
-    go_along: "3",
-    over_the_day: "4",
-    held: "5",
-    participate_do_not_initiate: "6",
-    strict_scale: "7",
-    try_to_scale: "8",
-    stay_on_bid_side: "9",
-    no_cross: "A",
-    ok_to_cross: "B",
-    call_first: "C",
-    percent_of_volume: "D",
-    do_not_increase: "E",
-    do_not_reduce: "F",
-    all_or_none: "G",
-    institutions_only: "I",
-    last_peg: "L",
-    mid_price_peg: "M",
-    non_negotiable: "N",
-    opening_peg: "O",
-    market_peg: "P",
-    primary_peg: "R",
-    suspend: "S",
-    fixed_peg_to_local_best_bid_or_offer_at_time_of_order: "T",
-    customer_display_instruction: "U",
-    netting: "V",
-    peg_to_vwap: "W"
-
-  @doc """
-  Enum for field ExecTransType (tag 20).
-  """
-  defenum :exec_trans_type, new: "0", cancel: "1", correct: "2", status: "3"
-
-  @doc """
-  Enum for field HandlInst (tag 21).
-  """
-  defenum :handl_inst,
-    automated_execution_no_intervention: "1",
-    automated_execution_intervention_ok: "2",
-    manual_order: "3"
-
-  @doc """
-  Enum for field IDSource (tag 22).
-  """
-  defenum :id_source,
-    cusip: "1",
-    sedol: "2",
-    quik: "3",
-    isin_number: "4",
-    ric_code: "5",
-    iso_currency_code: "6",
-    iso_country_code: "7",
-    exchange_symbol: "8",
-    consolidated_tape_association: "9"
-
-  @doc """
-  Enum for field IOIQltyInd (tag 25).
-  """
-  defenum :ioi_qlty_ind, high: "H", low: "L", medium: "M"
-
-  @doc """
-  Enum for field IOIShares (tag 27).
-  """
-  defenum :ioi_shares, large: "L", medium: "M", small: "S"
-
-  @doc """
-  Enum for field IOITransType (tag 28).
-  """
-  defenum :ioi_trans_type, cancel: "C", new: "N", replace: "R"
-
-  @doc """
-  Enum for field LastCapacity (tag 29).
-  """
-  defenum :last_capacity, agent: "1", cross_as_agent: "2", cross_as_principal: "3", principal: "4"
-
-  @doc """
-  Enum for field MsgType (tag 35).
-  """
-  defenum :msg_type,
-    heartbeat: "0",
-    test_request: "1",
-    resend_request: "2",
-    reject: "3",
-    sequence_reset: "4",
-    logout: "5",
-    ioi: "6",
-    advertisement: "7",
-    execution_report: "8",
-    order_cancel_reject: "9",
-    logon: "A",
-    news: "B",
-    email: "C",
-    new_order_single: "D",
-    new_order_list: "E",
-    order_cancel_request: "F",
-    order_cancel_replace_request: "G",
-    order_status_request: "H",
-    allocation_instruction: "J",
-    list_cancel_request: "K",
-    list_execute: "L",
-    list_status_request: "M",
-    list_status: "N",
-    allocation_instruction_ack: "P",
-    dont_know_trade: "Q",
-    quote_request: "R",
-    quote: "S",
-    settlement_instructions: "T",
-    market_data_request: "V",
-    market_data_snapshot_full_refresh: "W",
-    market_data_incremental_refresh: "X",
-    market_data_request_reject: "Y",
-    quote_cancel: "Z",
-    quote_status_request: "a",
-    mass_quote_acknowledgement: "b",
-    security_definition_request: "c",
-    security_definition: "d",
-    security_status_request: "e",
-    security_status: "f",
-    trading_session_status_request: "g",
-    trading_session_status: "h",
-    mass_quote: "i",
-    business_message_reject: "j",
-    bid_request: "k",
-    bid_response: "l",
-    list_strike_price: "m"
-
-  @doc """
-  Enum for field OrdStatus (tag 39).
-  """
-  defenum :ord_status,
-    new: "0",
-    partially_filled: "1",
-    filled: "2",
-    done_for_day: "3",
-    canceled: "4",
-    replaced: "5",
-    pending_cancel: "6",
-    stopped: "7",
-    rejected: "8",
-    suspended: "9",
-    pending_new: "A",
-    calculated: "B",
-    expired: "C",
-    accepted_for_bidding: "D",
-    pending_replace: "E"
-
-  @doc """
-  Enum for field OrdType (tag 40).
-  """
-  defenum :ord_type,
-    market: "1",
-    limit: "2",
-    stop: "3",
-    stop_limit: "4",
-    market_on_close: "5",
-    with_or_without: "6",
-    limit_or_better: "7",
-    limit_with_or_without: "8",
-    on_basis: "9",
-    on_close: "A",
-    limit_on_close: "B",
-    forex_market: "C",
-    previously_quoted: "D",
-    previously_indicated: "E",
-    forex_limit: "F",
-    forex_swap: "G",
-    forex_previously_quoted: "H",
-    funari: "I",
-    pegged: "P"
-
-  @doc """
-  Enum for field PossDupFlag (tag 43).
-  """
-  defenum :poss_dup_flag, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field Rule80A (tag 47).
-  """
-  defenum :rule80_a,
-    agency_single_order: "A",
-    short_exempt_transaction_a_type: "B",
-    proprietary_non_algo: "C",
-    program_order_member: "D",
-    short_exempt_transaction_for_principal: "E",
-    short_exempt_transaction_w_type: "F",
-    short_exempt_transaction_i_type: "H",
-    individual_investor: "I",
-    proprietary_algo: "J",
-    agency_algo: "K",
-    short_exempt_transaction_member_affliated: "L",
-    program_order_other_member: "M",
-    agent_for_other_member: "N",
-    proprietary_transaction_affiliated: "O",
-    principal: "P",
-    transaction_non_member: "R",
-    specialist_trades: "S",
-    transaction_unaffiliated_member: "T",
-    agency_index_arb: "U",
-    all_other_orders_as_agent_for_other_member: "W",
-    short_exempt_transaction_member_not_affliated: "X",
-    agency_non_algo: "Y",
-    short_exempt_transaction_non_member: "Z"
-
-  @doc """
-  Enum for field Side (tag 54).
-  """
-  defenum :side,
-    buy: "1",
-    sell: "2",
-    buy_minus: "3",
-    sell_plus: "4",
-    sell_short: "5",
-    sell_short_exempt: "6",
-    undisclosed: "7",
-    cross: "8",
-    cross_short: "9"
-
-  @doc """
-  Enum for field TimeInForce (tag 59).
-  """
-  defenum :time_in_force,
-    day: "0",
-    good_till_cancel: "1",
-    at_the_opening: "2",
-    immediate_or_cancel: "3",
-    fill_or_kill: "4",
-    good_till_crossing: "5",
-    good_till_date: "6"
-
-  @doc """
-  Enum for field Urgency (tag 61).
-  """
-  defenum :urgency, normal: "0", flash: "1", background: "2"
-
-  @doc """
-  Enum for field SettlmntTyp (tag 63).
-  """
-  defenum :settlmnt_typ,
-    regular: "0",
-    cash: "1",
-    next_day: "2",
-    t_plus2: "3",
-    t_plus3: "4",
-    t_plus4: "5",
-    future: "6",
-    when_and_if_issued: "7",
-    sellers_option: "8",
-    t_plus5: "9"
-
-  @doc """
-  Enum for field AllocTransType (tag 71).
-  """
-  defenum :alloc_trans_type,
-    new: "0",
-    replace: "1",
-    cancel: "2",
-    preliminary: "3",
-    calculated: "4",
-    calculated_without_preliminary: "5"
-
-  @doc """
-  Enum for field OpenClose (tag 77).
-  """
-  defenum :open_close, close: "C", open: "O"
-
-  @doc """
-  Enum for field ProcessCode (tag 81).
-  """
-  defenum :process_code,
-    regular: "0",
-    soft_dollar: "1",
-    step_in: "2",
-    step_out: "3",
-    soft_dollar_step_in: "4",
-    soft_dollar_step_out: "5",
-    plan_sponsor: "6"
-
-  @doc """
-  Enum for field AllocStatus (tag 87).
-  """
-  defenum :alloc_status,
-    accepted: "0",
-    block_level_reject: "1",
-    account_level_reject: "2",
-    received: "3"
-
-  @doc """
-  Enum for field AllocRejCode (tag 88).
-  """
-  defenum :alloc_rej_code,
-    unknown_account: "0",
-    incorrect_quantity: "1",
-    incorrect_averageg_price: "2",
-    unknown_executing_broker_mnemonic: "3",
-    commission_difference: "4",
-    unknown_order_id: "5",
-    unknown_list_id: "6",
-    other_see_text: "7"
-
-  @doc """
-  Enum for field EmailType (tag 94).
-  """
-  defenum :email_type, new: "0", reply: "1", admin_reply: "2"
-
-  @doc """
-  Enum for field PossResend (tag 97).
-  """
-  defenum :poss_resend, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field EncryptMethod (tag 98).
-  """
-  defenum :encrypt_method,
-    none: "0",
-    pkcs: "1",
-    des: "2",
-    pkcsdes: "3",
-    pgpdes: "4",
-    pgpdesmd5: "5",
-    pem: "6"
-
-  @doc """
-  Enum for field CxlRejReason (tag 102).
-  """
-  defenum :cxl_rej_reason,
-    too_late_to_cancel: "0",
-    unknown_order: "1",
-    broker_credit: "2",
-    order_already_in_pending_status: "3"
-
-  @doc """
-  Enum for field OrdRejReason (tag 103).
-  """
-  defenum :ord_rej_reason,
-    broker_credit: "0",
-    unknown_symbol: "1",
-    exchange_closed: "2",
-    order_exceeds_limit: "3",
-    too_late_to_enter: "4",
-    unknown_order: "5",
-    duplicate_order: "6",
-    duplicate_of_a_verbally_communicated_order: "7",
-    stale_order: "8"
-
-  @doc """
-  Enum for field IOIQualifier (tag 104).
-  """
-  defenum :ioi_qualifier,
-    all_or_none: "A",
-    at_the_close: "C",
-    in_touch_with: "I",
-    limit: "L",
-    more_behind: "M",
-    at_the_open: "O",
-    taking_a_position: "P",
-    at_the_market: "Q",
-    ready_to_trade: "R",
-    portfolio_shown: "S",
-    through_the_day: "T",
-    versus: "V",
-    indication: "W",
-    crossing_opportunity: "X",
-    at_the_midpoint: "Y",
-    pre_open: "Z"
-
-  @doc """
-  Enum for field ReportToExch (tag 113).
-  """
-  defenum :report_to_exch, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field LocateReqd (tag 114).
-  """
-  defenum :locate_reqd, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field ForexReq (tag 121).
-  """
-  defenum :forex_req, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field GapFillFlag (tag 123).
-  """
-  defenum :gap_fill_flag, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field DKReason (tag 127).
-  """
-  defenum :dk_reason,
-    unknown_symbol: "A",
-    wrong_side: "B",
-    quantity_exceeds_order: "C",
-    no_matching_order: "D",
-    price_exceeds_limit: "E",
-    other: "Z"
-
-  @doc """
-  Enum for field IOINaturalFlag (tag 130).
-  """
-  defenum :ioi_natural_flag, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field MiscFeeType (tag 139).
-  """
-  defenum :misc_fee_type,
-    regulatory: "1",
-    tax: "2",
-    local_commission: "3",
-    exchange_fees: "4",
-    stamp: "5",
-    levy: "6",
-    other: "7",
-    markup: "8",
-    consumption_tax: "9"
-
-  @doc """
-  Enum for field ResetSeqNumFlag (tag 141).
-  """
-  defenum :reset_seq_num_flag, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field ExecType (tag 150).
-  """
-  defenum :exec_type,
-    new: "0",
-    partial_fill: "1",
-    fill: "2",
-    done_for_day: "3",
-    canceled: "4",
-    replaced: "5",
-    pending_cancel: "6",
-    stopped: "7",
-    rejected: "8",
-    suspended: "9",
-    pending_new: "A",
-    calculated: "B",
-    expired: "C",
-    restated: "D",
-    pending_replace: "E"
-
-  @doc """
-  Enum for field SettlInstMode (tag 160).
-  """
-  defenum :settl_inst_mode,
-    default: "0",
-    standing_instructions_provided: "1",
-    specific_allocation_account_overriding: "2",
-    specific_allocation_account_standing: "3"
-
-  @doc """
-  Enum for field SettlInstTransType (tag 163).
-  """
-  defenum :settl_inst_trans_type, cancel: "C", new: "N", replace: "R"
-
-  @doc """
-  Enum for field SettlInstSource (tag 165).
-  """
-  defenum :settl_inst_source, broker_credit: "1", institution: "2"
-
-  @doc """
-  Enum for field SettlLocation (tag 166).
-  """
-  defenum :settl_location,
-    cedel: "CED",
-    depository_trust_company: "DTC",
-    euro_clear: "EUR",
-    federal_book_entry: "FED",
-    local_market_settle_location: "ISO Country Code",
-    physical: "PNY",
-    participant_trust_company: "PTC"
-
-  @doc """
-  Enum for field SecurityType (tag 167).
-  """
-  defenum :security_type,
-    wildcard: "?",
-    bankers_acceptance: "BA",
-    convertible_bond: "CB",
-    certificate_of_deposit: "CD",
-    collateralized_mortgage_obligation: "CMO",
-    corporate_bond: "CORP",
-    commercial_paper: "CP",
-    corporate_private_placement: "CPP",
-    common_stock: "CS",
-    federal_housing_authority: "FHA",
-    federal_home_loan: "FHL",
-    federal_national_mortgage_association: "FN",
-    foreign_exchange_contract: "FOR",
-    future: "FUT",
-    government_national_mortgage_association: "GN",
-    treasuries_agency_debenture: "GOVT",
-    ioette_mortgage: "IET",
-    mutual_fund: "MF",
-    mortgage_interest_only: "MIO",
-    mortgage_principal_only: "MPO",
-    mortgage_private_placement: "MPP",
-    miscellaneous_pass_through: "MPT",
-    municipal_bond: "MUNI",
-    no_security_type: "NONE",
-    option: "OPT",
-    preferred_stock: "PS",
-    repurchase_agreement: "RP",
-    reverse_repurchase_agreement: "RVRP",
-    student_loan_marketing_association: "SL",
-    time_deposit: "TD",
-    us_treasury_bill_old: "USTB",
-    warrant: "WAR",
-    cats_tigers_and_lions: "ZOO"
-
-  @doc """
-  Enum for field StandInstDbType (tag 169).
-  """
-  defenum :stand_inst_db_type,
-    other: "0",
-    dtcsid: "1",
-    thomson_alert: "2",
-    a_global_custodian: "3"
-
-  @doc """
-  Enum for field AllocLinkType (tag 197).
-  """
-  defenum :alloc_link_type, fx_netting: "0", fx_swap: "1"
-
-  @doc """
-  Enum for field PutOrCall (tag 201).
-  """
-  defenum :put_or_call, put: "0", call: "1"
-
-  @doc """
-  Enum for field CoveredOrUncovered (tag 203).
-  """
-  defenum :covered_or_uncovered, covered: "0", uncovered: "1"
-
-  @doc """
-  Enum for field CustomerOrFirm (tag 204).
-  """
-  defenum :customer_or_firm, customer: "0", firm: "1"
-
-  @doc """
-  Enum for field NotifyBrokerOfCredit (tag 208).
-  """
-  defenum :notify_broker_of_credit, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field AllocHandlInst (tag 209).
-  """
-  defenum :alloc_handl_inst, match: "1", forward: "2", forward_and_match: "3"
-
-  @doc """
-  Enum for field RoutingType (tag 216).
-  """
-  defenum :routing_type, target_firm: "1", target_list: "2", block_firm: "3", block_list: "4"
-
-  @doc """
-  Enum for field Benchmark (tag 219).
-  """
-  defenum :benchmark,
-    curve: "1",
-    five_yr: "2",
-    old5: "3",
-    ten_yr: "4",
-    old10: "5",
-    thirty_yr: "6",
-    old30: "7",
-    three_molibor: "8",
-    six_molibor: "9"
-
-  @doc """
-  Enum for field SubscriptionRequestType (tag 263).
-  """
-  defenum :subscription_request_type,
-    snapshot: "0",
-    snapshot_and_updates: "1",
-    disable_previous_snapshot: "2"
-
-  @doc """
-  Enum for field MDUpdateType (tag 265).
-  """
-  defenum :md_update_type, full_refresh: "0", incremental_refresh: "1"
-
-  @doc """
-  Enum for field AggregatedBook (tag 266).
-  """
-  defenum :aggregated_book, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field MDEntryType (tag 269).
-  """
-  defenum :md_entry_type,
-    bid: "0",
-    offer: "1",
-    trade: "2",
-    index_value: "3",
-    opening_price: "4",
-    closing_price: "5",
-    settlement_price: "6",
-    trading_session_high_price: "7",
-    trading_session_low_price: "8",
-    trading_session_vwap_price: "9"
-
-  @doc """
-  Enum for field TickDirection (tag 274).
-  """
-  defenum :tick_direction,
-    plus_tick: "0",
-    zero_plus_tick: "1",
-    minus_tick: "2",
-    zero_minus_tick: "3"
-
-  @doc """
-  Enum for field QuoteCondition (tag 276).
-  """
-  defenum :quote_condition,
-    open: "A",
-    closed: "B",
-    exchange_best: "C",
-    consolidated_best: "D",
-    locked: "E",
-    crossed: "F",
-    depth: "G",
-    fast_trading: "H",
-    non_firm: "I"
-
-  @doc """
-  Enum for field TradeCondition (tag 277).
-  """
-  defenum :trade_condition,
-    cash: "A",
-    average_price_trade: "B",
-    cash_trade: "C",
-    next_day: "D",
-    opening: "E",
-    intraday_trade_detail: "F",
-    rule127_trade: "G",
-    rule155_trade: "H",
-    sold_last: "I",
-    next_day_trade: "J",
-    opened: "K",
-    seller: "L",
-    sold: "M",
-    stopped_stock: "N"
-
-  @doc """
-  Enum for field MDUpdateAction (tag 279).
-  """
-  defenum :md_update_action, new: "0", change: "1", delete: "2"
-
-  @doc """
-  Enum for field MDReqRejReason (tag 281).
-  """
-  defenum :md_req_rej_reason,
-    unknown_symbol: "0",
-    duplicate_md_req_id: "1",
-    insufficient_bandwidth: "2",
-    insufficient_permissions: "3",
-    unsupported_subscription_request_type: "4",
-    unsupported_market_depth: "5",
-    unsupported_md_update_type: "6",
-    unsupported_aggregated_book: "7",
-    unsupported_md_entry_type: "8"
-
-  @doc """
-  Enum for field DeleteReason (tag 285).
-  """
-  defenum :delete_reason, cancellation: "0", error: "1"
-
-  @doc """
-  Enum for field OpenCloseSettleFlag (tag 286).
-  """
-  defenum :open_close_settle_flag,
-    daily_open: "0",
-    session_open: "1",
-    delivery_settlement_entry: "2"
-
-  @doc """
-  Enum for field FinancialStatus (tag 291).
-  """
-  defenum :financial_status, bankrupt: "1"
-
-  @doc """
-  Enum for field CorporateAction (tag 292).
-  """
-  defenum :corporate_action,
-    ex_dividend: "A",
-    ex_distribution: "B",
-    ex_rights: "C",
-    new: "D",
-    ex_interest: "E"
-
-  @doc """
-  Enum for field QuoteAckStatus (tag 297).
-  """
-  defenum :quote_ack_status,
-    accepted: "0",
-    cancel_for_symbol: "1",
-    canceled_for_security_type: "2",
-    canceled_for_underlying: "3",
-    canceled_all: "4",
-    rejected: "5"
-
-  @doc """
-  Enum for field QuoteCancelType (tag 298).
-  """
-  defenum :quote_cancel_type,
-    cancel_for_one_or_more_securities: "1",
-    cancel_for_security_type: "2",
-    cancel_for_underlying_security: "3",
-    cancel_all_quotes: "4"
-
-  @doc """
-  Enum for field QuoteRejectReason (tag 300).
-  """
-  defenum :quote_reject_reason,
-    unknown_symbol: "1",
-    exchange: "2",
-    quote_request_exceeds_limit: "3",
-    too_late_to_enter: "4",
-    unknown_quote: "5",
-    duplicate_quote: "6",
-    invalid_bid: "7",
-    invalid_price: "8",
-    not_authorized_to_quote_security: "9"
-
-  @doc """
-  Enum for field QuoteResponseLevel (tag 301).
-  """
-  defenum :quote_response_level,
-    no_acknowledgement: "0",
-    acknowledge_only_negative_or_erroneous_quotes: "1",
-    acknowledge_each_quote_message: "2"
-
-  @doc """
-  Enum for field QuoteRequestType (tag 303).
-  """
-  defenum :quote_request_type, manual: "1", automatic: "2"
-
-  @doc """
-  Enum for field SecurityRequestType (tag 321).
-  """
-  defenum :security_request_type,
-    request_security_identity_and_specifications: "0",
-    request_security_identity_for_specifications: "1",
-    request_list_security_types: "2",
-    request_list_securities: "3"
-
-  @doc """
-  Enum for field SecurityResponseType (tag 323).
-  """
-  defenum :security_response_type,
-    accept_as_is: "1",
-    accept_with_revisions: "2",
-    list_of_security_types_returned_per_request: "3",
-    list_of_securities_returned_per_request: "4",
-    reject_security_proposal: "5",
-    cannot_match_selection_criteria: "6"
-
-  @doc """
-  Enum for field UnsolicitedIndicator (tag 325).
-  """
-  defenum :unsolicited_indicator, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field SecurityTradingStatus (tag 326).
-  """
-  defenum :security_trading_status,
-    opening_delay: "1",
-    market_on_close_imbalance_sell: "10",
-    no_market_imbalance: "12",
-    no_market_on_close_imbalance: "13",
-    its_pre_opening: "14",
-    new_price_indication: "15",
-    trade_dissemination_time: "16",
-    ready_to_trade: "17",
-    not_available_for_trading: "18",
-    not_traded_on_this_market: "19",
-    trading_halt: "2",
-    unknown_or_invalid: "20",
-    resume: "3",
-    no_open: "4",
-    price_indication: "5",
-    trading_range_indication: "6",
-    market_imbalance_buy: "7",
-    market_imbalance_sell: "8",
-    market_on_close_imbalance_buy: "9"
-
-  @doc """
-  Enum for field HaltReasonChar (tag 327).
-  """
-  defenum :halt_reason_char,
-    news_dissemination: "D",
-    order_influx: "E",
-    order_imbalance: "I",
-    additional_information: "M",
-    news_pending: "P",
-    equipment_changeover: "X"
-
-  @doc """
-  Enum for field InViewOfCommon (tag 328).
-  """
-  defenum :in_view_of_common, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field DueToRelated (tag 329).
-  """
-  defenum :due_to_related, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field Adjustment (tag 334).
-  """
-  defenum :adjustment, cancel: "1", error: "2", correction: "3"
-
-  @doc """
-  Enum for field TradSesMethod (tag 338).
-  """
-  defenum :trad_ses_method, electronic: "1", open_outcry: "2", two_party: "3"
-
-  @doc """
-  Enum for field TradSesMode (tag 339).
-  """
-  defenum :trad_ses_mode, testing: "1", simulated: "2", production: "3"
-
-  @doc """
-  Enum for field TradSesStatus (tag 340).
-  """
-  defenum :trad_ses_status, halted: "1", open: "2", closed: "3", pre_open: "4", pre_close: "5"
-
-  @doc """
-  Enum for field MessageEncoding (tag 347).
-  """
-  defenum :message_encoding,
-    eucjp: "EUC-JP",
-    iso2022_jp: "ISO-2022-JP",
-    shift_jis: "Shift_JIS",
-    utf8: "UTF-8"
-
-  @doc """
-  Enum for field QuoteEntryRejectReason (tag 368).
-  """
-  defenum :quote_entry_reject_reason,
-    unknown_symbol: "1",
-    exchange: "2",
-    quote_exceeds_limit: "3",
-    too_late_to_enter: "4",
-    unknown_quote: "5",
-    duplicate_quote: "6",
-    invalid_bid_ask_spread: "7",
-    invalid_price: "8",
-    not_authorized_to_quote_security: "9"
-
-  @doc """
-  Enum for field SessionRejectReason (tag 373).
-  """
-  defenum :session_reject_reason,
-    invalid_tag_number: "0",
-    required_tag_missing: "1",
-    sending_time_accuracy_problem: "10",
-    invalid_msg_type: "11",
-    tag_not_defined_for_this_message_type: "2",
-    undefined_tag: "3",
-    tag_specified_without_a_value: "4",
-    value_is_incorrect: "5",
-    incorrect_data_format_for_value: "6",
-    decryption_problem: "7",
-    signature_problem: "8",
-    comp_id_problem: "9"
-
-  @doc """
-  Enum for field BidRequestTransType (tag 374).
-  """
-  defenum :bid_request_trans_type, cancel: "C", new: "N"
-
-  @doc """
-  Enum for field SolicitedFlag (tag 377).
-  """
-  defenum :solicited_flag, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field ExecRestatementReason (tag 378).
-  """
-  defenum :exec_restatement_reason,
-    gt_corporate_action: "0",
-    gt_renewal: "1",
-    verbal_change: "2",
-    repricing_of_order: "3",
-    broker_option: "4",
-    partial_decline_of_order_qty: "5"
-
-  @doc """
-  Enum for field BusinessRejectReason (tag 380).
-  """
-  defenum :business_reject_reason,
-    other: "0",
-    unknown_id: "1",
-    unknown_security: "2",
-    unsupported_message_type: "3",
-    application_not_available: "4",
-    conditionally_required_field_missing: "5"
-
-  @doc """
-  Enum for field MsgDirection (tag 385).
-  """
-  defenum :msg_direction, receive: "R", send: "S"
-
-  @doc """
-  Enum for field DiscretionInst (tag 388).
-  """
-  defenum :discretion_inst,
-    related_to_displayed_price: "0",
-    related_to_market_price: "1",
-    related_to_primary_price: "2",
-    related_to_local_primary_price: "3",
-    related_to_midpoint_price: "4",
-    related_to_last_trade_price: "5"
-
-  @doc """
-  Enum for field LiquidityIndType (tag 409).
-  """
-  defenum :liquidity_ind_type,
-    five_day_moving_average: "1",
-    twenty_day_moving_average: "2",
-    normal_market_size: "3",
-    other: "4"
-
-  @doc """
-  Enum for field ExchangeForPhysical (tag 411).
-  """
-  defenum :exchange_for_physical, no: "N", yes: "Y"
-
-  @doc """
-  Enum for field ProgRptReqs (tag 414).
-  """
-  defenum :prog_rpt_reqs,
-    buy_side_requests: "1",
-    sell_side_sends: "2",
-    real_time_execution_reports: "3"
-
-  @doc """
-  Enum for field IncTaxInd (tag 416).
-  """
-  defenum :inc_tax_ind, net: "1", gross: "2"
-
-  @doc """
-  Enum for field TradeType (tag 418).
-  """
-  defenum :trade_type, agency: "A", vwap_guarantee: "G", guaranteed_close: "J", risk_trade: "R"
-
-  @doc """
-  Enum for field BasisPxType (tag 419).
-  """
-  defenum :basis_px_type,
-    closing_price_at_morning_session: "2",
-    closing_price: "3",
-    current_price: "4",
-    sq: "5",
-    vwap_through_a_day: "6",
-    vwap_through_a_morning_session: "7",
-    vwap_through_an_afternoon_session: "8",
-    vwap_through_a_day_except: "9",
-    vwap_through_a_morning_session_except: "A",
-    vwap_through_an_afternoon_session_except: "B",
-    strike: "C",
-    open: "D",
-    others: "Z"
-
-  @doc """
-  Enum for field PriceType (tag 423).
-  """
-  defenum :price_type, percentage: "1", per_unit: "2", fixed_amount: "3"
-
-  @doc """
-  Enum for field GTBookingInst (tag 427).
-  """
-  defenum :gt_booking_inst,
-    book_out_all_trades_on_day_of_execution: "0",
-    accumulate_until_filled_or_expired: "1",
-    accumulate_until_verballly_notified_otherwise: "2"
-
   @doc """
-  Enum for field NetGrossInd (tag 430).
-  """
-  defenum :net_gross_ind, net: "1", gross: "2"
-
-  @doc """
-  Enum for field ListExecInstType (tag 433).
-  """
-  defenum :list_exec_inst_type, immediate: "1", wait_for_instruction: "2"
-
-  @doc """
-  Enum for field CxlRejResponseTo (tag 434).
-  """
-  defenum :cxl_rej_response_to, order_cancel_request: "1", order_cancel: "2"
-
-  @doc """
-  Enum for field MultiLegReportingType (tag 442).
-  """
-  defenum :multi_leg_reporting_type,
-    single_security: "1",
-    individual_leg_of_a_multi_leg_security: "2",
-    multi_leg_security: "3"
+  Converts an enum atom to its wire value.
+
+  Returns the wire value string or nil if not found.
+  """
+  @spec to_wire(atom(), atom()) :: String.t() | nil
+  def to_wire(:adv_side, :buy), do: "B"
+  def to_wire(:adv_side, :sell), do: "S"
+  def to_wire(:adv_side, :trade), do: "T"
+  def to_wire(:adv_side, :cross), do: "X"
+  def to_wire(:adv_trans_type, :cancel), do: "C"
+  def to_wire(:adv_trans_type, :new), do: "N"
+  def to_wire(:adv_trans_type, :replace), do: "R"
+  def to_wire(:comm_type, :per_unit), do: "1"
+  def to_wire(:comm_type, :percent), do: "2"
+  def to_wire(:comm_type, :absolute), do: "3"
+  def to_wire(:exec_inst, :stay_on_offer_side), do: "0"
+  def to_wire(:exec_inst, :not_held), do: "1"
+  def to_wire(:exec_inst, :work), do: "2"
+  def to_wire(:exec_inst, :go_along), do: "3"
+  def to_wire(:exec_inst, :over_the_day), do: "4"
+  def to_wire(:exec_inst, :held), do: "5"
+  def to_wire(:exec_inst, :participate_do_not_initiate), do: "6"
+  def to_wire(:exec_inst, :strict_scale), do: "7"
+  def to_wire(:exec_inst, :try_to_scale), do: "8"
+  def to_wire(:exec_inst, :stay_on_bid_side), do: "9"
+  def to_wire(:exec_inst, :no_cross), do: "A"
+  def to_wire(:exec_inst, :ok_to_cross), do: "B"
+  def to_wire(:exec_inst, :call_first), do: "C"
+  def to_wire(:exec_inst, :percent_of_volume), do: "D"
+  def to_wire(:exec_inst, :do_not_increase), do: "E"
+  def to_wire(:exec_inst, :do_not_reduce), do: "F"
+  def to_wire(:exec_inst, :all_or_none), do: "G"
+  def to_wire(:exec_inst, :institutions_only), do: "I"
+  def to_wire(:exec_inst, :last_peg), do: "L"
+  def to_wire(:exec_inst, :mid_price_peg), do: "M"
+  def to_wire(:exec_inst, :non_negotiable), do: "N"
+  def to_wire(:exec_inst, :opening_peg), do: "O"
+  def to_wire(:exec_inst, :market_peg), do: "P"
+  def to_wire(:exec_inst, :primary_peg), do: "R"
+  def to_wire(:exec_inst, :suspend), do: "S"
+  def to_wire(:exec_inst, :fixed_peg_to_local_best_bid_or_offer_at_time_of_order), do: "T"
+  def to_wire(:exec_inst, :customer_display_instruction), do: "U"
+  def to_wire(:exec_inst, :netting), do: "V"
+  def to_wire(:exec_inst, :peg_to_vwap), do: "W"
+  def to_wire(:exec_trans_type, :new), do: "0"
+  def to_wire(:exec_trans_type, :cancel), do: "1"
+  def to_wire(:exec_trans_type, :correct), do: "2"
+  def to_wire(:exec_trans_type, :status), do: "3"
+  def to_wire(:handl_inst, :automated_execution_no_intervention), do: "1"
+  def to_wire(:handl_inst, :automated_execution_intervention_ok), do: "2"
+  def to_wire(:handl_inst, :manual_order), do: "3"
+  def to_wire(:id_source, :cusip), do: "1"
+  def to_wire(:id_source, :sedol), do: "2"
+  def to_wire(:id_source, :quik), do: "3"
+  def to_wire(:id_source, :isin_number), do: "4"
+  def to_wire(:id_source, :ric_code), do: "5"
+  def to_wire(:id_source, :iso_currency_code), do: "6"
+  def to_wire(:id_source, :iso_country_code), do: "7"
+  def to_wire(:id_source, :exchange_symbol), do: "8"
+  def to_wire(:id_source, :consolidated_tape_association), do: "9"
+  def to_wire(:ioi_qlty_ind, :high), do: "H"
+  def to_wire(:ioi_qlty_ind, :low), do: "L"
+  def to_wire(:ioi_qlty_ind, :medium), do: "M"
+  def to_wire(:ioi_shares, :large), do: "L"
+  def to_wire(:ioi_shares, :medium), do: "M"
+  def to_wire(:ioi_shares, :small), do: "S"
+  def to_wire(:ioi_trans_type, :cancel), do: "C"
+  def to_wire(:ioi_trans_type, :new), do: "N"
+  def to_wire(:ioi_trans_type, :replace), do: "R"
+  def to_wire(:last_capacity, :agent), do: "1"
+  def to_wire(:last_capacity, :cross_as_agent), do: "2"
+  def to_wire(:last_capacity, :cross_as_principal), do: "3"
+  def to_wire(:last_capacity, :principal), do: "4"
+  def to_wire(:msg_type, :heartbeat), do: "0"
+  def to_wire(:msg_type, :test_request), do: "1"
+  def to_wire(:msg_type, :resend_request), do: "2"
+  def to_wire(:msg_type, :reject), do: "3"
+  def to_wire(:msg_type, :sequence_reset), do: "4"
+  def to_wire(:msg_type, :logout), do: "5"
+  def to_wire(:msg_type, :ioi), do: "6"
+  def to_wire(:msg_type, :advertisement), do: "7"
+  def to_wire(:msg_type, :execution_report), do: "8"
+  def to_wire(:msg_type, :order_cancel_reject), do: "9"
+  def to_wire(:msg_type, :logon), do: "A"
+  def to_wire(:msg_type, :news), do: "B"
+  def to_wire(:msg_type, :email), do: "C"
+  def to_wire(:msg_type, :new_order_single), do: "D"
+  def to_wire(:msg_type, :new_order_list), do: "E"
+  def to_wire(:msg_type, :order_cancel_request), do: "F"
+  def to_wire(:msg_type, :order_cancel_replace_request), do: "G"
+  def to_wire(:msg_type, :order_status_request), do: "H"
+  def to_wire(:msg_type, :allocation_instruction), do: "J"
+  def to_wire(:msg_type, :list_cancel_request), do: "K"
+  def to_wire(:msg_type, :list_execute), do: "L"
+  def to_wire(:msg_type, :list_status_request), do: "M"
+  def to_wire(:msg_type, :list_status), do: "N"
+  def to_wire(:msg_type, :allocation_instruction_ack), do: "P"
+  def to_wire(:msg_type, :dont_know_trade), do: "Q"
+  def to_wire(:msg_type, :quote_request), do: "R"
+  def to_wire(:msg_type, :quote), do: "S"
+  def to_wire(:msg_type, :settlement_instructions), do: "T"
+  def to_wire(:msg_type, :market_data_request), do: "V"
+  def to_wire(:msg_type, :market_data_snapshot_full_refresh), do: "W"
+  def to_wire(:msg_type, :market_data_incremental_refresh), do: "X"
+  def to_wire(:msg_type, :market_data_request_reject), do: "Y"
+  def to_wire(:msg_type, :quote_cancel), do: "Z"
+  def to_wire(:msg_type, :quote_status_request), do: "a"
+  def to_wire(:msg_type, :mass_quote_acknowledgement), do: "b"
+  def to_wire(:msg_type, :security_definition_request), do: "c"
+  def to_wire(:msg_type, :security_definition), do: "d"
+  def to_wire(:msg_type, :security_status_request), do: "e"
+  def to_wire(:msg_type, :security_status), do: "f"
+  def to_wire(:msg_type, :trading_session_status_request), do: "g"
+  def to_wire(:msg_type, :trading_session_status), do: "h"
+  def to_wire(:msg_type, :mass_quote), do: "i"
+  def to_wire(:msg_type, :business_message_reject), do: "j"
+  def to_wire(:msg_type, :bid_request), do: "k"
+  def to_wire(:msg_type, :bid_response), do: "l"
+  def to_wire(:msg_type, :list_strike_price), do: "m"
+  def to_wire(:ord_status, :new), do: "0"
+  def to_wire(:ord_status, :partially_filled), do: "1"
+  def to_wire(:ord_status, :filled), do: "2"
+  def to_wire(:ord_status, :done_for_day), do: "3"
+  def to_wire(:ord_status, :canceled), do: "4"
+  def to_wire(:ord_status, :replaced), do: "5"
+  def to_wire(:ord_status, :pending_cancel), do: "6"
+  def to_wire(:ord_status, :stopped), do: "7"
+  def to_wire(:ord_status, :rejected), do: "8"
+  def to_wire(:ord_status, :suspended), do: "9"
+  def to_wire(:ord_status, :pending_new), do: "A"
+  def to_wire(:ord_status, :calculated), do: "B"
+  def to_wire(:ord_status, :expired), do: "C"
+  def to_wire(:ord_status, :accepted_for_bidding), do: "D"
+  def to_wire(:ord_status, :pending_replace), do: "E"
+  def to_wire(:ord_type, :market), do: "1"
+  def to_wire(:ord_type, :limit), do: "2"
+  def to_wire(:ord_type, :stop), do: "3"
+  def to_wire(:ord_type, :stop_limit), do: "4"
+  def to_wire(:ord_type, :market_on_close), do: "5"
+  def to_wire(:ord_type, :with_or_without), do: "6"
+  def to_wire(:ord_type, :limit_or_better), do: "7"
+  def to_wire(:ord_type, :limit_with_or_without), do: "8"
+  def to_wire(:ord_type, :on_basis), do: "9"
+  def to_wire(:ord_type, :on_close), do: "A"
+  def to_wire(:ord_type, :limit_on_close), do: "B"
+  def to_wire(:ord_type, :forex_market), do: "C"
+  def to_wire(:ord_type, :previously_quoted), do: "D"
+  def to_wire(:ord_type, :previously_indicated), do: "E"
+  def to_wire(:ord_type, :forex_limit), do: "F"
+  def to_wire(:ord_type, :forex_swap), do: "G"
+  def to_wire(:ord_type, :forex_previously_quoted), do: "H"
+  def to_wire(:ord_type, :funari), do: "I"
+  def to_wire(:ord_type, :pegged), do: "P"
+  def to_wire(:poss_dup_flag, :no), do: "N"
+  def to_wire(:poss_dup_flag, :yes), do: "Y"
+  def to_wire(:rule80_a, :agency_single_order), do: "A"
+  def to_wire(:rule80_a, :short_exempt_transaction_a_type), do: "B"
+  def to_wire(:rule80_a, :proprietary_non_algo), do: "C"
+  def to_wire(:rule80_a, :program_order_member), do: "D"
+  def to_wire(:rule80_a, :short_exempt_transaction_for_principal), do: "E"
+  def to_wire(:rule80_a, :short_exempt_transaction_w_type), do: "F"
+  def to_wire(:rule80_a, :short_exempt_transaction_i_type), do: "H"
+  def to_wire(:rule80_a, :individual_investor), do: "I"
+  def to_wire(:rule80_a, :proprietary_algo), do: "J"
+  def to_wire(:rule80_a, :agency_algo), do: "K"
+  def to_wire(:rule80_a, :short_exempt_transaction_member_affliated), do: "L"
+  def to_wire(:rule80_a, :program_order_other_member), do: "M"
+  def to_wire(:rule80_a, :agent_for_other_member), do: "N"
+  def to_wire(:rule80_a, :proprietary_transaction_affiliated), do: "O"
+  def to_wire(:rule80_a, :principal), do: "P"
+  def to_wire(:rule80_a, :transaction_non_member), do: "R"
+  def to_wire(:rule80_a, :specialist_trades), do: "S"
+  def to_wire(:rule80_a, :transaction_unaffiliated_member), do: "T"
+  def to_wire(:rule80_a, :agency_index_arb), do: "U"
+  def to_wire(:rule80_a, :all_other_orders_as_agent_for_other_member), do: "W"
+  def to_wire(:rule80_a, :short_exempt_transaction_member_not_affliated), do: "X"
+  def to_wire(:rule80_a, :agency_non_algo), do: "Y"
+  def to_wire(:rule80_a, :short_exempt_transaction_non_member), do: "Z"
+  def to_wire(:side, :buy), do: "1"
+  def to_wire(:side, :sell), do: "2"
+  def to_wire(:side, :buy_minus), do: "3"
+  def to_wire(:side, :sell_plus), do: "4"
+  def to_wire(:side, :sell_short), do: "5"
+  def to_wire(:side, :sell_short_exempt), do: "6"
+  def to_wire(:side, :undisclosed), do: "7"
+  def to_wire(:side, :cross), do: "8"
+  def to_wire(:side, :cross_short), do: "9"
+  def to_wire(:time_in_force, :day), do: "0"
+  def to_wire(:time_in_force, :good_till_cancel), do: "1"
+  def to_wire(:time_in_force, :at_the_opening), do: "2"
+  def to_wire(:time_in_force, :immediate_or_cancel), do: "3"
+  def to_wire(:time_in_force, :fill_or_kill), do: "4"
+  def to_wire(:time_in_force, :good_till_crossing), do: "5"
+  def to_wire(:time_in_force, :good_till_date), do: "6"
+  def to_wire(:urgency, :normal), do: "0"
+  def to_wire(:urgency, :flash), do: "1"
+  def to_wire(:urgency, :background), do: "2"
+  def to_wire(:settlmnt_typ, :regular), do: "0"
+  def to_wire(:settlmnt_typ, :cash), do: "1"
+  def to_wire(:settlmnt_typ, :next_day), do: "2"
+  def to_wire(:settlmnt_typ, :t_plus2), do: "3"
+  def to_wire(:settlmnt_typ, :t_plus3), do: "4"
+  def to_wire(:settlmnt_typ, :t_plus4), do: "5"
+  def to_wire(:settlmnt_typ, :future), do: "6"
+  def to_wire(:settlmnt_typ, :when_and_if_issued), do: "7"
+  def to_wire(:settlmnt_typ, :sellers_option), do: "8"
+  def to_wire(:settlmnt_typ, :t_plus5), do: "9"
+  def to_wire(:alloc_trans_type, :new), do: "0"
+  def to_wire(:alloc_trans_type, :replace), do: "1"
+  def to_wire(:alloc_trans_type, :cancel), do: "2"
+  def to_wire(:alloc_trans_type, :preliminary), do: "3"
+  def to_wire(:alloc_trans_type, :calculated), do: "4"
+  def to_wire(:alloc_trans_type, :calculated_without_preliminary), do: "5"
+  def to_wire(:open_close, :close), do: "C"
+  def to_wire(:open_close, :open), do: "O"
+  def to_wire(:process_code, :regular), do: "0"
+  def to_wire(:process_code, :soft_dollar), do: "1"
+  def to_wire(:process_code, :step_in), do: "2"
+  def to_wire(:process_code, :step_out), do: "3"
+  def to_wire(:process_code, :soft_dollar_step_in), do: "4"
+  def to_wire(:process_code, :soft_dollar_step_out), do: "5"
+  def to_wire(:process_code, :plan_sponsor), do: "6"
+  def to_wire(:alloc_status, :accepted), do: "0"
+  def to_wire(:alloc_status, :block_level_reject), do: "1"
+  def to_wire(:alloc_status, :account_level_reject), do: "2"
+  def to_wire(:alloc_status, :received), do: "3"
+  def to_wire(:alloc_rej_code, :unknown_account), do: "0"
+  def to_wire(:alloc_rej_code, :incorrect_quantity), do: "1"
+  def to_wire(:alloc_rej_code, :incorrect_averageg_price), do: "2"
+  def to_wire(:alloc_rej_code, :unknown_executing_broker_mnemonic), do: "3"
+  def to_wire(:alloc_rej_code, :commission_difference), do: "4"
+  def to_wire(:alloc_rej_code, :unknown_order_id), do: "5"
+  def to_wire(:alloc_rej_code, :unknown_list_id), do: "6"
+  def to_wire(:alloc_rej_code, :other_see_text), do: "7"
+  def to_wire(:email_type, :new), do: "0"
+  def to_wire(:email_type, :reply), do: "1"
+  def to_wire(:email_type, :admin_reply), do: "2"
+  def to_wire(:poss_resend, :no), do: "N"
+  def to_wire(:poss_resend, :yes), do: "Y"
+  def to_wire(:encrypt_method, :none), do: "0"
+  def to_wire(:encrypt_method, :pkcs), do: "1"
+  def to_wire(:encrypt_method, :des), do: "2"
+  def to_wire(:encrypt_method, :pkcsdes), do: "3"
+  def to_wire(:encrypt_method, :pgpdes), do: "4"
+  def to_wire(:encrypt_method, :pgpdesmd5), do: "5"
+  def to_wire(:encrypt_method, :pem), do: "6"
+  def to_wire(:cxl_rej_reason, :too_late_to_cancel), do: "0"
+  def to_wire(:cxl_rej_reason, :unknown_order), do: "1"
+  def to_wire(:cxl_rej_reason, :broker_credit), do: "2"
+  def to_wire(:cxl_rej_reason, :order_already_in_pending_status), do: "3"
+  def to_wire(:ord_rej_reason, :broker_credit), do: "0"
+  def to_wire(:ord_rej_reason, :unknown_symbol), do: "1"
+  def to_wire(:ord_rej_reason, :exchange_closed), do: "2"
+  def to_wire(:ord_rej_reason, :order_exceeds_limit), do: "3"
+  def to_wire(:ord_rej_reason, :too_late_to_enter), do: "4"
+  def to_wire(:ord_rej_reason, :unknown_order), do: "5"
+  def to_wire(:ord_rej_reason, :duplicate_order), do: "6"
+  def to_wire(:ord_rej_reason, :duplicate_of_a_verbally_communicated_order), do: "7"
+  def to_wire(:ord_rej_reason, :stale_order), do: "8"
+  def to_wire(:ioi_qualifier, :all_or_none), do: "A"
+  def to_wire(:ioi_qualifier, :at_the_close), do: "C"
+  def to_wire(:ioi_qualifier, :in_touch_with), do: "I"
+  def to_wire(:ioi_qualifier, :limit), do: "L"
+  def to_wire(:ioi_qualifier, :more_behind), do: "M"
+  def to_wire(:ioi_qualifier, :at_the_open), do: "O"
+  def to_wire(:ioi_qualifier, :taking_a_position), do: "P"
+  def to_wire(:ioi_qualifier, :at_the_market), do: "Q"
+  def to_wire(:ioi_qualifier, :ready_to_trade), do: "R"
+  def to_wire(:ioi_qualifier, :portfolio_shown), do: "S"
+  def to_wire(:ioi_qualifier, :through_the_day), do: "T"
+  def to_wire(:ioi_qualifier, :versus), do: "V"
+  def to_wire(:ioi_qualifier, :indication), do: "W"
+  def to_wire(:ioi_qualifier, :crossing_opportunity), do: "X"
+  def to_wire(:ioi_qualifier, :at_the_midpoint), do: "Y"
+  def to_wire(:ioi_qualifier, :pre_open), do: "Z"
+  def to_wire(:report_to_exch, :no), do: "N"
+  def to_wire(:report_to_exch, :yes), do: "Y"
+  def to_wire(:locate_reqd, :no), do: "N"
+  def to_wire(:locate_reqd, :yes), do: "Y"
+  def to_wire(:forex_req, :no), do: "N"
+  def to_wire(:forex_req, :yes), do: "Y"
+  def to_wire(:gap_fill_flag, :no), do: "N"
+  def to_wire(:gap_fill_flag, :yes), do: "Y"
+  def to_wire(:dk_reason, :unknown_symbol), do: "A"
+  def to_wire(:dk_reason, :wrong_side), do: "B"
+  def to_wire(:dk_reason, :quantity_exceeds_order), do: "C"
+  def to_wire(:dk_reason, :no_matching_order), do: "D"
+  def to_wire(:dk_reason, :price_exceeds_limit), do: "E"
+  def to_wire(:dk_reason, :other), do: "Z"
+  def to_wire(:ioi_natural_flag, :no), do: "N"
+  def to_wire(:ioi_natural_flag, :yes), do: "Y"
+  def to_wire(:misc_fee_type, :regulatory), do: "1"
+  def to_wire(:misc_fee_type, :tax), do: "2"
+  def to_wire(:misc_fee_type, :local_commission), do: "3"
+  def to_wire(:misc_fee_type, :exchange_fees), do: "4"
+  def to_wire(:misc_fee_type, :stamp), do: "5"
+  def to_wire(:misc_fee_type, :levy), do: "6"
+  def to_wire(:misc_fee_type, :other), do: "7"
+  def to_wire(:misc_fee_type, :markup), do: "8"
+  def to_wire(:misc_fee_type, :consumption_tax), do: "9"
+  def to_wire(:reset_seq_num_flag, :no), do: "N"
+  def to_wire(:reset_seq_num_flag, :yes), do: "Y"
+  def to_wire(:exec_type, :new), do: "0"
+  def to_wire(:exec_type, :partial_fill), do: "1"
+  def to_wire(:exec_type, :fill), do: "2"
+  def to_wire(:exec_type, :done_for_day), do: "3"
+  def to_wire(:exec_type, :canceled), do: "4"
+  def to_wire(:exec_type, :replaced), do: "5"
+  def to_wire(:exec_type, :pending_cancel), do: "6"
+  def to_wire(:exec_type, :stopped), do: "7"
+  def to_wire(:exec_type, :rejected), do: "8"
+  def to_wire(:exec_type, :suspended), do: "9"
+  def to_wire(:exec_type, :pending_new), do: "A"
+  def to_wire(:exec_type, :calculated), do: "B"
+  def to_wire(:exec_type, :expired), do: "C"
+  def to_wire(:exec_type, :restated), do: "D"
+  def to_wire(:exec_type, :pending_replace), do: "E"
+  def to_wire(:settl_inst_mode, :default), do: "0"
+  def to_wire(:settl_inst_mode, :standing_instructions_provided), do: "1"
+  def to_wire(:settl_inst_mode, :specific_allocation_account_overriding), do: "2"
+  def to_wire(:settl_inst_mode, :specific_allocation_account_standing), do: "3"
+  def to_wire(:settl_inst_trans_type, :cancel), do: "C"
+  def to_wire(:settl_inst_trans_type, :new), do: "N"
+  def to_wire(:settl_inst_trans_type, :replace), do: "R"
+  def to_wire(:settl_inst_source, :broker_credit), do: "1"
+  def to_wire(:settl_inst_source, :institution), do: "2"
+  def to_wire(:settl_location, :cedel), do: "CED"
+  def to_wire(:settl_location, :depository_trust_company), do: "DTC"
+  def to_wire(:settl_location, :euro_clear), do: "EUR"
+  def to_wire(:settl_location, :federal_book_entry), do: "FED"
+  def to_wire(:settl_location, :local_market_settle_location), do: "ISO Country Code"
+  def to_wire(:settl_location, :physical), do: "PNY"
+  def to_wire(:settl_location, :participant_trust_company), do: "PTC"
+  def to_wire(:security_type, :wildcard), do: "?"
+  def to_wire(:security_type, :bankers_acceptance), do: "BA"
+  def to_wire(:security_type, :convertible_bond), do: "CB"
+  def to_wire(:security_type, :certificate_of_deposit), do: "CD"
+  def to_wire(:security_type, :collateralized_mortgage_obligation), do: "CMO"
+  def to_wire(:security_type, :corporate_bond), do: "CORP"
+  def to_wire(:security_type, :commercial_paper), do: "CP"
+  def to_wire(:security_type, :corporate_private_placement), do: "CPP"
+  def to_wire(:security_type, :common_stock), do: "CS"
+  def to_wire(:security_type, :federal_housing_authority), do: "FHA"
+  def to_wire(:security_type, :federal_home_loan), do: "FHL"
+  def to_wire(:security_type, :federal_national_mortgage_association), do: "FN"
+  def to_wire(:security_type, :foreign_exchange_contract), do: "FOR"
+  def to_wire(:security_type, :future), do: "FUT"
+  def to_wire(:security_type, :government_national_mortgage_association), do: "GN"
+  def to_wire(:security_type, :treasuries_agency_debenture), do: "GOVT"
+  def to_wire(:security_type, :ioette_mortgage), do: "IET"
+  def to_wire(:security_type, :mutual_fund), do: "MF"
+  def to_wire(:security_type, :mortgage_interest_only), do: "MIO"
+  def to_wire(:security_type, :mortgage_principal_only), do: "MPO"
+  def to_wire(:security_type, :mortgage_private_placement), do: "MPP"
+  def to_wire(:security_type, :miscellaneous_pass_through), do: "MPT"
+  def to_wire(:security_type, :municipal_bond), do: "MUNI"
+  def to_wire(:security_type, :no_security_type), do: "NONE"
+  def to_wire(:security_type, :option), do: "OPT"
+  def to_wire(:security_type, :preferred_stock), do: "PS"
+  def to_wire(:security_type, :repurchase_agreement), do: "RP"
+  def to_wire(:security_type, :reverse_repurchase_agreement), do: "RVRP"
+  def to_wire(:security_type, :student_loan_marketing_association), do: "SL"
+  def to_wire(:security_type, :time_deposit), do: "TD"
+  def to_wire(:security_type, :us_treasury_bill_old), do: "USTB"
+  def to_wire(:security_type, :warrant), do: "WAR"
+  def to_wire(:security_type, :cats_tigers_and_lions), do: "ZOO"
+  def to_wire(:stand_inst_db_type, :other), do: "0"
+  def to_wire(:stand_inst_db_type, :dtcsid), do: "1"
+  def to_wire(:stand_inst_db_type, :thomson_alert), do: "2"
+  def to_wire(:stand_inst_db_type, :a_global_custodian), do: "3"
+  def to_wire(:alloc_link_type, :fx_netting), do: "0"
+  def to_wire(:alloc_link_type, :fx_swap), do: "1"
+  def to_wire(:put_or_call, :put), do: "0"
+  def to_wire(:put_or_call, :call), do: "1"
+  def to_wire(:covered_or_uncovered, :covered), do: "0"
+  def to_wire(:covered_or_uncovered, :uncovered), do: "1"
+  def to_wire(:customer_or_firm, :customer), do: "0"
+  def to_wire(:customer_or_firm, :firm), do: "1"
+  def to_wire(:notify_broker_of_credit, :no), do: "N"
+  def to_wire(:notify_broker_of_credit, :yes), do: "Y"
+  def to_wire(:alloc_handl_inst, :match), do: "1"
+  def to_wire(:alloc_handl_inst, :forward), do: "2"
+  def to_wire(:alloc_handl_inst, :forward_and_match), do: "3"
+  def to_wire(:routing_type, :target_firm), do: "1"
+  def to_wire(:routing_type, :target_list), do: "2"
+  def to_wire(:routing_type, :block_firm), do: "3"
+  def to_wire(:routing_type, :block_list), do: "4"
+  def to_wire(:benchmark, :curve), do: "1"
+  def to_wire(:benchmark, :five_yr), do: "2"
+  def to_wire(:benchmark, :old5), do: "3"
+  def to_wire(:benchmark, :ten_yr), do: "4"
+  def to_wire(:benchmark, :old10), do: "5"
+  def to_wire(:benchmark, :thirty_yr), do: "6"
+  def to_wire(:benchmark, :old30), do: "7"
+  def to_wire(:benchmark, :three_molibor), do: "8"
+  def to_wire(:benchmark, :six_molibor), do: "9"
+  def to_wire(:subscription_request_type, :snapshot), do: "0"
+  def to_wire(:subscription_request_type, :snapshot_and_updates), do: "1"
+  def to_wire(:subscription_request_type, :disable_previous_snapshot), do: "2"
+  def to_wire(:md_update_type, :full_refresh), do: "0"
+  def to_wire(:md_update_type, :incremental_refresh), do: "1"
+  def to_wire(:aggregated_book, :no), do: "N"
+  def to_wire(:aggregated_book, :yes), do: "Y"
+  def to_wire(:md_entry_type, :bid), do: "0"
+  def to_wire(:md_entry_type, :offer), do: "1"
+  def to_wire(:md_entry_type, :trade), do: "2"
+  def to_wire(:md_entry_type, :index_value), do: "3"
+  def to_wire(:md_entry_type, :opening_price), do: "4"
+  def to_wire(:md_entry_type, :closing_price), do: "5"
+  def to_wire(:md_entry_type, :settlement_price), do: "6"
+  def to_wire(:md_entry_type, :trading_session_high_price), do: "7"
+  def to_wire(:md_entry_type, :trading_session_low_price), do: "8"
+  def to_wire(:md_entry_type, :trading_session_vwap_price), do: "9"
+  def to_wire(:tick_direction, :plus_tick), do: "0"
+  def to_wire(:tick_direction, :zero_plus_tick), do: "1"
+  def to_wire(:tick_direction, :minus_tick), do: "2"
+  def to_wire(:tick_direction, :zero_minus_tick), do: "3"
+  def to_wire(:quote_condition, :open), do: "A"
+  def to_wire(:quote_condition, :closed), do: "B"
+  def to_wire(:quote_condition, :exchange_best), do: "C"
+  def to_wire(:quote_condition, :consolidated_best), do: "D"
+  def to_wire(:quote_condition, :locked), do: "E"
+  def to_wire(:quote_condition, :crossed), do: "F"
+  def to_wire(:quote_condition, :depth), do: "G"
+  def to_wire(:quote_condition, :fast_trading), do: "H"
+  def to_wire(:quote_condition, :non_firm), do: "I"
+  def to_wire(:trade_condition, :cash), do: "A"
+  def to_wire(:trade_condition, :average_price_trade), do: "B"
+  def to_wire(:trade_condition, :cash_trade), do: "C"
+  def to_wire(:trade_condition, :next_day), do: "D"
+  def to_wire(:trade_condition, :opening), do: "E"
+  def to_wire(:trade_condition, :intraday_trade_detail), do: "F"
+  def to_wire(:trade_condition, :rule127_trade), do: "G"
+  def to_wire(:trade_condition, :rule155_trade), do: "H"
+  def to_wire(:trade_condition, :sold_last), do: "I"
+  def to_wire(:trade_condition, :next_day_trade), do: "J"
+  def to_wire(:trade_condition, :opened), do: "K"
+  def to_wire(:trade_condition, :seller), do: "L"
+  def to_wire(:trade_condition, :sold), do: "M"
+  def to_wire(:trade_condition, :stopped_stock), do: "N"
+  def to_wire(:md_update_action, :new), do: "0"
+  def to_wire(:md_update_action, :change), do: "1"
+  def to_wire(:md_update_action, :delete), do: "2"
+  def to_wire(:md_req_rej_reason, :unknown_symbol), do: "0"
+  def to_wire(:md_req_rej_reason, :duplicate_md_req_id), do: "1"
+  def to_wire(:md_req_rej_reason, :insufficient_bandwidth), do: "2"
+  def to_wire(:md_req_rej_reason, :insufficient_permissions), do: "3"
+  def to_wire(:md_req_rej_reason, :unsupported_subscription_request_type), do: "4"
+  def to_wire(:md_req_rej_reason, :unsupported_market_depth), do: "5"
+  def to_wire(:md_req_rej_reason, :unsupported_md_update_type), do: "6"
+  def to_wire(:md_req_rej_reason, :unsupported_aggregated_book), do: "7"
+  def to_wire(:md_req_rej_reason, :unsupported_md_entry_type), do: "8"
+  def to_wire(:delete_reason, :cancellation), do: "0"
+  def to_wire(:delete_reason, :error), do: "1"
+  def to_wire(:open_close_settle_flag, :daily_open), do: "0"
+  def to_wire(:open_close_settle_flag, :session_open), do: "1"
+  def to_wire(:open_close_settle_flag, :delivery_settlement_entry), do: "2"
+  def to_wire(:financial_status, :bankrupt), do: "1"
+  def to_wire(:corporate_action, :ex_dividend), do: "A"
+  def to_wire(:corporate_action, :ex_distribution), do: "B"
+  def to_wire(:corporate_action, :ex_rights), do: "C"
+  def to_wire(:corporate_action, :new), do: "D"
+  def to_wire(:corporate_action, :ex_interest), do: "E"
+  def to_wire(:quote_ack_status, :accepted), do: "0"
+  def to_wire(:quote_ack_status, :cancel_for_symbol), do: "1"
+  def to_wire(:quote_ack_status, :canceled_for_security_type), do: "2"
+  def to_wire(:quote_ack_status, :canceled_for_underlying), do: "3"
+  def to_wire(:quote_ack_status, :canceled_all), do: "4"
+  def to_wire(:quote_ack_status, :rejected), do: "5"
+  def to_wire(:quote_cancel_type, :cancel_for_one_or_more_securities), do: "1"
+  def to_wire(:quote_cancel_type, :cancel_for_security_type), do: "2"
+  def to_wire(:quote_cancel_type, :cancel_for_underlying_security), do: "3"
+  def to_wire(:quote_cancel_type, :cancel_all_quotes), do: "4"
+  def to_wire(:quote_reject_reason, :unknown_symbol), do: "1"
+  def to_wire(:quote_reject_reason, :exchange), do: "2"
+  def to_wire(:quote_reject_reason, :quote_request_exceeds_limit), do: "3"
+  def to_wire(:quote_reject_reason, :too_late_to_enter), do: "4"
+  def to_wire(:quote_reject_reason, :unknown_quote), do: "5"
+  def to_wire(:quote_reject_reason, :duplicate_quote), do: "6"
+  def to_wire(:quote_reject_reason, :invalid_bid), do: "7"
+  def to_wire(:quote_reject_reason, :invalid_price), do: "8"
+  def to_wire(:quote_reject_reason, :not_authorized_to_quote_security), do: "9"
+  def to_wire(:quote_response_level, :no_acknowledgement), do: "0"
+  def to_wire(:quote_response_level, :acknowledge_only_negative_or_erroneous_quotes), do: "1"
+  def to_wire(:quote_response_level, :acknowledge_each_quote_message), do: "2"
+  def to_wire(:quote_request_type, :manual), do: "1"
+  def to_wire(:quote_request_type, :automatic), do: "2"
+  def to_wire(:security_request_type, :request_security_identity_and_specifications), do: "0"
+  def to_wire(:security_request_type, :request_security_identity_for_specifications), do: "1"
+  def to_wire(:security_request_type, :request_list_security_types), do: "2"
+  def to_wire(:security_request_type, :request_list_securities), do: "3"
+  def to_wire(:security_response_type, :accept_as_is), do: "1"
+  def to_wire(:security_response_type, :accept_with_revisions), do: "2"
+  def to_wire(:security_response_type, :list_of_security_types_returned_per_request), do: "3"
+  def to_wire(:security_response_type, :list_of_securities_returned_per_request), do: "4"
+  def to_wire(:security_response_type, :reject_security_proposal), do: "5"
+  def to_wire(:security_response_type, :cannot_match_selection_criteria), do: "6"
+  def to_wire(:unsolicited_indicator, :no), do: "N"
+  def to_wire(:unsolicited_indicator, :yes), do: "Y"
+  def to_wire(:security_trading_status, :opening_delay), do: "1"
+  def to_wire(:security_trading_status, :market_on_close_imbalance_sell), do: "10"
+  def to_wire(:security_trading_status, :no_market_imbalance), do: "12"
+  def to_wire(:security_trading_status, :no_market_on_close_imbalance), do: "13"
+  def to_wire(:security_trading_status, :its_pre_opening), do: "14"
+  def to_wire(:security_trading_status, :new_price_indication), do: "15"
+  def to_wire(:security_trading_status, :trade_dissemination_time), do: "16"
+  def to_wire(:security_trading_status, :ready_to_trade), do: "17"
+  def to_wire(:security_trading_status, :not_available_for_trading), do: "18"
+  def to_wire(:security_trading_status, :not_traded_on_this_market), do: "19"
+  def to_wire(:security_trading_status, :trading_halt), do: "2"
+  def to_wire(:security_trading_status, :unknown_or_invalid), do: "20"
+  def to_wire(:security_trading_status, :resume), do: "3"
+  def to_wire(:security_trading_status, :no_open), do: "4"
+  def to_wire(:security_trading_status, :price_indication), do: "5"
+  def to_wire(:security_trading_status, :trading_range_indication), do: "6"
+  def to_wire(:security_trading_status, :market_imbalance_buy), do: "7"
+  def to_wire(:security_trading_status, :market_imbalance_sell), do: "8"
+  def to_wire(:security_trading_status, :market_on_close_imbalance_buy), do: "9"
+  def to_wire(:halt_reason_char, :news_dissemination), do: "D"
+  def to_wire(:halt_reason_char, :order_influx), do: "E"
+  def to_wire(:halt_reason_char, :order_imbalance), do: "I"
+  def to_wire(:halt_reason_char, :additional_information), do: "M"
+  def to_wire(:halt_reason_char, :news_pending), do: "P"
+  def to_wire(:halt_reason_char, :equipment_changeover), do: "X"
+  def to_wire(:in_view_of_common, :no), do: "N"
+  def to_wire(:in_view_of_common, :yes), do: "Y"
+  def to_wire(:due_to_related, :no), do: "N"
+  def to_wire(:due_to_related, :yes), do: "Y"
+  def to_wire(:adjustment, :cancel), do: "1"
+  def to_wire(:adjustment, :error), do: "2"
+  def to_wire(:adjustment, :correction), do: "3"
+  def to_wire(:trad_ses_method, :electronic), do: "1"
+  def to_wire(:trad_ses_method, :open_outcry), do: "2"
+  def to_wire(:trad_ses_method, :two_party), do: "3"
+  def to_wire(:trad_ses_mode, :testing), do: "1"
+  def to_wire(:trad_ses_mode, :simulated), do: "2"
+  def to_wire(:trad_ses_mode, :production), do: "3"
+  def to_wire(:trad_ses_status, :halted), do: "1"
+  def to_wire(:trad_ses_status, :open), do: "2"
+  def to_wire(:trad_ses_status, :closed), do: "3"
+  def to_wire(:trad_ses_status, :pre_open), do: "4"
+  def to_wire(:trad_ses_status, :pre_close), do: "5"
+  def to_wire(:message_encoding, :eucjp), do: "EUC-JP"
+  def to_wire(:message_encoding, :iso2022_jp), do: "ISO-2022-JP"
+  def to_wire(:message_encoding, :shift_jis), do: "Shift_JIS"
+  def to_wire(:message_encoding, :utf8), do: "UTF-8"
+  def to_wire(:quote_entry_reject_reason, :unknown_symbol), do: "1"
+  def to_wire(:quote_entry_reject_reason, :exchange), do: "2"
+  def to_wire(:quote_entry_reject_reason, :quote_exceeds_limit), do: "3"
+  def to_wire(:quote_entry_reject_reason, :too_late_to_enter), do: "4"
+  def to_wire(:quote_entry_reject_reason, :unknown_quote), do: "5"
+  def to_wire(:quote_entry_reject_reason, :duplicate_quote), do: "6"
+  def to_wire(:quote_entry_reject_reason, :invalid_bid_ask_spread), do: "7"
+  def to_wire(:quote_entry_reject_reason, :invalid_price), do: "8"
+  def to_wire(:quote_entry_reject_reason, :not_authorized_to_quote_security), do: "9"
+  def to_wire(:session_reject_reason, :invalid_tag_number), do: "0"
+  def to_wire(:session_reject_reason, :required_tag_missing), do: "1"
+  def to_wire(:session_reject_reason, :sending_time_accuracy_problem), do: "10"
+  def to_wire(:session_reject_reason, :invalid_msg_type), do: "11"
+  def to_wire(:session_reject_reason, :tag_not_defined_for_this_message_type), do: "2"
+  def to_wire(:session_reject_reason, :undefined_tag), do: "3"
+  def to_wire(:session_reject_reason, :tag_specified_without_a_value), do: "4"
+  def to_wire(:session_reject_reason, :value_is_incorrect), do: "5"
+  def to_wire(:session_reject_reason, :incorrect_data_format_for_value), do: "6"
+  def to_wire(:session_reject_reason, :decryption_problem), do: "7"
+  def to_wire(:session_reject_reason, :signature_problem), do: "8"
+  def to_wire(:session_reject_reason, :comp_id_problem), do: "9"
+  def to_wire(:bid_request_trans_type, :cancel), do: "C"
+  def to_wire(:bid_request_trans_type, :new), do: "N"
+  def to_wire(:solicited_flag, :no), do: "N"
+  def to_wire(:solicited_flag, :yes), do: "Y"
+  def to_wire(:exec_restatement_reason, :gt_corporate_action), do: "0"
+  def to_wire(:exec_restatement_reason, :gt_renewal), do: "1"
+  def to_wire(:exec_restatement_reason, :verbal_change), do: "2"
+  def to_wire(:exec_restatement_reason, :repricing_of_order), do: "3"
+  def to_wire(:exec_restatement_reason, :broker_option), do: "4"
+  def to_wire(:exec_restatement_reason, :partial_decline_of_order_qty), do: "5"
+  def to_wire(:business_reject_reason, :other), do: "0"
+  def to_wire(:business_reject_reason, :unknown_id), do: "1"
+  def to_wire(:business_reject_reason, :unknown_security), do: "2"
+  def to_wire(:business_reject_reason, :unsupported_message_type), do: "3"
+  def to_wire(:business_reject_reason, :application_not_available), do: "4"
+  def to_wire(:business_reject_reason, :conditionally_required_field_missing), do: "5"
+  def to_wire(:msg_direction, :receive), do: "R"
+  def to_wire(:msg_direction, :send), do: "S"
+  def to_wire(:discretion_inst, :related_to_displayed_price), do: "0"
+  def to_wire(:discretion_inst, :related_to_market_price), do: "1"
+  def to_wire(:discretion_inst, :related_to_primary_price), do: "2"
+  def to_wire(:discretion_inst, :related_to_local_primary_price), do: "3"
+  def to_wire(:discretion_inst, :related_to_midpoint_price), do: "4"
+  def to_wire(:discretion_inst, :related_to_last_trade_price), do: "5"
+  def to_wire(:liquidity_ind_type, :five_day_moving_average), do: "1"
+  def to_wire(:liquidity_ind_type, :twenty_day_moving_average), do: "2"
+  def to_wire(:liquidity_ind_type, :normal_market_size), do: "3"
+  def to_wire(:liquidity_ind_type, :other), do: "4"
+  def to_wire(:exchange_for_physical, :no), do: "N"
+  def to_wire(:exchange_for_physical, :yes), do: "Y"
+  def to_wire(:prog_rpt_reqs, :buy_side_requests), do: "1"
+  def to_wire(:prog_rpt_reqs, :sell_side_sends), do: "2"
+  def to_wire(:prog_rpt_reqs, :real_time_execution_reports), do: "3"
+  def to_wire(:inc_tax_ind, :net), do: "1"
+  def to_wire(:inc_tax_ind, :gross), do: "2"
+  def to_wire(:trade_type, :agency), do: "A"
+  def to_wire(:trade_type, :vwap_guarantee), do: "G"
+  def to_wire(:trade_type, :guaranteed_close), do: "J"
+  def to_wire(:trade_type, :risk_trade), do: "R"
+  def to_wire(:basis_px_type, :closing_price_at_morning_session), do: "2"
+  def to_wire(:basis_px_type, :closing_price), do: "3"
+  def to_wire(:basis_px_type, :current_price), do: "4"
+  def to_wire(:basis_px_type, :sq), do: "5"
+  def to_wire(:basis_px_type, :vwap_through_a_day), do: "6"
+  def to_wire(:basis_px_type, :vwap_through_a_morning_session), do: "7"
+  def to_wire(:basis_px_type, :vwap_through_an_afternoon_session), do: "8"
+  def to_wire(:basis_px_type, :vwap_through_a_day_except), do: "9"
+  def to_wire(:basis_px_type, :vwap_through_a_morning_session_except), do: "A"
+  def to_wire(:basis_px_type, :vwap_through_an_afternoon_session_except), do: "B"
+  def to_wire(:basis_px_type, :strike), do: "C"
+  def to_wire(:basis_px_type, :open), do: "D"
+  def to_wire(:basis_px_type, :others), do: "Z"
+  def to_wire(:price_type, :percentage), do: "1"
+  def to_wire(:price_type, :per_unit), do: "2"
+  def to_wire(:price_type, :fixed_amount), do: "3"
+  def to_wire(:gt_booking_inst, :book_out_all_trades_on_day_of_execution), do: "0"
+  def to_wire(:gt_booking_inst, :accumulate_until_filled_or_expired), do: "1"
+  def to_wire(:gt_booking_inst, :accumulate_until_verballly_notified_otherwise), do: "2"
+  def to_wire(:net_gross_ind, :net), do: "1"
+  def to_wire(:net_gross_ind, :gross), do: "2"
+  def to_wire(:list_exec_inst_type, :immediate), do: "1"
+  def to_wire(:list_exec_inst_type, :wait_for_instruction), do: "2"
+  def to_wire(:cxl_rej_response_to, :order_cancel_request), do: "1"
+  def to_wire(:cxl_rej_response_to, :order_cancel), do: "2"
+  def to_wire(:multi_leg_reporting_type, :single_security), do: "1"
+  def to_wire(:multi_leg_reporting_type, :individual_leg_of_a_multi_leg_security), do: "2"
+  def to_wire(:multi_leg_reporting_type, :multi_leg_security), do: "3"
+  def to_wire(_, _), do: nil
+
+  @doc """
+  Converts a wire value to its enum atom.
+
+  Returns the atom or nil if not found.
+  """
+  @spec from_wire(atom(), String.t()) :: atom() | nil
+  def from_wire(:adv_side, "B"), do: :buy
+  def from_wire(:adv_side, "S"), do: :sell
+  def from_wire(:adv_side, "T"), do: :trade
+  def from_wire(:adv_side, "X"), do: :cross
+  def from_wire(:adv_trans_type, "C"), do: :cancel
+  def from_wire(:adv_trans_type, "N"), do: :new
+  def from_wire(:adv_trans_type, "R"), do: :replace
+  def from_wire(:comm_type, "1"), do: :per_unit
+  def from_wire(:comm_type, "2"), do: :percent
+  def from_wire(:comm_type, "3"), do: :absolute
+  def from_wire(:exec_inst, "0"), do: :stay_on_offer_side
+  def from_wire(:exec_inst, "1"), do: :not_held
+  def from_wire(:exec_inst, "2"), do: :work
+  def from_wire(:exec_inst, "3"), do: :go_along
+  def from_wire(:exec_inst, "4"), do: :over_the_day
+  def from_wire(:exec_inst, "5"), do: :held
+  def from_wire(:exec_inst, "6"), do: :participate_do_not_initiate
+  def from_wire(:exec_inst, "7"), do: :strict_scale
+  def from_wire(:exec_inst, "8"), do: :try_to_scale
+  def from_wire(:exec_inst, "9"), do: :stay_on_bid_side
+  def from_wire(:exec_inst, "A"), do: :no_cross
+  def from_wire(:exec_inst, "B"), do: :ok_to_cross
+  def from_wire(:exec_inst, "C"), do: :call_first
+  def from_wire(:exec_inst, "D"), do: :percent_of_volume
+  def from_wire(:exec_inst, "E"), do: :do_not_increase
+  def from_wire(:exec_inst, "F"), do: :do_not_reduce
+  def from_wire(:exec_inst, "G"), do: :all_or_none
+  def from_wire(:exec_inst, "I"), do: :institutions_only
+  def from_wire(:exec_inst, "L"), do: :last_peg
+  def from_wire(:exec_inst, "M"), do: :mid_price_peg
+  def from_wire(:exec_inst, "N"), do: :non_negotiable
+  def from_wire(:exec_inst, "O"), do: :opening_peg
+  def from_wire(:exec_inst, "P"), do: :market_peg
+  def from_wire(:exec_inst, "R"), do: :primary_peg
+  def from_wire(:exec_inst, "S"), do: :suspend
+  def from_wire(:exec_inst, "T"), do: :fixed_peg_to_local_best_bid_or_offer_at_time_of_order
+  def from_wire(:exec_inst, "U"), do: :customer_display_instruction
+  def from_wire(:exec_inst, "V"), do: :netting
+  def from_wire(:exec_inst, "W"), do: :peg_to_vwap
+  def from_wire(:exec_trans_type, "0"), do: :new
+  def from_wire(:exec_trans_type, "1"), do: :cancel
+  def from_wire(:exec_trans_type, "2"), do: :correct
+  def from_wire(:exec_trans_type, "3"), do: :status
+  def from_wire(:handl_inst, "1"), do: :automated_execution_no_intervention
+  def from_wire(:handl_inst, "2"), do: :automated_execution_intervention_ok
+  def from_wire(:handl_inst, "3"), do: :manual_order
+  def from_wire(:id_source, "1"), do: :cusip
+  def from_wire(:id_source, "2"), do: :sedol
+  def from_wire(:id_source, "3"), do: :quik
+  def from_wire(:id_source, "4"), do: :isin_number
+  def from_wire(:id_source, "5"), do: :ric_code
+  def from_wire(:id_source, "6"), do: :iso_currency_code
+  def from_wire(:id_source, "7"), do: :iso_country_code
+  def from_wire(:id_source, "8"), do: :exchange_symbol
+  def from_wire(:id_source, "9"), do: :consolidated_tape_association
+  def from_wire(:ioi_qlty_ind, "H"), do: :high
+  def from_wire(:ioi_qlty_ind, "L"), do: :low
+  def from_wire(:ioi_qlty_ind, "M"), do: :medium
+  def from_wire(:ioi_shares, "L"), do: :large
+  def from_wire(:ioi_shares, "M"), do: :medium
+  def from_wire(:ioi_shares, "S"), do: :small
+  def from_wire(:ioi_trans_type, "C"), do: :cancel
+  def from_wire(:ioi_trans_type, "N"), do: :new
+  def from_wire(:ioi_trans_type, "R"), do: :replace
+  def from_wire(:last_capacity, "1"), do: :agent
+  def from_wire(:last_capacity, "2"), do: :cross_as_agent
+  def from_wire(:last_capacity, "3"), do: :cross_as_principal
+  def from_wire(:last_capacity, "4"), do: :principal
+  def from_wire(:msg_type, "0"), do: :heartbeat
+  def from_wire(:msg_type, "1"), do: :test_request
+  def from_wire(:msg_type, "2"), do: :resend_request
+  def from_wire(:msg_type, "3"), do: :reject
+  def from_wire(:msg_type, "4"), do: :sequence_reset
+  def from_wire(:msg_type, "5"), do: :logout
+  def from_wire(:msg_type, "6"), do: :ioi
+  def from_wire(:msg_type, "7"), do: :advertisement
+  def from_wire(:msg_type, "8"), do: :execution_report
+  def from_wire(:msg_type, "9"), do: :order_cancel_reject
+  def from_wire(:msg_type, "A"), do: :logon
+  def from_wire(:msg_type, "B"), do: :news
+  def from_wire(:msg_type, "C"), do: :email
+  def from_wire(:msg_type, "D"), do: :new_order_single
+  def from_wire(:msg_type, "E"), do: :new_order_list
+  def from_wire(:msg_type, "F"), do: :order_cancel_request
+  def from_wire(:msg_type, "G"), do: :order_cancel_replace_request
+  def from_wire(:msg_type, "H"), do: :order_status_request
+  def from_wire(:msg_type, "J"), do: :allocation_instruction
+  def from_wire(:msg_type, "K"), do: :list_cancel_request
+  def from_wire(:msg_type, "L"), do: :list_execute
+  def from_wire(:msg_type, "M"), do: :list_status_request
+  def from_wire(:msg_type, "N"), do: :list_status
+  def from_wire(:msg_type, "P"), do: :allocation_instruction_ack
+  def from_wire(:msg_type, "Q"), do: :dont_know_trade
+  def from_wire(:msg_type, "R"), do: :quote_request
+  def from_wire(:msg_type, "S"), do: :quote
+  def from_wire(:msg_type, "T"), do: :settlement_instructions
+  def from_wire(:msg_type, "V"), do: :market_data_request
+  def from_wire(:msg_type, "W"), do: :market_data_snapshot_full_refresh
+  def from_wire(:msg_type, "X"), do: :market_data_incremental_refresh
+  def from_wire(:msg_type, "Y"), do: :market_data_request_reject
+  def from_wire(:msg_type, "Z"), do: :quote_cancel
+  def from_wire(:msg_type, "a"), do: :quote_status_request
+  def from_wire(:msg_type, "b"), do: :mass_quote_acknowledgement
+  def from_wire(:msg_type, "c"), do: :security_definition_request
+  def from_wire(:msg_type, "d"), do: :security_definition
+  def from_wire(:msg_type, "e"), do: :security_status_request
+  def from_wire(:msg_type, "f"), do: :security_status
+  def from_wire(:msg_type, "g"), do: :trading_session_status_request
+  def from_wire(:msg_type, "h"), do: :trading_session_status
+  def from_wire(:msg_type, "i"), do: :mass_quote
+  def from_wire(:msg_type, "j"), do: :business_message_reject
+  def from_wire(:msg_type, "k"), do: :bid_request
+  def from_wire(:msg_type, "l"), do: :bid_response
+  def from_wire(:msg_type, "m"), do: :list_strike_price
+  def from_wire(:ord_status, "0"), do: :new
+  def from_wire(:ord_status, "1"), do: :partially_filled
+  def from_wire(:ord_status, "2"), do: :filled
+  def from_wire(:ord_status, "3"), do: :done_for_day
+  def from_wire(:ord_status, "4"), do: :canceled
+  def from_wire(:ord_status, "5"), do: :replaced
+  def from_wire(:ord_status, "6"), do: :pending_cancel
+  def from_wire(:ord_status, "7"), do: :stopped
+  def from_wire(:ord_status, "8"), do: :rejected
+  def from_wire(:ord_status, "9"), do: :suspended
+  def from_wire(:ord_status, "A"), do: :pending_new
+  def from_wire(:ord_status, "B"), do: :calculated
+  def from_wire(:ord_status, "C"), do: :expired
+  def from_wire(:ord_status, "D"), do: :accepted_for_bidding
+  def from_wire(:ord_status, "E"), do: :pending_replace
+  def from_wire(:ord_type, "1"), do: :market
+  def from_wire(:ord_type, "2"), do: :limit
+  def from_wire(:ord_type, "3"), do: :stop
+  def from_wire(:ord_type, "4"), do: :stop_limit
+  def from_wire(:ord_type, "5"), do: :market_on_close
+  def from_wire(:ord_type, "6"), do: :with_or_without
+  def from_wire(:ord_type, "7"), do: :limit_or_better
+  def from_wire(:ord_type, "8"), do: :limit_with_or_without
+  def from_wire(:ord_type, "9"), do: :on_basis
+  def from_wire(:ord_type, "A"), do: :on_close
+  def from_wire(:ord_type, "B"), do: :limit_on_close
+  def from_wire(:ord_type, "C"), do: :forex_market
+  def from_wire(:ord_type, "D"), do: :previously_quoted
+  def from_wire(:ord_type, "E"), do: :previously_indicated
+  def from_wire(:ord_type, "F"), do: :forex_limit
+  def from_wire(:ord_type, "G"), do: :forex_swap
+  def from_wire(:ord_type, "H"), do: :forex_previously_quoted
+  def from_wire(:ord_type, "I"), do: :funari
+  def from_wire(:ord_type, "P"), do: :pegged
+  def from_wire(:poss_dup_flag, "N"), do: :no
+  def from_wire(:poss_dup_flag, "Y"), do: :yes
+  def from_wire(:rule80_a, "A"), do: :agency_single_order
+  def from_wire(:rule80_a, "B"), do: :short_exempt_transaction_a_type
+  def from_wire(:rule80_a, "C"), do: :proprietary_non_algo
+  def from_wire(:rule80_a, "D"), do: :program_order_member
+  def from_wire(:rule80_a, "E"), do: :short_exempt_transaction_for_principal
+  def from_wire(:rule80_a, "F"), do: :short_exempt_transaction_w_type
+  def from_wire(:rule80_a, "H"), do: :short_exempt_transaction_i_type
+  def from_wire(:rule80_a, "I"), do: :individual_investor
+  def from_wire(:rule80_a, "J"), do: :proprietary_algo
+  def from_wire(:rule80_a, "K"), do: :agency_algo
+  def from_wire(:rule80_a, "L"), do: :short_exempt_transaction_member_affliated
+  def from_wire(:rule80_a, "M"), do: :program_order_other_member
+  def from_wire(:rule80_a, "N"), do: :agent_for_other_member
+  def from_wire(:rule80_a, "O"), do: :proprietary_transaction_affiliated
+  def from_wire(:rule80_a, "P"), do: :principal
+  def from_wire(:rule80_a, "R"), do: :transaction_non_member
+  def from_wire(:rule80_a, "S"), do: :specialist_trades
+  def from_wire(:rule80_a, "T"), do: :transaction_unaffiliated_member
+  def from_wire(:rule80_a, "U"), do: :agency_index_arb
+  def from_wire(:rule80_a, "W"), do: :all_other_orders_as_agent_for_other_member
+  def from_wire(:rule80_a, "X"), do: :short_exempt_transaction_member_not_affliated
+  def from_wire(:rule80_a, "Y"), do: :agency_non_algo
+  def from_wire(:rule80_a, "Z"), do: :short_exempt_transaction_non_member
+  def from_wire(:side, "1"), do: :buy
+  def from_wire(:side, "2"), do: :sell
+  def from_wire(:side, "3"), do: :buy_minus
+  def from_wire(:side, "4"), do: :sell_plus
+  def from_wire(:side, "5"), do: :sell_short
+  def from_wire(:side, "6"), do: :sell_short_exempt
+  def from_wire(:side, "7"), do: :undisclosed
+  def from_wire(:side, "8"), do: :cross
+  def from_wire(:side, "9"), do: :cross_short
+  def from_wire(:time_in_force, "0"), do: :day
+  def from_wire(:time_in_force, "1"), do: :good_till_cancel
+  def from_wire(:time_in_force, "2"), do: :at_the_opening
+  def from_wire(:time_in_force, "3"), do: :immediate_or_cancel
+  def from_wire(:time_in_force, "4"), do: :fill_or_kill
+  def from_wire(:time_in_force, "5"), do: :good_till_crossing
+  def from_wire(:time_in_force, "6"), do: :good_till_date
+  def from_wire(:urgency, "0"), do: :normal
+  def from_wire(:urgency, "1"), do: :flash
+  def from_wire(:urgency, "2"), do: :background
+  def from_wire(:settlmnt_typ, "0"), do: :regular
+  def from_wire(:settlmnt_typ, "1"), do: :cash
+  def from_wire(:settlmnt_typ, "2"), do: :next_day
+  def from_wire(:settlmnt_typ, "3"), do: :t_plus2
+  def from_wire(:settlmnt_typ, "4"), do: :t_plus3
+  def from_wire(:settlmnt_typ, "5"), do: :t_plus4
+  def from_wire(:settlmnt_typ, "6"), do: :future
+  def from_wire(:settlmnt_typ, "7"), do: :when_and_if_issued
+  def from_wire(:settlmnt_typ, "8"), do: :sellers_option
+  def from_wire(:settlmnt_typ, "9"), do: :t_plus5
+  def from_wire(:alloc_trans_type, "0"), do: :new
+  def from_wire(:alloc_trans_type, "1"), do: :replace
+  def from_wire(:alloc_trans_type, "2"), do: :cancel
+  def from_wire(:alloc_trans_type, "3"), do: :preliminary
+  def from_wire(:alloc_trans_type, "4"), do: :calculated
+  def from_wire(:alloc_trans_type, "5"), do: :calculated_without_preliminary
+  def from_wire(:open_close, "C"), do: :close
+  def from_wire(:open_close, "O"), do: :open
+  def from_wire(:process_code, "0"), do: :regular
+  def from_wire(:process_code, "1"), do: :soft_dollar
+  def from_wire(:process_code, "2"), do: :step_in
+  def from_wire(:process_code, "3"), do: :step_out
+  def from_wire(:process_code, "4"), do: :soft_dollar_step_in
+  def from_wire(:process_code, "5"), do: :soft_dollar_step_out
+  def from_wire(:process_code, "6"), do: :plan_sponsor
+  def from_wire(:alloc_status, "0"), do: :accepted
+  def from_wire(:alloc_status, "1"), do: :block_level_reject
+  def from_wire(:alloc_status, "2"), do: :account_level_reject
+  def from_wire(:alloc_status, "3"), do: :received
+  def from_wire(:alloc_rej_code, "0"), do: :unknown_account
+  def from_wire(:alloc_rej_code, "1"), do: :incorrect_quantity
+  def from_wire(:alloc_rej_code, "2"), do: :incorrect_averageg_price
+  def from_wire(:alloc_rej_code, "3"), do: :unknown_executing_broker_mnemonic
+  def from_wire(:alloc_rej_code, "4"), do: :commission_difference
+  def from_wire(:alloc_rej_code, "5"), do: :unknown_order_id
+  def from_wire(:alloc_rej_code, "6"), do: :unknown_list_id
+  def from_wire(:alloc_rej_code, "7"), do: :other_see_text
+  def from_wire(:email_type, "0"), do: :new
+  def from_wire(:email_type, "1"), do: :reply
+  def from_wire(:email_type, "2"), do: :admin_reply
+  def from_wire(:poss_resend, "N"), do: :no
+  def from_wire(:poss_resend, "Y"), do: :yes
+  def from_wire(:encrypt_method, "0"), do: :none
+  def from_wire(:encrypt_method, "1"), do: :pkcs
+  def from_wire(:encrypt_method, "2"), do: :des
+  def from_wire(:encrypt_method, "3"), do: :pkcsdes
+  def from_wire(:encrypt_method, "4"), do: :pgpdes
+  def from_wire(:encrypt_method, "5"), do: :pgpdesmd5
+  def from_wire(:encrypt_method, "6"), do: :pem
+  def from_wire(:cxl_rej_reason, "0"), do: :too_late_to_cancel
+  def from_wire(:cxl_rej_reason, "1"), do: :unknown_order
+  def from_wire(:cxl_rej_reason, "2"), do: :broker_credit
+  def from_wire(:cxl_rej_reason, "3"), do: :order_already_in_pending_status
+  def from_wire(:ord_rej_reason, "0"), do: :broker_credit
+  def from_wire(:ord_rej_reason, "1"), do: :unknown_symbol
+  def from_wire(:ord_rej_reason, "2"), do: :exchange_closed
+  def from_wire(:ord_rej_reason, "3"), do: :order_exceeds_limit
+  def from_wire(:ord_rej_reason, "4"), do: :too_late_to_enter
+  def from_wire(:ord_rej_reason, "5"), do: :unknown_order
+  def from_wire(:ord_rej_reason, "6"), do: :duplicate_order
+  def from_wire(:ord_rej_reason, "7"), do: :duplicate_of_a_verbally_communicated_order
+  def from_wire(:ord_rej_reason, "8"), do: :stale_order
+  def from_wire(:ioi_qualifier, "A"), do: :all_or_none
+  def from_wire(:ioi_qualifier, "C"), do: :at_the_close
+  def from_wire(:ioi_qualifier, "I"), do: :in_touch_with
+  def from_wire(:ioi_qualifier, "L"), do: :limit
+  def from_wire(:ioi_qualifier, "M"), do: :more_behind
+  def from_wire(:ioi_qualifier, "O"), do: :at_the_open
+  def from_wire(:ioi_qualifier, "P"), do: :taking_a_position
+  def from_wire(:ioi_qualifier, "Q"), do: :at_the_market
+  def from_wire(:ioi_qualifier, "R"), do: :ready_to_trade
+  def from_wire(:ioi_qualifier, "S"), do: :portfolio_shown
+  def from_wire(:ioi_qualifier, "T"), do: :through_the_day
+  def from_wire(:ioi_qualifier, "V"), do: :versus
+  def from_wire(:ioi_qualifier, "W"), do: :indication
+  def from_wire(:ioi_qualifier, "X"), do: :crossing_opportunity
+  def from_wire(:ioi_qualifier, "Y"), do: :at_the_midpoint
+  def from_wire(:ioi_qualifier, "Z"), do: :pre_open
+  def from_wire(:report_to_exch, "N"), do: :no
+  def from_wire(:report_to_exch, "Y"), do: :yes
+  def from_wire(:locate_reqd, "N"), do: :no
+  def from_wire(:locate_reqd, "Y"), do: :yes
+  def from_wire(:forex_req, "N"), do: :no
+  def from_wire(:forex_req, "Y"), do: :yes
+  def from_wire(:gap_fill_flag, "N"), do: :no
+  def from_wire(:gap_fill_flag, "Y"), do: :yes
+  def from_wire(:dk_reason, "A"), do: :unknown_symbol
+  def from_wire(:dk_reason, "B"), do: :wrong_side
+  def from_wire(:dk_reason, "C"), do: :quantity_exceeds_order
+  def from_wire(:dk_reason, "D"), do: :no_matching_order
+  def from_wire(:dk_reason, "E"), do: :price_exceeds_limit
+  def from_wire(:dk_reason, "Z"), do: :other
+  def from_wire(:ioi_natural_flag, "N"), do: :no
+  def from_wire(:ioi_natural_flag, "Y"), do: :yes
+  def from_wire(:misc_fee_type, "1"), do: :regulatory
+  def from_wire(:misc_fee_type, "2"), do: :tax
+  def from_wire(:misc_fee_type, "3"), do: :local_commission
+  def from_wire(:misc_fee_type, "4"), do: :exchange_fees
+  def from_wire(:misc_fee_type, "5"), do: :stamp
+  def from_wire(:misc_fee_type, "6"), do: :levy
+  def from_wire(:misc_fee_type, "7"), do: :other
+  def from_wire(:misc_fee_type, "8"), do: :markup
+  def from_wire(:misc_fee_type, "9"), do: :consumption_tax
+  def from_wire(:reset_seq_num_flag, "N"), do: :no
+  def from_wire(:reset_seq_num_flag, "Y"), do: :yes
+  def from_wire(:exec_type, "0"), do: :new
+  def from_wire(:exec_type, "1"), do: :partial_fill
+  def from_wire(:exec_type, "2"), do: :fill
+  def from_wire(:exec_type, "3"), do: :done_for_day
+  def from_wire(:exec_type, "4"), do: :canceled
+  def from_wire(:exec_type, "5"), do: :replaced
+  def from_wire(:exec_type, "6"), do: :pending_cancel
+  def from_wire(:exec_type, "7"), do: :stopped
+  def from_wire(:exec_type, "8"), do: :rejected
+  def from_wire(:exec_type, "9"), do: :suspended
+  def from_wire(:exec_type, "A"), do: :pending_new
+  def from_wire(:exec_type, "B"), do: :calculated
+  def from_wire(:exec_type, "C"), do: :expired
+  def from_wire(:exec_type, "D"), do: :restated
+  def from_wire(:exec_type, "E"), do: :pending_replace
+  def from_wire(:settl_inst_mode, "0"), do: :default
+  def from_wire(:settl_inst_mode, "1"), do: :standing_instructions_provided
+  def from_wire(:settl_inst_mode, "2"), do: :specific_allocation_account_overriding
+  def from_wire(:settl_inst_mode, "3"), do: :specific_allocation_account_standing
+  def from_wire(:settl_inst_trans_type, "C"), do: :cancel
+  def from_wire(:settl_inst_trans_type, "N"), do: :new
+  def from_wire(:settl_inst_trans_type, "R"), do: :replace
+  def from_wire(:settl_inst_source, "1"), do: :broker_credit
+  def from_wire(:settl_inst_source, "2"), do: :institution
+  def from_wire(:settl_location, "CED"), do: :cedel
+  def from_wire(:settl_location, "DTC"), do: :depository_trust_company
+  def from_wire(:settl_location, "EUR"), do: :euro_clear
+  def from_wire(:settl_location, "FED"), do: :federal_book_entry
+  def from_wire(:settl_location, "ISO Country Code"), do: :local_market_settle_location
+  def from_wire(:settl_location, "PNY"), do: :physical
+  def from_wire(:settl_location, "PTC"), do: :participant_trust_company
+  def from_wire(:security_type, "?"), do: :wildcard
+  def from_wire(:security_type, "BA"), do: :bankers_acceptance
+  def from_wire(:security_type, "CB"), do: :convertible_bond
+  def from_wire(:security_type, "CD"), do: :certificate_of_deposit
+  def from_wire(:security_type, "CMO"), do: :collateralized_mortgage_obligation
+  def from_wire(:security_type, "CORP"), do: :corporate_bond
+  def from_wire(:security_type, "CP"), do: :commercial_paper
+  def from_wire(:security_type, "CPP"), do: :corporate_private_placement
+  def from_wire(:security_type, "CS"), do: :common_stock
+  def from_wire(:security_type, "FHA"), do: :federal_housing_authority
+  def from_wire(:security_type, "FHL"), do: :federal_home_loan
+  def from_wire(:security_type, "FN"), do: :federal_national_mortgage_association
+  def from_wire(:security_type, "FOR"), do: :foreign_exchange_contract
+  def from_wire(:security_type, "FUT"), do: :future
+  def from_wire(:security_type, "GN"), do: :government_national_mortgage_association
+  def from_wire(:security_type, "GOVT"), do: :treasuries_agency_debenture
+  def from_wire(:security_type, "IET"), do: :ioette_mortgage
+  def from_wire(:security_type, "MF"), do: :mutual_fund
+  def from_wire(:security_type, "MIO"), do: :mortgage_interest_only
+  def from_wire(:security_type, "MPO"), do: :mortgage_principal_only
+  def from_wire(:security_type, "MPP"), do: :mortgage_private_placement
+  def from_wire(:security_type, "MPT"), do: :miscellaneous_pass_through
+  def from_wire(:security_type, "MUNI"), do: :municipal_bond
+  def from_wire(:security_type, "NONE"), do: :no_security_type
+  def from_wire(:security_type, "OPT"), do: :option
+  def from_wire(:security_type, "PS"), do: :preferred_stock
+  def from_wire(:security_type, "RP"), do: :repurchase_agreement
+  def from_wire(:security_type, "RVRP"), do: :reverse_repurchase_agreement
+  def from_wire(:security_type, "SL"), do: :student_loan_marketing_association
+  def from_wire(:security_type, "TD"), do: :time_deposit
+  def from_wire(:security_type, "USTB"), do: :us_treasury_bill_old
+  def from_wire(:security_type, "WAR"), do: :warrant
+  def from_wire(:security_type, "ZOO"), do: :cats_tigers_and_lions
+  def from_wire(:stand_inst_db_type, "0"), do: :other
+  def from_wire(:stand_inst_db_type, "1"), do: :dtcsid
+  def from_wire(:stand_inst_db_type, "2"), do: :thomson_alert
+  def from_wire(:stand_inst_db_type, "3"), do: :a_global_custodian
+  def from_wire(:alloc_link_type, "0"), do: :fx_netting
+  def from_wire(:alloc_link_type, "1"), do: :fx_swap
+  def from_wire(:put_or_call, "0"), do: :put
+  def from_wire(:put_or_call, "1"), do: :call
+  def from_wire(:covered_or_uncovered, "0"), do: :covered
+  def from_wire(:covered_or_uncovered, "1"), do: :uncovered
+  def from_wire(:customer_or_firm, "0"), do: :customer
+  def from_wire(:customer_or_firm, "1"), do: :firm
+  def from_wire(:notify_broker_of_credit, "N"), do: :no
+  def from_wire(:notify_broker_of_credit, "Y"), do: :yes
+  def from_wire(:alloc_handl_inst, "1"), do: :match
+  def from_wire(:alloc_handl_inst, "2"), do: :forward
+  def from_wire(:alloc_handl_inst, "3"), do: :forward_and_match
+  def from_wire(:routing_type, "1"), do: :target_firm
+  def from_wire(:routing_type, "2"), do: :target_list
+  def from_wire(:routing_type, "3"), do: :block_firm
+  def from_wire(:routing_type, "4"), do: :block_list
+  def from_wire(:benchmark, "1"), do: :curve
+  def from_wire(:benchmark, "2"), do: :five_yr
+  def from_wire(:benchmark, "3"), do: :old5
+  def from_wire(:benchmark, "4"), do: :ten_yr
+  def from_wire(:benchmark, "5"), do: :old10
+  def from_wire(:benchmark, "6"), do: :thirty_yr
+  def from_wire(:benchmark, "7"), do: :old30
+  def from_wire(:benchmark, "8"), do: :three_molibor
+  def from_wire(:benchmark, "9"), do: :six_molibor
+  def from_wire(:subscription_request_type, "0"), do: :snapshot
+  def from_wire(:subscription_request_type, "1"), do: :snapshot_and_updates
+  def from_wire(:subscription_request_type, "2"), do: :disable_previous_snapshot
+  def from_wire(:md_update_type, "0"), do: :full_refresh
+  def from_wire(:md_update_type, "1"), do: :incremental_refresh
+  def from_wire(:aggregated_book, "N"), do: :no
+  def from_wire(:aggregated_book, "Y"), do: :yes
+  def from_wire(:md_entry_type, "0"), do: :bid
+  def from_wire(:md_entry_type, "1"), do: :offer
+  def from_wire(:md_entry_type, "2"), do: :trade
+  def from_wire(:md_entry_type, "3"), do: :index_value
+  def from_wire(:md_entry_type, "4"), do: :opening_price
+  def from_wire(:md_entry_type, "5"), do: :closing_price
+  def from_wire(:md_entry_type, "6"), do: :settlement_price
+  def from_wire(:md_entry_type, "7"), do: :trading_session_high_price
+  def from_wire(:md_entry_type, "8"), do: :trading_session_low_price
+  def from_wire(:md_entry_type, "9"), do: :trading_session_vwap_price
+  def from_wire(:tick_direction, "0"), do: :plus_tick
+  def from_wire(:tick_direction, "1"), do: :zero_plus_tick
+  def from_wire(:tick_direction, "2"), do: :minus_tick
+  def from_wire(:tick_direction, "3"), do: :zero_minus_tick
+  def from_wire(:quote_condition, "A"), do: :open
+  def from_wire(:quote_condition, "B"), do: :closed
+  def from_wire(:quote_condition, "C"), do: :exchange_best
+  def from_wire(:quote_condition, "D"), do: :consolidated_best
+  def from_wire(:quote_condition, "E"), do: :locked
+  def from_wire(:quote_condition, "F"), do: :crossed
+  def from_wire(:quote_condition, "G"), do: :depth
+  def from_wire(:quote_condition, "H"), do: :fast_trading
+  def from_wire(:quote_condition, "I"), do: :non_firm
+  def from_wire(:trade_condition, "A"), do: :cash
+  def from_wire(:trade_condition, "B"), do: :average_price_trade
+  def from_wire(:trade_condition, "C"), do: :cash_trade
+  def from_wire(:trade_condition, "D"), do: :next_day
+  def from_wire(:trade_condition, "E"), do: :opening
+  def from_wire(:trade_condition, "F"), do: :intraday_trade_detail
+  def from_wire(:trade_condition, "G"), do: :rule127_trade
+  def from_wire(:trade_condition, "H"), do: :rule155_trade
+  def from_wire(:trade_condition, "I"), do: :sold_last
+  def from_wire(:trade_condition, "J"), do: :next_day_trade
+  def from_wire(:trade_condition, "K"), do: :opened
+  def from_wire(:trade_condition, "L"), do: :seller
+  def from_wire(:trade_condition, "M"), do: :sold
+  def from_wire(:trade_condition, "N"), do: :stopped_stock
+  def from_wire(:md_update_action, "0"), do: :new
+  def from_wire(:md_update_action, "1"), do: :change
+  def from_wire(:md_update_action, "2"), do: :delete
+  def from_wire(:md_req_rej_reason, "0"), do: :unknown_symbol
+  def from_wire(:md_req_rej_reason, "1"), do: :duplicate_md_req_id
+  def from_wire(:md_req_rej_reason, "2"), do: :insufficient_bandwidth
+  def from_wire(:md_req_rej_reason, "3"), do: :insufficient_permissions
+  def from_wire(:md_req_rej_reason, "4"), do: :unsupported_subscription_request_type
+  def from_wire(:md_req_rej_reason, "5"), do: :unsupported_market_depth
+  def from_wire(:md_req_rej_reason, "6"), do: :unsupported_md_update_type
+  def from_wire(:md_req_rej_reason, "7"), do: :unsupported_aggregated_book
+  def from_wire(:md_req_rej_reason, "8"), do: :unsupported_md_entry_type
+  def from_wire(:delete_reason, "0"), do: :cancellation
+  def from_wire(:delete_reason, "1"), do: :error
+  def from_wire(:open_close_settle_flag, "0"), do: :daily_open
+  def from_wire(:open_close_settle_flag, "1"), do: :session_open
+  def from_wire(:open_close_settle_flag, "2"), do: :delivery_settlement_entry
+  def from_wire(:financial_status, "1"), do: :bankrupt
+  def from_wire(:corporate_action, "A"), do: :ex_dividend
+  def from_wire(:corporate_action, "B"), do: :ex_distribution
+  def from_wire(:corporate_action, "C"), do: :ex_rights
+  def from_wire(:corporate_action, "D"), do: :new
+  def from_wire(:corporate_action, "E"), do: :ex_interest
+  def from_wire(:quote_ack_status, "0"), do: :accepted
+  def from_wire(:quote_ack_status, "1"), do: :cancel_for_symbol
+  def from_wire(:quote_ack_status, "2"), do: :canceled_for_security_type
+  def from_wire(:quote_ack_status, "3"), do: :canceled_for_underlying
+  def from_wire(:quote_ack_status, "4"), do: :canceled_all
+  def from_wire(:quote_ack_status, "5"), do: :rejected
+  def from_wire(:quote_cancel_type, "1"), do: :cancel_for_one_or_more_securities
+  def from_wire(:quote_cancel_type, "2"), do: :cancel_for_security_type
+  def from_wire(:quote_cancel_type, "3"), do: :cancel_for_underlying_security
+  def from_wire(:quote_cancel_type, "4"), do: :cancel_all_quotes
+  def from_wire(:quote_reject_reason, "1"), do: :unknown_symbol
+  def from_wire(:quote_reject_reason, "2"), do: :exchange
+  def from_wire(:quote_reject_reason, "3"), do: :quote_request_exceeds_limit
+  def from_wire(:quote_reject_reason, "4"), do: :too_late_to_enter
+  def from_wire(:quote_reject_reason, "5"), do: :unknown_quote
+  def from_wire(:quote_reject_reason, "6"), do: :duplicate_quote
+  def from_wire(:quote_reject_reason, "7"), do: :invalid_bid
+  def from_wire(:quote_reject_reason, "8"), do: :invalid_price
+  def from_wire(:quote_reject_reason, "9"), do: :not_authorized_to_quote_security
+  def from_wire(:quote_response_level, "0"), do: :no_acknowledgement
+  def from_wire(:quote_response_level, "1"), do: :acknowledge_only_negative_or_erroneous_quotes
+  def from_wire(:quote_response_level, "2"), do: :acknowledge_each_quote_message
+  def from_wire(:quote_request_type, "1"), do: :manual
+  def from_wire(:quote_request_type, "2"), do: :automatic
+  def from_wire(:security_request_type, "0"), do: :request_security_identity_and_specifications
+  def from_wire(:security_request_type, "1"), do: :request_security_identity_for_specifications
+  def from_wire(:security_request_type, "2"), do: :request_list_security_types
+  def from_wire(:security_request_type, "3"), do: :request_list_securities
+  def from_wire(:security_response_type, "1"), do: :accept_as_is
+  def from_wire(:security_response_type, "2"), do: :accept_with_revisions
+  def from_wire(:security_response_type, "3"), do: :list_of_security_types_returned_per_request
+  def from_wire(:security_response_type, "4"), do: :list_of_securities_returned_per_request
+  def from_wire(:security_response_type, "5"), do: :reject_security_proposal
+  def from_wire(:security_response_type, "6"), do: :cannot_match_selection_criteria
+  def from_wire(:unsolicited_indicator, "N"), do: :no
+  def from_wire(:unsolicited_indicator, "Y"), do: :yes
+  def from_wire(:security_trading_status, "1"), do: :opening_delay
+  def from_wire(:security_trading_status, "10"), do: :market_on_close_imbalance_sell
+  def from_wire(:security_trading_status, "12"), do: :no_market_imbalance
+  def from_wire(:security_trading_status, "13"), do: :no_market_on_close_imbalance
+  def from_wire(:security_trading_status, "14"), do: :its_pre_opening
+  def from_wire(:security_trading_status, "15"), do: :new_price_indication
+  def from_wire(:security_trading_status, "16"), do: :trade_dissemination_time
+  def from_wire(:security_trading_status, "17"), do: :ready_to_trade
+  def from_wire(:security_trading_status, "18"), do: :not_available_for_trading
+  def from_wire(:security_trading_status, "19"), do: :not_traded_on_this_market
+  def from_wire(:security_trading_status, "2"), do: :trading_halt
+  def from_wire(:security_trading_status, "20"), do: :unknown_or_invalid
+  def from_wire(:security_trading_status, "3"), do: :resume
+  def from_wire(:security_trading_status, "4"), do: :no_open
+  def from_wire(:security_trading_status, "5"), do: :price_indication
+  def from_wire(:security_trading_status, "6"), do: :trading_range_indication
+  def from_wire(:security_trading_status, "7"), do: :market_imbalance_buy
+  def from_wire(:security_trading_status, "8"), do: :market_imbalance_sell
+  def from_wire(:security_trading_status, "9"), do: :market_on_close_imbalance_buy
+  def from_wire(:halt_reason_char, "D"), do: :news_dissemination
+  def from_wire(:halt_reason_char, "E"), do: :order_influx
+  def from_wire(:halt_reason_char, "I"), do: :order_imbalance
+  def from_wire(:halt_reason_char, "M"), do: :additional_information
+  def from_wire(:halt_reason_char, "P"), do: :news_pending
+  def from_wire(:halt_reason_char, "X"), do: :equipment_changeover
+  def from_wire(:in_view_of_common, "N"), do: :no
+  def from_wire(:in_view_of_common, "Y"), do: :yes
+  def from_wire(:due_to_related, "N"), do: :no
+  def from_wire(:due_to_related, "Y"), do: :yes
+  def from_wire(:adjustment, "1"), do: :cancel
+  def from_wire(:adjustment, "2"), do: :error
+  def from_wire(:adjustment, "3"), do: :correction
+  def from_wire(:trad_ses_method, "1"), do: :electronic
+  def from_wire(:trad_ses_method, "2"), do: :open_outcry
+  def from_wire(:trad_ses_method, "3"), do: :two_party
+  def from_wire(:trad_ses_mode, "1"), do: :testing
+  def from_wire(:trad_ses_mode, "2"), do: :simulated
+  def from_wire(:trad_ses_mode, "3"), do: :production
+  def from_wire(:trad_ses_status, "1"), do: :halted
+  def from_wire(:trad_ses_status, "2"), do: :open
+  def from_wire(:trad_ses_status, "3"), do: :closed
+  def from_wire(:trad_ses_status, "4"), do: :pre_open
+  def from_wire(:trad_ses_status, "5"), do: :pre_close
+  def from_wire(:message_encoding, "EUC-JP"), do: :eucjp
+  def from_wire(:message_encoding, "ISO-2022-JP"), do: :iso2022_jp
+  def from_wire(:message_encoding, "Shift_JIS"), do: :shift_jis
+  def from_wire(:message_encoding, "UTF-8"), do: :utf8
+  def from_wire(:quote_entry_reject_reason, "1"), do: :unknown_symbol
+  def from_wire(:quote_entry_reject_reason, "2"), do: :exchange
+  def from_wire(:quote_entry_reject_reason, "3"), do: :quote_exceeds_limit
+  def from_wire(:quote_entry_reject_reason, "4"), do: :too_late_to_enter
+  def from_wire(:quote_entry_reject_reason, "5"), do: :unknown_quote
+  def from_wire(:quote_entry_reject_reason, "6"), do: :duplicate_quote
+  def from_wire(:quote_entry_reject_reason, "7"), do: :invalid_bid_ask_spread
+  def from_wire(:quote_entry_reject_reason, "8"), do: :invalid_price
+  def from_wire(:quote_entry_reject_reason, "9"), do: :not_authorized_to_quote_security
+  def from_wire(:session_reject_reason, "0"), do: :invalid_tag_number
+  def from_wire(:session_reject_reason, "1"), do: :required_tag_missing
+  def from_wire(:session_reject_reason, "10"), do: :sending_time_accuracy_problem
+  def from_wire(:session_reject_reason, "11"), do: :invalid_msg_type
+  def from_wire(:session_reject_reason, "2"), do: :tag_not_defined_for_this_message_type
+  def from_wire(:session_reject_reason, "3"), do: :undefined_tag
+  def from_wire(:session_reject_reason, "4"), do: :tag_specified_without_a_value
+  def from_wire(:session_reject_reason, "5"), do: :value_is_incorrect
+  def from_wire(:session_reject_reason, "6"), do: :incorrect_data_format_for_value
+  def from_wire(:session_reject_reason, "7"), do: :decryption_problem
+  def from_wire(:session_reject_reason, "8"), do: :signature_problem
+  def from_wire(:session_reject_reason, "9"), do: :comp_id_problem
+  def from_wire(:bid_request_trans_type, "C"), do: :cancel
+  def from_wire(:bid_request_trans_type, "N"), do: :new
+  def from_wire(:solicited_flag, "N"), do: :no
+  def from_wire(:solicited_flag, "Y"), do: :yes
+  def from_wire(:exec_restatement_reason, "0"), do: :gt_corporate_action
+  def from_wire(:exec_restatement_reason, "1"), do: :gt_renewal
+  def from_wire(:exec_restatement_reason, "2"), do: :verbal_change
+  def from_wire(:exec_restatement_reason, "3"), do: :repricing_of_order
+  def from_wire(:exec_restatement_reason, "4"), do: :broker_option
+  def from_wire(:exec_restatement_reason, "5"), do: :partial_decline_of_order_qty
+  def from_wire(:business_reject_reason, "0"), do: :other
+  def from_wire(:business_reject_reason, "1"), do: :unknown_id
+  def from_wire(:business_reject_reason, "2"), do: :unknown_security
+  def from_wire(:business_reject_reason, "3"), do: :unsupported_message_type
+  def from_wire(:business_reject_reason, "4"), do: :application_not_available
+  def from_wire(:business_reject_reason, "5"), do: :conditionally_required_field_missing
+  def from_wire(:msg_direction, "R"), do: :receive
+  def from_wire(:msg_direction, "S"), do: :send
+  def from_wire(:discretion_inst, "0"), do: :related_to_displayed_price
+  def from_wire(:discretion_inst, "1"), do: :related_to_market_price
+  def from_wire(:discretion_inst, "2"), do: :related_to_primary_price
+  def from_wire(:discretion_inst, "3"), do: :related_to_local_primary_price
+  def from_wire(:discretion_inst, "4"), do: :related_to_midpoint_price
+  def from_wire(:discretion_inst, "5"), do: :related_to_last_trade_price
+  def from_wire(:liquidity_ind_type, "1"), do: :five_day_moving_average
+  def from_wire(:liquidity_ind_type, "2"), do: :twenty_day_moving_average
+  def from_wire(:liquidity_ind_type, "3"), do: :normal_market_size
+  def from_wire(:liquidity_ind_type, "4"), do: :other
+  def from_wire(:exchange_for_physical, "N"), do: :no
+  def from_wire(:exchange_for_physical, "Y"), do: :yes
+  def from_wire(:prog_rpt_reqs, "1"), do: :buy_side_requests
+  def from_wire(:prog_rpt_reqs, "2"), do: :sell_side_sends
+  def from_wire(:prog_rpt_reqs, "3"), do: :real_time_execution_reports
+  def from_wire(:inc_tax_ind, "1"), do: :net
+  def from_wire(:inc_tax_ind, "2"), do: :gross
+  def from_wire(:trade_type, "A"), do: :agency
+  def from_wire(:trade_type, "G"), do: :vwap_guarantee
+  def from_wire(:trade_type, "J"), do: :guaranteed_close
+  def from_wire(:trade_type, "R"), do: :risk_trade
+  def from_wire(:basis_px_type, "2"), do: :closing_price_at_morning_session
+  def from_wire(:basis_px_type, "3"), do: :closing_price
+  def from_wire(:basis_px_type, "4"), do: :current_price
+  def from_wire(:basis_px_type, "5"), do: :sq
+  def from_wire(:basis_px_type, "6"), do: :vwap_through_a_day
+  def from_wire(:basis_px_type, "7"), do: :vwap_through_a_morning_session
+  def from_wire(:basis_px_type, "8"), do: :vwap_through_an_afternoon_session
+  def from_wire(:basis_px_type, "9"), do: :vwap_through_a_day_except
+  def from_wire(:basis_px_type, "A"), do: :vwap_through_a_morning_session_except
+  def from_wire(:basis_px_type, "B"), do: :vwap_through_an_afternoon_session_except
+  def from_wire(:basis_px_type, "C"), do: :strike
+  def from_wire(:basis_px_type, "D"), do: :open
+  def from_wire(:basis_px_type, "Z"), do: :others
+  def from_wire(:price_type, "1"), do: :percentage
+  def from_wire(:price_type, "2"), do: :per_unit
+  def from_wire(:price_type, "3"), do: :fixed_amount
+  def from_wire(:gt_booking_inst, "0"), do: :book_out_all_trades_on_day_of_execution
+  def from_wire(:gt_booking_inst, "1"), do: :accumulate_until_filled_or_expired
+  def from_wire(:gt_booking_inst, "2"), do: :accumulate_until_verballly_notified_otherwise
+  def from_wire(:net_gross_ind, "1"), do: :net
+  def from_wire(:net_gross_ind, "2"), do: :gross
+  def from_wire(:list_exec_inst_type, "1"), do: :immediate
+  def from_wire(:list_exec_inst_type, "2"), do: :wait_for_instruction
+  def from_wire(:cxl_rej_response_to, "1"), do: :order_cancel_request
+  def from_wire(:cxl_rej_response_to, "2"), do: :order_cancel
+  def from_wire(:multi_leg_reporting_type, "1"), do: :single_security
+  def from_wire(:multi_leg_reporting_type, "2"), do: :individual_leg_of_a_multi_leg_security
+  def from_wire(:multi_leg_reporting_type, "3"), do: :multi_leg_security
+  def from_wire(_, _), do: nil
 end

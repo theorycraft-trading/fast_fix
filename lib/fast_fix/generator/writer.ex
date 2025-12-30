@@ -93,7 +93,7 @@ defmodule FastFix.Generator.Writer do
   ## Private Functions
 
   defp maybe_format(content, true) do
-    Code.format_string!(content, locals_without_parens: [defenum: 2])
+    Code.format_string!(content)
   rescue
     _ -> content
   end

@@ -2,7 +2,7 @@ defmodule FastFix.Specs.FIXT11.Fields do
   @moduledoc """
   FIXT11 field definitions.
 
-  Provides lookup functions for field metadata by tag number or name.
+  Provides lookup functions for field metadata by tag number, name, or atom.
   Generated from FIX XML specification.
   """
 
@@ -86,7 +86,7 @@ defmodule FastFix.Specs.FIXT11.Fields do
   def by_tag(_), do: nil
 
   @doc """
-  Looks up a field by its name.
+  Looks up a field by its name (PascalCase string).
 
   Returns the field struct or nil if not found.
   """
@@ -163,4 +163,83 @@ defmodule FastFix.Specs.FIXT11.Fields do
   def by_name("DefaultCstmApplVerID"), do: by_tag(1408)
   def by_name("SessionStatus"), do: by_tag(1409)
   def by_name(_), do: nil
+
+  @doc """
+  Looks up a field by its atom (snake_case).
+
+  Returns the field struct or nil if not found.
+  """
+  @spec by_atom(atom()) :: map() | nil
+  def by_atom(:begin_seq_no), do: by_tag(7)
+  def by_atom(:begin_string), do: by_tag(8)
+  def by_atom(:body_length), do: by_tag(9)
+  def by_atom(:check_sum), do: by_tag(10)
+  def by_atom(:end_seq_no), do: by_tag(16)
+  def by_atom(:msg_seq_num), do: by_tag(34)
+  def by_atom(:msg_type), do: by_tag(35)
+  def by_atom(:new_seq_no), do: by_tag(36)
+  def by_atom(:poss_dup_flag), do: by_tag(43)
+  def by_atom(:ref_seq_num), do: by_tag(45)
+  def by_atom(:sender_comp_id), do: by_tag(49)
+  def by_atom(:sender_sub_id), do: by_tag(50)
+  def by_atom(:sending_time), do: by_tag(52)
+  def by_atom(:target_comp_id), do: by_tag(56)
+  def by_atom(:target_sub_id), do: by_tag(57)
+  def by_atom(:text), do: by_tag(58)
+  def by_atom(:signature), do: by_tag(89)
+  def by_atom(:secure_data_len), do: by_tag(90)
+  def by_atom(:secure_data), do: by_tag(91)
+  def by_atom(:signature_length), do: by_tag(93)
+  def by_atom(:raw_data_length), do: by_tag(95)
+  def by_atom(:raw_data), do: by_tag(96)
+  def by_atom(:poss_resend), do: by_tag(97)
+  def by_atom(:encrypt_method), do: by_tag(98)
+  def by_atom(:heart_bt_int), do: by_tag(108)
+  def by_atom(:test_req_id), do: by_tag(112)
+  def by_atom(:on_behalf_of_comp_id), do: by_tag(115)
+  def by_atom(:on_behalf_of_sub_id), do: by_tag(116)
+  def by_atom(:orig_sending_time), do: by_tag(122)
+  def by_atom(:gap_fill_flag), do: by_tag(123)
+  def by_atom(:deliver_to_comp_id), do: by_tag(128)
+  def by_atom(:deliver_to_sub_id), do: by_tag(129)
+  def by_atom(:reset_seq_num_flag), do: by_tag(141)
+  def by_atom(:sender_location_id), do: by_tag(142)
+  def by_atom(:target_location_id), do: by_tag(143)
+  def by_atom(:on_behalf_of_location_id), do: by_tag(144)
+  def by_atom(:deliver_to_location_id), do: by_tag(145)
+  def by_atom(:xml_data_len), do: by_tag(212)
+  def by_atom(:xml_data), do: by_tag(213)
+  def by_atom(:message_encoding), do: by_tag(347)
+  def by_atom(:encoded_text_len), do: by_tag(354)
+  def by_atom(:encoded_text), do: by_tag(355)
+  def by_atom(:last_msg_seq_num_processed), do: by_tag(369)
+  def by_atom(:ref_tag_id), do: by_tag(371)
+  def by_atom(:ref_msg_type), do: by_tag(372)
+  def by_atom(:session_reject_reason), do: by_tag(373)
+  def by_atom(:max_message_size), do: by_tag(383)
+  def by_atom(:test_message_indicator), do: by_tag(464)
+  def by_atom(:username), do: by_tag(553)
+  def by_atom(:password), do: by_tag(554)
+  def by_atom(:no_hops), do: by_tag(627)
+  def by_atom(:hop_comp_id), do: by_tag(628)
+  def by_atom(:hop_sending_time), do: by_tag(629)
+  def by_atom(:hop_ref_id), do: by_tag(630)
+  def by_atom(:next_expected_msg_seq_num), do: by_tag(789)
+  def by_atom(:new_password), do: by_tag(925)
+  def by_atom(:appl_ver_id), do: by_tag(1128)
+  def by_atom(:cstm_appl_ver_id), do: by_tag(1129)
+  def by_atom(:ref_appl_ver_id), do: by_tag(1130)
+  def by_atom(:ref_cstm_appl_ver_id), do: by_tag(1131)
+  def by_atom(:default_appl_ver_id), do: by_tag(1137)
+  def by_atom(:appl_ext_id), do: by_tag(1156)
+  def by_atom(:encrypted_password_method), do: by_tag(1400)
+  def by_atom(:encrypted_password_len), do: by_tag(1401)
+  def by_atom(:encrypted_password), do: by_tag(1402)
+  def by_atom(:encrypted_new_password_len), do: by_tag(1403)
+  def by_atom(:encrypted_new_password), do: by_tag(1404)
+  def by_atom(:ref_appl_ext_id), do: by_tag(1406)
+  def by_atom(:default_appl_ext_id), do: by_tag(1407)
+  def by_atom(:default_cstm_appl_ver_id), do: by_tag(1408)
+  def by_atom(:session_status), do: by_tag(1409)
+  def by_atom(_), do: nil
 end

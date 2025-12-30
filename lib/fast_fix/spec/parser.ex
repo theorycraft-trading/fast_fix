@@ -5,7 +5,7 @@ defmodule FastFix.Spec.Parser do
   # Uses the Erlang :xmerl library for XML parsing.
   # Internal module used by the code generator.
 
-  import FastFix.Spec.FieldTypes
+  alias FastFix.Spec.FieldTypes
 
   alias FastFix.Spec.Schema.{
     Component,
@@ -175,19 +175,7 @@ defmodule FastFix.Spec.Parser do
 
   defp parse_field_type(type_str) do
     upcase_type = String.upcase(type_str)
-    try_field_type_alias(upcase_type) || try_field_type(upcase_type) || :string
-  end
-
-  defp try_field_type_alias(type_str) do
-    field_type_alias(type_str)
-  rescue
-    ArgumentError -> nil
-  end
-
-  defp try_field_type(type_str) do
-    field_type(type_str)
-  rescue
-    ArgumentError -> nil
+    FieldTypes.from_wire(upcase_type) || :string
   end
 
   defp parse_enum_values(content) do

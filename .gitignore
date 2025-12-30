@@ -28,5 +28,5 @@ fast_fix-*.tar
 /specs/*
 /CLAUDE.md
 
-#!/.specify/memory
-#!/specs/002-selective-spec-compile
+# !/.specify/memory
+# !/specs/003-fix-serialization

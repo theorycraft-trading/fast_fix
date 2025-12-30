@@ -18,37 +18,28 @@ defmodule FastFix.Generator.EnumsTest do
   doctest FastFix.Generator.Enums
 
   describe "generate/2" do
-    test "generates enum module code with simple_enum", %{spec: spec} do
+    test "generates enum module with to_wire and from_wire functions", %{spec: spec} do
       code = Enums.generate(spec, "FIX44")
 
       assert code =~ "defmodule FastFix.Specs.FIX44.Enums do"
-      assert code =~ "import SimpleEnum"
-      assert code =~ "defenum :side"
-      assert code =~ ~r/buy:\s*"1"/
-      assert code =~ ~r/sell:\s*"2"/
+      assert code =~ "def to_wire(:side, :buy), do: \"1\""
+      assert code =~ "def to_wire(:side, :sell), do: \"2\""
+      assert code =~ "def from_wire(:side, \"1\"), do: :buy"
+      assert code =~ "def from_wire(:side, \"2\"), do: :sell"
     end
 
     test "converts enum descriptions to snake_case atoms", %{spec: spec} do
       code = Enums.generate(spec, "FIX44")
 
-      assert code =~ "defenum :ord_type"
-      assert code =~ "market:"
-      assert code =~ "limit:"
+      assert code =~ "def to_wire(:ord_type, :market)"
+      assert code =~ "def to_wire(:ord_type, :limit)"
     end
 
-    test "orders enums deterministically by wire value", %{spec: spec} do
+    test "generates catchall clauses returning nil", %{spec: spec} do
       code = Enums.generate(spec, "FIX44")
 
-      side_match = Regex.run(~r/defenum :side.*?\n/s, code)
-      assert side_match != nil
-
-      side_enum = hd(side_match)
-      buy_pos = :binary.match(side_enum, "buy")
-      sell_pos = :binary.match(side_enum, "sell")
-
-      assert buy_pos != :nomatch
-      assert sell_pos != :nomatch
-      assert elem(buy_pos, 0) < elem(sell_pos, 0)
+      assert code =~ "def to_wire(_, _), do: nil"
+      assert code =~ "def from_wire(_, _), do: nil"
     end
   end
 

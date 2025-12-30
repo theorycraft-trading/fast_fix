@@ -1,10 +1,10 @@
 defmodule FastFix.MixProject do
   use Mix.Project
 
-  # Selective FIX spec version compilation
-  # Configure which versions to compile via: config :fast_fix, versions: [:fix44, :fix50]
-  # Set FAST_FIX_ALL_SPECS=1 to compile all versions
-  # Default: :all in dev, [:fix44] in prod/test
+  # Selective FIX spec version compilation (priority order):
+  # 1. FAST_FIX_VERSIONS env var: "fix44,fix50" or "all"
+  # 2. Application config: config :fast_fix, versions: [:fix44, :fix50]
+  # 3. Default: [:fix44]
   @configured_versions Application.compile_env(:fast_fix, :versions)
 
   def project() do
@@ -42,8 +42,6 @@ defmodule FastFix.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps() do
     [
-      {:simple_enum, "~> 0.1"},
-
       ## Dev/Test
       {:ex_doc, "~> 0.39", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -52,16 +50,30 @@ defmodule FastFix.MixProject do
   end
 
   defp elixirc_paths() do
-    versions = @configured_versions || default_versions()
-    ["lib"] ++ version_paths(versions)
+    ["lib"] ++ version_paths(configured_versions())
   end
 
-  defp default_versions() do
+  defp configured_versions() do
     cond do
-      System.get_env("FAST_FIX_ALL_SPECS") in ["1", "true", "yes"] -> :all
-      Mix.env() == :dev -> :all
-      true -> [:fix44]
+      System.get_env("FAST_FIX_VERSIONS") == "all" ->
+        :all
+
+      versions_env = System.get_env("FAST_FIX_VERSIONS") ->
+        parse_versions(versions_env)
+
+      not is_nil(@configured_versions) ->
+        @configured_versions
+
+      true ->
+        [:fix44]
     end
+  end
+
+  defp parse_versions(versions_str) do
+    versions_str
+    |> String.split(",")
+    |> Enum.map(&String.trim/1)
+    |> Enum.map(&String.to_existing_atom/1)
   end
 
   defp version_paths(versions) do

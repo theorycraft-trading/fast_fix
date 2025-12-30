@@ -2,9 +2,10 @@ defmodule FastFix.Generator.Fields do
   @moduledoc false
 
   # Generates field lookup modules from parsed FIX specifications.
-  # Creates modules with by_tag/1 and by_name/1 functions for field lookups.
+  # Creates modules with by_tag/1, by_name/1, and by_atom/1 functions for field lookups.
   # Internal module used by the code generator.
 
+  alias FastFix.Generator.Writer
   alias FastFix.Spec.Schema.FixSpec
 
   ## Public API
@@ -34,13 +35,14 @@ defmodule FastFix.Generator.Fields do
 
     by_tag_clauses = generate_by_tag_clauses(sorted_fields)
     by_name_clauses = generate_by_name_clauses(sorted_fields)
+    by_atom_clauses = generate_by_atom_clauses(sorted_fields)
 
     """
     defmodule #{module_name} do
       @moduledoc \"\"\"
       #{String.upcase(version_id)} field definitions.
 
-      Provides lookup functions for field metadata by tag number or name.
+      Provides lookup functions for field metadata by tag number, name, or atom.
       Generated from FIX XML specification.
       \"\"\"
 
@@ -54,13 +56,22 @@ defmodule FastFix.Generator.Fields do
       def by_tag(_), do: nil
 
       @doc \"\"\"
-      Looks up a field by its name.
+      Looks up a field by its name (PascalCase string).
 
       Returns the field struct or nil if not found.
       \"\"\"
       @spec by_name(String.t()) :: map() | nil
     #{by_name_clauses}
       def by_name(_), do: nil
+
+      @doc \"\"\"
+      Looks up a field by its atom (snake_case).
+
+      Returns the field struct or nil if not found.
+      \"\"\"
+      @spec by_atom(atom()) :: map() | nil
+    #{by_atom_clauses}
+      def by_atom(_), do: nil
     end
     """
   end
@@ -96,5 +107,14 @@ defmodule FastFix.Generator.Fields do
 
   defp generate_by_name_clause(field) do
     "  def by_name(#{inspect(field.name)}), do: by_tag(#{field.tag})"
+  end
+
+  defp generate_by_atom_clauses(fields) do
+    Enum.map_join(fields, "\n", &generate_by_atom_clause/1)
+  end
+
+  defp generate_by_atom_clause(field) do
+    atom = field.name |> Writer.to_snake_case() |> String.to_atom()
+    "  def by_atom(#{inspect(atom)}), do: by_tag(#{field.tag})"
   end
 end

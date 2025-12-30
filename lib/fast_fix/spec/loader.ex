@@ -43,8 +43,8 @@ defmodule FastFix.Spec.Loader do
   ## Examples
 
       iex> specs = Loader.list_specs()
-      iex> Enum.any?(specs, fn {id, _path} -> id == "fix44" end)
-      true
+      iex> Enum.map(specs, fn {id, _path} -> id end)
+      ["fix40", "fix41", "fix42", "fix43", "fix44", "fix50", "fix50sp1", "fix50sp2", "fixt11"]
 
   """
   @spec list_specs() :: [{String.t(), String.t()}]
@@ -67,8 +67,8 @@ defmodule FastFix.Spec.Loader do
   ## Examples
 
       iex> {:ok, path} = Loader.spec_path("fix44")
-      iex> String.ends_with?(path, "FIX44.xml")
-      true
+      iex> Path.basename(path)
+      "FIX44.xml"
 
       iex> Loader.spec_path("invalid")
       {:error, :not_found}
@@ -92,8 +92,8 @@ defmodule FastFix.Spec.Loader do
   ## Examples
 
       iex> {:ok, content} = Loader.read_spec("fix44")
-      iex> String.contains?(content, "<fix")
-      true
+      iex> content |> String.split("\\n") |> hd()
+      "<fix type='FIX' major='4' minor='4' servicepack='0'>"
 
   """
   @spec read_spec(String.t()) :: {:ok, String.t()} | {:error, term()}
@@ -101,6 +101,138 @@ defmodule FastFix.Spec.Loader do
     with {:ok, path} <- spec_path(version_id) do
       File.read(path)
     end
+  end
+
+  @doc """
+  Returns the list of all supported versions with their base modules.
+
+  ## Examples
+
+      iex> Loader.versions()
+      [
+        {:fix40, FastFix.Specs.FIX40},
+        {:fix41, FastFix.Specs.FIX41},
+        {:fix42, FastFix.Specs.FIX42},
+        {:fix43, FastFix.Specs.FIX43},
+        {:fix44, FastFix.Specs.FIX44},
+        {:fix50, FastFix.Specs.FIX50},
+        {:fix50sp1, FastFix.Specs.FIX50SP1},
+        {:fix50sp2, FastFix.Specs.FIX50SP2},
+        {:fixt11, FastFix.Specs.FIXT11}
+      ]
+
+  """
+  @spec versions() :: [{atom(), module()}]
+  def versions() do
+    for {version_id, _path} <- list_specs() do
+      {version_atom(version_id), base_module(version_id)}
+    end
+  end
+
+  @doc """
+  Returns the version atom for a version ID string.
+
+  ## Examples
+
+      iex> Loader.version_atom("fix44")
+      :fix44
+
+  """
+  @spec version_atom(String.t()) :: atom()
+  def version_atom(version_id), do: String.to_existing_atom(version_id)
+
+  @doc """
+  Returns the base spec module for a version ID.
+
+  ## Examples
+
+      iex> Loader.base_module("fix44")
+      FastFix.Specs.FIX44
+
+  """
+  @spec base_module(String.t()) :: module()
+  def base_module(version_id) do
+    Module.concat([FastFix.Specs, String.upcase(version_id)])
+  end
+
+  @doc """
+  Returns the Fields module for a version ID.
+
+  ## Examples
+
+      iex> Loader.fields_module("fix44")
+      FastFix.Specs.FIX44.Fields
+
+  """
+  @spec fields_module(String.t()) :: module()
+  def fields_module(version_id) do
+    version_id
+    |> base_module()
+    |> Module.concat(Fields)
+  end
+
+  @doc """
+  Returns the Enums module for a version ID.
+
+  ## Examples
+
+      iex> Loader.enums_module("fix44")
+      FastFix.Specs.FIX44.Enums
+
+  """
+  @spec enums_module(String.t()) :: module()
+  def enums_module(version_id) do
+    version_id
+    |> base_module()
+    |> Module.concat(Enums)
+  end
+
+  @doc """
+  Returns the Groups module for a version ID.
+
+  ## Examples
+
+      iex> Loader.groups_module("fix44")
+      FastFix.Specs.FIX44.Groups
+
+  """
+  @spec groups_module(String.t()) :: module()
+  def groups_module(version_id) do
+    version_id
+    |> base_module()
+    |> Module.concat(Groups)
+  end
+
+  @doc """
+  Returns the Messages module for a version ID.
+
+  ## Examples
+
+      iex> Loader.messages_module("fix44")
+      FastFix.Specs.FIX44.Messages
+
+  """
+  @spec messages_module(String.t()) :: module()
+  def messages_module(version_id) do
+    version_id
+    |> base_module()
+    |> Module.concat(Messages)
+  end
+
+  @doc """
+  Returns the Components module for a version ID.
+
+  ## Examples
+
+      iex> Loader.components_module("fix44")
+      FastFix.Specs.FIX44.Components
+
+  """
+  @spec components_module(String.t()) :: module()
+  def components_module(version_id) do
+    version_id
+    |> base_module()
+    |> Module.concat(Components)
   end
 
   ## Private Functions
