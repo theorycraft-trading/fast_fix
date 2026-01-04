@@ -113,7 +113,8 @@ defmodule FastFix.DSL.Builder do
       true
 
   """
-  @spec validate(t()) :: :ok | {:error, term()}
+  @spec validate(t()) :: :ok | {:error, reason}
+        when reason: {:missing_required_fields, [atom()]} | {:unknown_message_type, atom()}
   def validate(%__MODULE__{} = builder) do
     with {:ok, module} <- get_message_module(builder.message_type, builder.version) do
       required = module.required_fields()
@@ -141,7 +142,8 @@ defmodule FastFix.DSL.Builder do
       "test"
 
   """
-  @spec build(t()) :: {:ok, struct()} | {:error, term()}
+  @spec build(t()) :: {:ok, struct()} | {:error, reason}
+        when reason: {:missing_required_fields, [atom()]} | {:unknown_message_type, atom()}
   def build(%__MODULE__{} = builder) do
     with :ok <- validate(builder),
          {:ok, message_module} <- get_message_module(builder.message_type, builder.version) do

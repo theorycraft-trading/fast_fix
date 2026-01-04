@@ -6,12 +6,15 @@ defmodule FastFix.Specs.FIXT11.Fields do
   Generated from FIX XML specification.
   """
 
+  @typedoc "Field metadata map with tag, name, and type."
+  @type field_info :: %{tag: pos_integer(), name: String.t(), type: atom()}
+
   @doc """
   Looks up a field by its tag number.
 
   Returns the field struct or nil if not found.
   """
-  @spec by_tag(non_neg_integer()) :: map() | nil
+  @spec by_tag(non_neg_integer()) :: field_info() | nil
   def by_tag(7), do: %{tag: 7, name: "BeginSeqNo", type: :seq_num}
   def by_tag(8), do: %{tag: 8, name: "BeginString", type: :string}
   def by_tag(9), do: %{tag: 9, name: "BodyLength", type: :length}
@@ -90,7 +93,7 @@ defmodule FastFix.Specs.FIXT11.Fields do
 
   Returns the field struct or nil if not found.
   """
-  @spec by_name(String.t()) :: map() | nil
+  @spec by_name(String.t()) :: field_info() | nil
   def by_name("BeginSeqNo"), do: by_tag(7)
   def by_name("BeginString"), do: by_tag(8)
   def by_name("BodyLength"), do: by_tag(9)
@@ -169,7 +172,7 @@ defmodule FastFix.Specs.FIXT11.Fields do
 
   Returns the field struct or nil if not found.
   """
-  @spec by_atom(atom()) :: map() | nil
+  @spec by_atom(atom()) :: field_info() | nil
   def by_atom(:begin_seq_no), do: by_tag(7)
   def by_atom(:begin_string), do: by_tag(8)
   def by_atom(:body_length), do: by_tag(9)

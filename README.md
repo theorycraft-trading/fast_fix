@@ -46,10 +46,10 @@ After changing configuration, run `mix compile --force`.
 ## Quick Start
 
 ```elixir
-alias FastFix.Specs.FIX44.Messages.NewOrderSingle
+alias FastFix.Specs.FIX44.Messages, as: Msg
 alias FastFix.DSL.Builder
 
-order = Builder.new(NewOrderSingle,
+order = Builder.new(Msg.NewOrderSingle,
   cl_ord_id: "ORD-12345",
   symbol: "AAPL",
   side: :buy,

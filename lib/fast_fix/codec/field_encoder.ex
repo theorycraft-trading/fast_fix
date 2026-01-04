@@ -54,7 +54,7 @@ defmodule FastFix.Codec.FieldEncoder do
           | :multiple_string_value
           | :tenor
 
-  @type encode_result :: {:ok, String.t()} | {:error, term()}
+  @type encode_result :: {:ok, String.t()} | {:error, {:type_mismatch, field_type(), term()}}
 
   ## Public API
 

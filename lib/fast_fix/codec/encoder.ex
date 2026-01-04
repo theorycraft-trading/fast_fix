@@ -7,7 +7,9 @@ defmodule FastFix.Codec.Encoder do
 
   ## Usage
 
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      alias FastFix.Specs.FIX44.Messages, as: Msg
+
+      message = %Msg.Heartbeat{}
 
       opts = [
         sender_comp_id: "SENDER",
@@ -52,6 +54,7 @@ defmodule FastFix.Codec.Encoder do
   """
 
   alias FastFix.Codec.FieldEncoder
+  alias FastFix.Protocol
   alias FastFix.Spec.Loader
 
   @type encode_opts :: [
@@ -85,18 +88,6 @@ defmodule FastFix.Codec.Encoder do
     :orig_sending_time
   ]
 
-  @begin_string_values %{
-    fix40: "FIX.4.0",
-    fix41: "FIX.4.1",
-    fix42: "FIX.4.2",
-    fix43: "FIX.4.3",
-    fix44: "FIX.4.4",
-    fix50: "FIXT.1.1",
-    fix50sp1: "FIXT.1.1",
-    fix50sp2: "FIXT.1.1",
-    fixt11: "FIXT.1.1"
-  }
-
   ## Public API
 
   @doc """
@@ -119,7 +110,8 @@ defmodule FastFix.Codec.Encoder do
 
   ## Examples
 
-      iex> message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      iex> alias FastFix.Specs.FIX44.Messages, as: Msg
+      iex> message = %Msg.Heartbeat{}
       iex> opts = [
       ...>   sender_comp_id: "SENDER",
       ...>   target_comp_id: "TARGET",
@@ -130,7 +122,8 @@ defmodule FastFix.Codec.Encoder do
       iex> Encoder.encode(message, :fix44, opts)
       {:ok, "8=FIX.4.4|9=55|35=0|49=SENDER|56=TARGET|34=1|52=20250101-10:00:00.000|10=151|"}
 
-      iex> bad_msg = %FastFix.Specs.FIX44.Messages.ExecutionReport{
+      iex> alias FastFix.Specs.FIX44.Messages, as: Msg
+      iex> bad_msg = %Msg.ExecutionReport{
       ...>   order_id: "123", exec_id: "456", exec_type: :new, ord_status: :new,
       ...>   side: :invalid, leaves_qty: 0.0, cum_qty: 0.0, avg_px: 0.0
       ...> }
@@ -138,7 +131,11 @@ defmodule FastFix.Codec.Encoder do
       {:error, {:invalid_enum_value, :side, :invalid}}
 
   """
-  @spec encode(struct(), FastFix.version(), encode_opts()) :: {:ok, binary()} | {:error, term()}
+  @spec encode(struct(), FastFix.version(), encode_opts()) :: {:ok, binary()} | {:error, reason}
+        when reason:
+               {:invalid_enum_value, atom(), term()}
+               | {:unknown_field, atom()}
+               | {:type_mismatch, atom(), term()}
   def encode(message, version, opts \\ []) do
     case encode_to_iodata(message, version, opts) do
       {:ok, iodata} -> {:ok, IO.iodata_to_binary(iodata)}
@@ -151,7 +148,8 @@ defmodule FastFix.Codec.Encoder do
 
   ## Examples
 
-      iex> message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      iex> alias FastFix.Specs.FIX44.Messages, as: Msg
+      iex> message = %Msg.Heartbeat{}
       iex> opts = [
       ...>   sender_comp_id: "SENDER",
       ...>   target_comp_id: "TARGET",
@@ -162,7 +160,8 @@ defmodule FastFix.Codec.Encoder do
       iex> Encoder.encode!(message, :fix44, opts)
       "8=FIX.4.4|9=55|35=0|49=SENDER|56=TARGET|34=1|52=20250101-10:00:00.000|10=151|"
 
-      iex> bad_msg = %FastFix.Specs.FIX44.Messages.ExecutionReport{
+      iex> alias FastFix.Specs.FIX44.Messages, as: Msg
+      iex> bad_msg = %Msg.ExecutionReport{
       ...>   order_id: "123", exec_id: "456", exec_type: :new, ord_status: :new,
       ...>   side: :invalid, leaves_qty: 0.0, cum_qty: 0.0, avg_px: 0.0
       ...> }
@@ -198,7 +197,8 @@ defmodule FastFix.Codec.Encoder do
 
   ## Examples
 
-      iex> message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      iex> alias FastFix.Specs.FIX44.Messages, as: Msg
+      iex> message = %Msg.Heartbeat{}
       iex> opts = [
       ...>   sender_comp_id: "SENDER",
       ...>   target_comp_id: "TARGET",
@@ -210,7 +210,8 @@ defmodule FastFix.Codec.Encoder do
       iex> IO.iodata_to_binary(iodata)
       "8=FIX.4.4|9=55|35=0|49=SENDER|56=TARGET|34=1|52=20250101-10:00:00.000|10=151|"
 
-      iex> bad_msg = %FastFix.Specs.FIX44.Messages.ExecutionReport{
+      iex> alias FastFix.Specs.FIX44.Messages, as: Msg
+      iex> bad_msg = %Msg.ExecutionReport{
       ...>   order_id: "123", exec_id: "456", exec_type: :new, ord_status: :new,
       ...>   side: :invalid, leaves_qty: 0.0, cum_qty: 0.0, avg_px: 0.0
       ...> }
@@ -219,7 +220,11 @@ defmodule FastFix.Codec.Encoder do
 
   """
   @spec encode_to_iodata(struct(), FastFix.version(), encode_opts()) ::
-          {:ok, iodata()} | {:error, term()}
+          {:ok, iodata()} | {:error, reason}
+        when reason:
+               {:invalid_enum_value, atom(), term()}
+               | {:unknown_field, atom()}
+               | {:type_mismatch, atom(), term()}
   def encode_to_iodata(message, version, opts \\ []) do
     delimiter = Keyword.get(opts, :delimiter, @default_delimiter)
     version_id = Atom.to_string(version)
@@ -239,7 +244,8 @@ defmodule FastFix.Codec.Encoder do
 
   ## Examples
 
-      iex> message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      iex> alias FastFix.Specs.FIX44.Messages, as: Msg
+      iex> message = %Msg.Heartbeat{}
       iex> opts = [
       ...>   sender_comp_id: "SENDER",
       ...>   target_comp_id: "TARGET",
@@ -251,7 +257,8 @@ defmodule FastFix.Codec.Encoder do
       iex> IO.iodata_to_binary(iodata)
       "8=FIX.4.4|9=55|35=0|49=SENDER|56=TARGET|34=1|52=20250101-10:00:00.000|10=151|"
 
-      iex> bad_msg = %FastFix.Specs.FIX44.Messages.ExecutionReport{
+      iex> alias FastFix.Specs.FIX44.Messages, as: Msg
+      iex> bad_msg = %Msg.ExecutionReport{
       ...>   order_id: "123", exec_id: "456", exec_type: :new, ord_status: :new,
       ...>   side: :invalid, leaves_qty: 0.0, cum_qty: 0.0, avg_px: 0.0
       ...> }
@@ -265,6 +272,56 @@ defmodule FastFix.Codec.Encoder do
       {:ok, iodata} -> iodata
       {:error, reason} -> raise "Encoding failed: #{inspect(reason)}"
     end
+  end
+
+  @doc """
+  Finalizes a raw FIX message body by wrapping it with BeginString, BodyLength, and CheckSum.
+
+  This is useful for admin messages built manually (Logon, Heartbeat, etc.) that don't
+  use the full struct-based encoding.
+
+  ## Parameters
+
+    - `version` - The FIX version atom (e.g., `:fix44`)
+    - `body` - The raw message body (MsgType through last field, without BeginString/BodyLength/CheckSum)
+    - `opts` - Options (`:delimiter` defaults to SOH)
+
+  ## Returns
+
+    - The complete FIX message binary with all required wrapper fields
+
+  ## Examples
+
+      iex> body = "35=0|49=SENDER|"
+      iex> Encoder.finalize_raw_body(:fix44, body, delimiter: "|") |> IO.iodata_to_binary()
+      "8=FIX.4.4|9=15|35=0|49=SENDER|10=044|"
+
+  """
+  @spec finalize_raw_body(FastFix.version(), iodata(), Keyword.t()) :: iodata()
+  def finalize_raw_body(version, body, opts \\ []) when is_atom(version) do
+    delimiter = Keyword.get(opts, :delimiter, @default_delimiter)
+    begin_string = Protocol.begin_string(version)
+    body_length = IO.iodata_length(body)
+
+    begin_string_field = [Protocol.tag_string(:begin_string), "=", begin_string, delimiter]
+
+    body_length_field = [
+      Protocol.tag_string(:body_length),
+      "=",
+      Integer.to_string(body_length),
+      delimiter
+    ]
+
+    pre_checksum = [begin_string_field, body_length_field, body]
+
+    checksum_field = [
+      Protocol.tag_string(:check_sum),
+      "=",
+      calculate_checksum(pre_checksum),
+      delimiter
+    ]
+
+    [pre_checksum, checksum_field]
   end
 
   ## Private Functions
@@ -347,14 +404,14 @@ defmodule FastFix.Codec.Encoder do
   defp encode_typed_field(
          field_name,
          tag,
-         :char,
+         type,
          value,
          _fields_mod,
          enums_mod,
          _groups_mod,
          delimiter
        )
-       when is_atom(value) do
+       when type in [:char, :int, :string] and is_atom(value) do
     case resolve_enum_value(enums_mod, field_name, value) do
       {:ok, wire_value} -> {:ok, [Integer.to_string(tag), "=", wire_value, delimiter]}
       {:error, :not_found} -> {:error, {:invalid_enum_value, field_name, value}}
@@ -421,46 +478,37 @@ defmodule FastFix.Codec.Encoder do
     end)
   end
 
-  defp build_full_message_iodata(message, version, body_binary, opts) do
+  defp build_full_message_iodata(message, version, body_iodata, opts) do
     delimiter = Keyword.get(opts, :delimiter, @default_delimiter)
+    begin_string = Protocol.begin_string(version)
+
+    msg_type = message.__struct__.msg_type()
     version_id = Atom.to_string(version)
-    struct_module = message.__struct__
-    msg_type = struct_module.msg_type()
-    begin_string = Map.get(@begin_string_values, version, "FIX.4.4")
     fields_mod = Loader.fields_module(version_id)
 
-    header_io = build_header_fields(opts, fields_mod, delimiter)
-    header_binary = IO.iodata_to_binary(header_io)
+    header_iodata = build_header_fields(opts, fields_mod, delimiter)
+    msg_type_field = [Protocol.tag_string(:msg_type), "=", msg_type, delimiter]
+    body_content = [msg_type_field, header_iodata, body_iodata]
+    body_length = IO.iodata_length(body_content)
 
-    # MsgType field
-    msg_type_field = ["35=", msg_type, delimiter]
-    msg_type_binary = IO.iodata_to_binary(msg_type_field)
-
-    # Calculate body length (from after BodyLength to before CheckSum)
-    body_length = byte_size(msg_type_binary) + byte_size(header_binary) + byte_size(body_binary)
-    body_length_field = ["9=", Integer.to_string(body_length), delimiter]
-    body_length_binary = IO.iodata_to_binary(body_length_field)
-
-    # BeginString field
-    begin_string_field = ["8=", begin_string, delimiter]
-    begin_string_binary = IO.iodata_to_binary(begin_string_field)
-
-    # Full message before checksum
-    pre_checksum = [
-      begin_string_binary,
-      body_length_binary,
-      msg_type_binary,
-      header_binary,
-      body_binary
+    body_length_field = [
+      Protocol.tag_string(:body_length),
+      "=",
+      Integer.to_string(body_length),
+      delimiter
     ]
 
-    pre_checksum_binary = IO.iodata_to_binary(pre_checksum)
+    begin_string_field = [Protocol.tag_string(:begin_string), "=", begin_string, delimiter]
+    pre_checksum = [begin_string_field, body_length_field, body_content]
 
-    # Calculate checksum
-    checksum = calculate_checksum(pre_checksum_binary)
-    checksum_field = ["10=", checksum, delimiter]
+    checksum_field = [
+      Protocol.tag_string(:check_sum),
+      "=",
+      calculate_checksum(pre_checksum),
+      delimiter
+    ]
 
-    {:ok, [pre_checksum_binary, checksum_field]}
+    {:ok, [pre_checksum, checksum_field]}
   end
 
   defp build_header_fields(opts, fields_mod, delimiter) do
@@ -501,8 +549,14 @@ defmodule FastFix.Codec.Encoder do
   defp encode_header_value(v) when is_integer(v), do: Integer.to_string(v)
   defp encode_header_value(v) when is_binary(v), do: v
 
-  defp calculate_checksum(binary) do
-    checksum = binary |> :binary.bin_to_list() |> Enum.sum() |> rem(256)
+  defp calculate_checksum(iodata) do
+    checksum =
+      iodata
+      |> IO.iodata_to_binary()
+      |> :binary.bin_to_list()
+      |> Enum.sum()
+      |> rem(256)
+
     :io_lib.format("~3..0B", [checksum])
   end
 end

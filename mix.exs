@@ -28,7 +28,7 @@ defmodule FastFix.MixProject do
   # Run "mix help compile.app" to learn about applications.
   def application() do
     [
-      extra_applications: [:logger, :xmerl],
+      extra_applications: [:logger, :xmerl, :ssl],
       mod: {FastFix.Application, []}
     ]
   end
@@ -42,6 +42,9 @@ defmodule FastFix.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps() do
     [
+      ## Dev
+      {:gen_state_machine, "~> 3.0"},
+
       ## Dev/Test
       {:ex_doc, "~> 0.39", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -50,7 +53,12 @@ defmodule FastFix.MixProject do
   end
 
   defp elixirc_paths() do
-    ["lib"] ++ version_paths(configured_versions())
+    base = ["lib"] ++ version_paths(configured_versions())
+
+    case Mix.env() do
+      :test -> base ++ ["test/support"]
+      _ -> base
+    end
   end
 
   defp configured_versions() do

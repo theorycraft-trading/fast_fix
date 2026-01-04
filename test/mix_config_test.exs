@@ -1,11 +1,8 @@
 defmodule FastFix.MixConfigTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case, async: true
 
   # Tests for selective FIX spec version compilation configuration
   # These tests verify that the elixirc_paths logic works correctly
-  #
-  # Note: Some tests verify configuration behavior that requires recompilation
-  # to fully test. These tests verify the current compilation state.
 
   ## Tests
 

@@ -6,12 +6,15 @@ defmodule FastFix.Specs.FIX50SP2.Fields do
   Generated from FIX XML specification.
   """
 
+  @typedoc "Field metadata map with tag, name, and type."
+  @type field_info :: %{tag: pos_integer(), name: String.t(), type: atom()}
+
   @doc """
   Looks up a field by its tag number.
 
   Returns the field struct or nil if not found.
   """
-  @spec by_tag(non_neg_integer()) :: map() | nil
+  @spec by_tag(non_neg_integer()) :: field_info() | nil
   def by_tag(1), do: %{tag: 1, name: "Account", type: :string}
   def by_tag(2), do: %{tag: 2, name: "AdvId", type: :string}
   def by_tag(3), do: %{tag: 3, name: "AdvRefID", type: :string}
@@ -10373,7 +10376,7 @@ defmodule FastFix.Specs.FIX50SP2.Fields do
 
   Returns the field struct or nil if not found.
   """
-  @spec by_name(String.t()) :: map() | nil
+  @spec by_name(String.t()) :: field_info() | nil
   def by_name("Account"), do: by_tag(1)
   def by_name("AdvId"), do: by_tag(2)
   def by_name("AdvRefID"), do: by_tag(3)
@@ -16421,7 +16424,7 @@ defmodule FastFix.Specs.FIX50SP2.Fields do
 
   Returns the field struct or nil if not found.
   """
-  @spec by_atom(atom()) :: map() | nil
+  @spec by_atom(atom()) :: field_info() | nil
   def by_atom(:account), do: by_tag(1)
   def by_atom(:adv_id), do: by_tag(2)
   def by_atom(:adv_ref_id), do: by_tag(3)

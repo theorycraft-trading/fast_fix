@@ -2,6 +2,7 @@ defmodule FastFix.Codec.EncoderTest do
   use ExUnit.Case, async: true
 
   alias FastFix.Codec.Encoder
+  alias FastFix.Specs.FIX44.Messages, as: Msg
 
   # SOH delimiter for production
   @soh <<1>>
@@ -20,7 +21,7 @@ defmodule FastFix.Codec.EncoderTest do
 
   describe "basic message encoding" do
     test "encodes message with SOH delimiter by default" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
 
       {:ok, encoded} = Encoder.encode(message, :fix44, @header_opts)
 
@@ -31,7 +32,7 @@ defmodule FastFix.Codec.EncoderTest do
     end
 
     test "encodes message with pipe delimiter for debugging" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
       opts = [delimiter: "|"] ++ @header_opts
 
       {:ok, encoded} = Encoder.encode(message, :fix44, opts)
@@ -46,7 +47,7 @@ defmodule FastFix.Codec.EncoderTest do
 
   describe "message structure" do
     test "BeginString is first field" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
       opts = [delimiter: "|"] ++ @header_opts
 
       {:ok, encoded} = Encoder.encode(message, :fix44, opts)
@@ -57,7 +58,7 @@ defmodule FastFix.Codec.EncoderTest do
     end
 
     test "CheckSum is last field" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
       opts = [delimiter: "|"] ++ @header_opts
 
       {:ok, encoded} = Encoder.encode(message, :fix44, opts)
@@ -70,7 +71,7 @@ defmodule FastFix.Codec.EncoderTest do
     end
 
     test "BodyLength is calculated correctly" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
       opts = [delimiter: "|"] ++ @header_opts
 
       {:ok, encoded} = Encoder.encode(message, :fix44, opts)
@@ -91,7 +92,7 @@ defmodule FastFix.Codec.EncoderTest do
     end
 
     test "CheckSum is calculated as modulo 256" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
       opts = [delimiter: "|"] ++ @header_opts
 
       {:ok, encoded} = Encoder.encode(message, :fix44, opts)
@@ -116,7 +117,7 @@ defmodule FastFix.Codec.EncoderTest do
 
   describe "header field ordering" do
     test "header fields appear in correct order" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
       opts = [delimiter: "|"] ++ @header_opts
 
       {:ok, encoded} = Encoder.encode(message, :fix44, opts)
@@ -141,7 +142,7 @@ defmodule FastFix.Codec.EncoderTest do
     end
 
     test "header fields use correct tag numbers" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
       opts = [delimiter: "|"] ++ @header_opts
 
       {:ok, encoded} = Encoder.encode(message, :fix44, opts)
@@ -159,7 +160,7 @@ defmodule FastFix.Codec.EncoderTest do
 
   describe "nil value handling" do
     test "nil fields are omitted from serialization" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{
+      message = %Msg.Heartbeat{
         test_req_id: nil
       }
 
@@ -172,7 +173,7 @@ defmodule FastFix.Codec.EncoderTest do
     end
 
     test "fields with values are included" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{
+      message = %Msg.Heartbeat{
         test_req_id: "TEST123"
       }
 
@@ -187,7 +188,7 @@ defmodule FastFix.Codec.EncoderTest do
 
   describe "repeating groups" do
     test "encodes repeating group with count field" do
-      message = %FastFix.Specs.FIX44.Messages.ExecutionReport{
+      message = %Msg.ExecutionReport{
         order_id: "ORDER123",
         exec_id: "EXEC456",
         exec_type: :new,
@@ -214,7 +215,7 @@ defmodule FastFix.Codec.EncoderTest do
     end
 
     test "encodes empty repeating group as empty list" do
-      message = %FastFix.Specs.FIX44.Messages.ExecutionReport{
+      message = %Msg.ExecutionReport{
         order_id: "ORDER123",
         exec_id: "EXEC456",
         exec_type: :new,
@@ -237,7 +238,7 @@ defmodule FastFix.Codec.EncoderTest do
 
   describe "enum encoding" do
     test "encodes enum field using wire value" do
-      message = %FastFix.Specs.FIX44.Messages.ExecutionReport{
+      message = %Msg.ExecutionReport{
         order_id: "ORDER123",
         exec_id: "EXEC456",
         exec_type: :new,
@@ -259,7 +260,7 @@ defmodule FastFix.Codec.EncoderTest do
     end
 
     test "returns error for invalid enum value" do
-      message = %FastFix.Specs.FIX44.Messages.ExecutionReport{
+      message = %Msg.ExecutionReport{
         order_id: "ORDER123",
         exec_id: "EXEC456",
         exec_type: :new,
@@ -279,7 +280,7 @@ defmodule FastFix.Codec.EncoderTest do
 
   describe "BeginString values" do
     test "uses correct BeginString for FIX 4.4" do
-      message = %FastFix.Specs.FIX44.Messages.Heartbeat{}
+      message = %Msg.Heartbeat{}
       opts = [delimiter: "|"] ++ @header_opts
 
       {:ok, encoded} = Encoder.encode(message, :fix44, opts)
@@ -289,7 +290,7 @@ defmodule FastFix.Codec.EncoderTest do
 
   describe "integration" do
     test "encodes a complete NewOrderSingle message" do
-      message = %FastFix.Specs.FIX44.Messages.NewOrderSingle{
+      message = %Msg.NewOrderSingle{
         cl_ord_id: "ORD-12345",
         symbol: "AAPL",
         side: :buy,

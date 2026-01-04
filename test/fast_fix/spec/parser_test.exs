@@ -141,12 +141,12 @@ defmodule FastFix.Spec.ParserTest do
   describe "error handling" do
     test "handles malformed XML gracefully" do
       xml = "<invalid>not closed"
-      assert {:error, {:xml_parse_error, _}} = Parser.parse_string(xml)
+      assert {:error, {:xml_parse_error, {:fatal, {:unexpected_end, _, _, _}}}} = Parser.parse_string(xml)
     end
 
     test "handles XML without fix root element" do
       xml = "<?xml version=\"1.0\"?><notfix></notfix>"
-      assert {:error, {:invalid_spec, _}} = Parser.parse_string(xml)
+      assert {:error, {:invalid_spec, "Root element must be <fix>"}} = Parser.parse_string(xml)
     end
   end
 end

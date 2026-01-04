@@ -46,12 +46,15 @@ defmodule FastFix.Generator.Fields do
       Generated from FIX XML specification.
       \"\"\"
 
+      @typedoc "Field metadata map with tag, name, and type."
+      @type field_info :: %{tag: pos_integer(), name: String.t(), type: atom()}
+
       @doc \"\"\"
       Looks up a field by its tag number.
 
       Returns the field struct or nil if not found.
       \"\"\"
-      @spec by_tag(non_neg_integer()) :: map() | nil
+      @spec by_tag(non_neg_integer()) :: field_info() | nil
     #{by_tag_clauses}
       def by_tag(_), do: nil
 
@@ -60,7 +63,7 @@ defmodule FastFix.Generator.Fields do
 
       Returns the field struct or nil if not found.
       \"\"\"
-      @spec by_name(String.t()) :: map() | nil
+      @spec by_name(String.t()) :: field_info() | nil
     #{by_name_clauses}
       def by_name(_), do: nil
 
@@ -69,7 +72,7 @@ defmodule FastFix.Generator.Fields do
 
       Returns the field struct or nil if not found.
       \"\"\"
-      @spec by_atom(atom()) :: map() | nil
+      @spec by_atom(atom()) :: field_info() | nil
     #{by_atom_clauses}
       def by_atom(_), do: nil
     end

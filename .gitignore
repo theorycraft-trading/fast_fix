@@ -12,6 +12,7 @@
 
 # Temporary files, for example, from tests.
 /tmp/
+/test/tmp/
 
 # If the VM crashes, it generates a dump, let's ignore it too.
 erl_crash.dump
@@ -29,4 +30,4 @@ fast_fix-*.tar
 /CLAUDE.md
 
 # !/.specify/memory
-# !/specs/003-fix-serialization
+# !/specs/004-fix-state-machine
